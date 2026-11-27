@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions droit : institutions et sources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un prof de droit clair, un peu taquin, pour un étudiant visuel
+   IDEA: un Code annoté, avec des onglets de couleur sur la tranche, une couleur par partie comme dans ses fiches
+   PICTURE: la tranche à onglets en accueil + pyramide de Kelsen et schéma du dualisme en outils
+   COLOUR and TYPE: blanc, encre, 1 couleur par partie (bleu/rouge/violet/vert de ses fiches), surligneur jaune pour les enjeux ; Archivo + Source Sans 3
+   LAYOUT: barre d'onglets, une vue par partie, QCM sous chaque sous-partie */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181d,#eceef2);--mut:light-dark(#5b6070,#a3a9b8);--line:light-dark(#e3e5ea,#2a2e36);--card:light-dark(#f6f7f9,#1a1d23);
+--bleu:light-dark(#1f4fd1,#7aa2ff);--rouge:light-dark(#b4232a,#ff7d7d);--violet:light-dark(#6b2fd6,#b998ff);--vert:light-dark(#2e7d32,#7fd185);
+--hl:light-dark(#fff0a3,#4a4111);--hlb:light-dark(#e8c900,#c9a900);--ok:light-dark(#1f7a3d,#6fdc91);--ko:light-dark(#b4232a,#ff8a8a);--c:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+/* barre */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.top .brand{font:800 17px Archivo,system-ui,sans-serif;margin-right:10px;white-space:nowrap;text-decoration:none}
+.tab{flex:none;border:0;background:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+.tab .dot{width:10px;height:10px;border-radius:3px;background:var(--d,var(--ink))}
+.tab[aria-current=page]{border-bottom-color:var(--d,var(--ink))}
+.tab:hover{background:var(--card)}
+/* hero */
+.hero{padding:clamp(28px,5vw,60px) 0 20px}
+.hero h1{font-size:clamp(34px,5.5vw,52px);font-weight:800;max-width:16ch}
+.hero p{max-width:62ch;color:var(--mut);font-size:18px;margin:14px 0 0}
+.spine{display:grid;gap:10px;margin:28px 0 10px}
+.spine a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;background:var(--c);color:#fff;padding:20px clamp(16px,3vw,28px);border-radius:4px 18px 18px 4px;position:relative;transition:transform .18s}
+.spine a:hover{transform:translateX(8px)}
+.spine .k{font:700 13px Archivo,system-ui,sans-serif;opacity:.85;white-space:nowrap}
+.spine .t{font:800 clamp(20px,2.6vw,28px)/1.1 Archivo}
+.spine .s{font-size:15px;opacity:.9;display:block;margin-top:4px;font-weight:400}
+.spine .p{font:700 15px Archivo,system-ui,sans-serif;white-space:nowrap;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:99px}
+.spine a.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.spine a.ghost .p{background:var(--bg)}
+.spine a:not(.ghost){color:light-dark(#fff,#111)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mut);margin:18px 0 40px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+/* parties */
+.phead{background:var(--c);color:#fff;padding:clamp(26px,4vw,48px) 0}
+.phead{color:light-dark(#fff,#111)}
+.phead .k{font:700 14px Archivo,system-ui,sans-serif;opacity:.85}
+.phead h1{font-size:clamp(30px,4.5vw,46px);font-weight:800;margin:6px 0 10px}
+.phead p{max-width:64ch;margin:0;font-size:18px;opacity:.95}
+.sub{position:sticky;top:61px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.sub .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+.chip{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--c)}
+.chip .sc{font-size:12px;color:var(--mut)}
+section.sec{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+section.sec>h2{font-size:clamp(24px,3vw,32px);font-weight:800;color:var(--c);margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+section.sec>h2 .n{font:700 15px Archivo,system-ui,sans-serif;background:var(--c);color:var(--bg);padding:3px 9px;border-radius:6px;flex:none}
+.body{max-width:860px}
+.body h4{font-size:19px;margin:24px 0 8px;color:var(--c)}
+.body ul,.body ol{padding-left:22px}.body li{margin:5px 0}
+.body b{font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 22px;margin:14px 0}
+.duo>div{border-left:3px solid var(--c);padding:2px 0 2px 16px}
+.duo h4{margin-top:0}
+table.cmp{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}
+table.cmp th{text-align:left;font:700 15px Archivo,system-ui,sans-serif;border-bottom:2px solid var(--c);padding:8px}
+table.cmp td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 10px 44px;border-left:2px solid var(--line);margin-left:14px}
+ol.steps>li::before{content:counter(s);position:absolute;left:-15px;top:2px;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--bg);font:700 14px/28px Archivo,system-ui,sans-serif;text-align:center}
+ol.steps>li:last-child{border-left-color:transparent}
+.plus,.fix,.br,.enjeu{border-radius:10px;padding:12px 16px;margin:16px 0;font-size:16px}
+.plus::before,.fix::before,.br::before,.enjeu::before{display:block;font:700 13px Archivo,system-ui,sans-serif;margin-bottom:4px}
+.plus{background:var(--card);border:1.5px dashed var(--mut)}.plus::before{content:"💡 Pas dans la fiche : ajout de ton prof Claude"}
+.fix{background:light-dark(#fdecec,#2c1618);border-left:4px solid var(--rouge)}.fix::before{content:"⚠️ Correction de ta fiche";color:var(--rouge)}
+.br{background:light-dark(#efeafe,#221b33);border-left:4px solid var(--violet)}.br::before{content:"🧠 Version brainrot";color:var(--violet)}
+.enjeu{background:var(--hl);border-left:4px solid var(--hlb)}.enjeu::before{content:"🎯 Enjeu pour la dissert"}
+.mini{font-size:15px;color:var(--mut)}
+/* QCM */
+.qcm{margin:26px 0 30px;border:2px solid var(--c);border-radius:14px;overflow:hidden;max-width:860px}
+.qcm>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--c);color:var(--bg);padding:10px 16px}
+.qcm>header h3{font-size:17px}
+.qcm>header button{background:var(--bg);color:var(--ink);border:0;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;min-height:36px}
+.q{padding:16px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p.qq{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;font-size:16px}
+.opt:hover:not([disabled]){border-color:var(--c)}
+.opt.good{border-color:var(--ok);background:light-dark(#e7f6ec,#14301d)}
+.opt.bad{border-color:var(--ko);background:light-dark(#fdecec,#3a1a1c)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:10px;font-size:15.5px;display:none}
+.fb.on{display:block}
+.fb .v{font-weight:700}
+.fb .ej{display:block;margin-top:6px;background:var(--hl);padding:6px 10px;border-radius:8px}
+/* outils */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tools button{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;font-weight:600;min-height:44px}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pyr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.pyr{grid-template-columns:1fr}}
+.levels{display:grid;gap:6px}
+.lvl{border:0;color:#fff;padding:14px 12px;font:700 16px/1.2 Archivo,system-ui,sans-serif;margin:0 auto;width:var(--w);min-height:56px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);transition:filter .15s}
+.lvl small{display:block;font:400 13px/1.3 "Source Sans 3";opacity:.92;margin-top:3px}
+.lvl[aria-pressed=true]{filter:brightness(1.15) saturate(1.2);outline:3px solid var(--hlb);outline-offset:2px}
+.lvl:nth-child(1){--w:48%;background:#7a1219;clip-path:polygon(14% 0,86% 0,100% 100%,0 100%);padding-inline:9%}
+.lvl:nth-child(2){--w:58%;background:#9b1c23}.lvl:nth-child(3){--w:72%;background:#b4232a}.lvl:nth-child(4){--w:86%;background:#c9474d}.lvl:nth-child(5){--w:100%;background:#d96a6f}
+@media(max-width:520px){.lvl{width:100%!important;clip-path:none!important;padding-top:14px!important;border-radius:8px}}
+.pdet{background:var(--card);border-radius:14px;padding:18px 20px;border-top:5px solid var(--rouge)}
+.pdet h3{font-size:22px;margin-bottom:8px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:8px 0 12px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--d);border:3px solid var(--bg)}
+.tl .y{font:800 17px Archivo,system-ui,sans-serif;color:var(--d);white-space:nowrap;margin-right:8px}
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:6px}
+.tc{grid-column:1/-1;text-align:center;border:2px dashed var(--mut);border-radius:12px;padding:12px}
+.col{display:grid;gap:10px;align-content:start}
+.col h3{text-align:center;font-size:20px;padding:10px;border-radius:10px;color:#fff;background:var(--d)}
+.box{border:2px solid var(--d);border-radius:10px;padding:10px 12px;font-size:15.5px;position:relative}
+.box b{font-family:Archivo,sans-serif;display:block;font-size:16px}
+.box .lv{font-size:12.5px;font-weight:700;color:var(--d)}
+.arrow{text-align:center;color:var(--d);font-weight:800;line-height:1}
+.ccbox{grid-column:1/-1;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--card)}
+@media(max-width:560px){.dual{grid-template-columns:1fr}}
+.quote{font:600 clamp(19px,2.4vw,24px)/1.35 "Source Sans 3";font-style:italic;max-width:46ch;margin:10px 0 18px;border-left:5px solid var(--hlb);padding-left:16px}
+.qscore{font:700 15px Archivo,system-ui,sans-serif;color:var(--mut)}
+/* dissert */
+details{border:1.5px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+details>summary{cursor:pointer;padding:14px 16px;font:700 18px/1.3 Archivo,system-ui,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+details>summary::after{content:"+";font-size:22px;line-height:1}
+details[open]>summary::after{content:"–"}
+details>div{padding:0 16px 16px}
+.plan h5{font:700 16px Archivo,system-ui,sans-serif;margin:12px 0 4px}
+.plan ul{margin:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc h5{font:700 14px Archivo,system-ui,sans-serif;margin:0 0 6px}
+.pc .pr h5{color:var(--ok)}.pc .co h5{color:var(--ko)}
+@media(max-width:560px){.pc{grid-template-columns:1fr}}
+textarea{width:100%;font:16px/1.5 "Source Sans 3";padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:64px;resize:vertical}
+label.l{display:block;font:700 14px Archivo,system-ui,sans-serif;margin:10px 0 4px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+table.corr{width:100%;border-collapse:collapse;font-size:16px}
+table.corr th{text-align:left;font:700 15px Archivo,system-ui,sans-serif;border-bottom:2px solid var(--rouge);padding:8px}
+table.corr td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.corr td:first-child{color:var(--ko);text-decoration:line-through;text-decoration-thickness:1px}
+table.corr td:last-child{font-weight:600}
+footer{padding:40px 0 60px;color:var(--mut);font-size:15px}
+.view{display:none}.view.on{display:block}
+@media(max-width:600px){body{font-size:16px}.sub{top:61px}.spine a{grid-template-columns:minmax(0,1fr) auto}.spine .k{grid-column:1/-1}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font:700 13px Archivo,system-ui,sans-serif;color:var(--mut);text-decoration:none;display:inline-block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Navigation principale"><div class="wrap" id="nav"></div></nav>
+<main id="app"></main>
+<footer><div class="wrap">Site construit à partir de tes 11 fiches. Ce qui est marqué 💡 n'y figure pas, ce qui est marqué ⚠️ corrige une erreur. Tes scores et tes plans sont gardés dans ce navigateur uniquement.</div></footer>
+<script>
+// Contenu du cours, découpé par partie et sous-partie.
+// Conventions : .plus = 💡 pas dans la fiche | .fix = ⚠️ correction | .br = 🧠 brainrot | .enjeu = 🎯 enjeu dissert
+window.COURS = [
+{
+ id:"intro", nom:"Introduction", titre:"Penser le droit", couleur:"bleu",
+ accroche:"Avant d'apprendre les règles, on se demande ce qu'est le droit, d'où il vient et à quoi il sert. C'est la boîte à outils de toutes tes intros de dissert.",
+ sections:[
+ {id:"ecoles", titre:"Comment penser le droit ? Les écoles juridiques",
+  html:`
+<p>Le droit est un <b>concept</b> inscrit dans le temps et l'espace : on peut l'étudier sous un angle <b>philosophique, historique et sociologique</b>. Pour Muriel Fabre-Magnan, le droit est à la fois le <i>reflet</i> et le <i>ciment</i> de nos aspirations, mais aussi de nos failles. Toutes les relations sociales peuvent se traduire en langage juridique.</p>
+<h4>1. Le jusnaturalisme : il existe un droit au-dessus du droit</h4>
+<ul>
+<li><b>Droit naturel classique</b> (Antiquité puis pensée chrétienne) : pour <b>Platon</b>, la justice est morale et passe avant le droit ; pour <b>Aristote</b>, le droit doit être juste pour organiser les relations entre individus ; pour <b>saint Thomas d'Aquin</b>, il y a une <i>loi éternelle</i> (divine) et en dessous des <i>lois naturelles</i> : un ordre naturel des choses.</li>
+<li><b>Droit naturel moderne</b> : il se construit autour du <b>volontarisme</b> et de l'<b>individualisme</b>. <b>Hobbes</b> : l'état de nature est la guerre de tous contre tous, donc on passe un <i>contrat social</i>. <b>Grotius</b> et <b>Pufendorf</b> <i>laïcisent</i> le droit naturel : il vient de la raison humaine, plus de Dieu. On en hérite directement : l'article 1er de la DDHC dit que <i>« les hommes naissent et demeurent libres et égaux en droits »</i>.</li>
+</ul>
+<h4>2. L'école historique : le droit sort de l'histoire d'un peuple</h4>
+<p><b>Savigny</b> : le droit se transmet par le passé de la nation, c'est la conscience historique d'une communauté. Critique : c'est conservateur et ça rejette les influences étrangères.</p>
+<h4>3. L'école de l'exégèse : la loi, rien que la loi</h4>
+<p>Au XIX<sup>e</sup> siècle, après le Code civil, on applique le droit écrit <b>à la lettre</b>. La loi est jugée parfaite, donc le juge n'interprète pas : c'est le <i>positivisme légaliste</i>.</p>
+<h4>4. Le positivisme juridique : le seul droit est celui posé par l'État</h4>
+<p>On rejette le droit naturel : le droit est une construction sociale, et seul existe le <b>droit positif</b>, posé par l'État et sanctionné par la puissance publique. <b>Kelsen</b> repose sur 2 piliers : la <b>hiérarchie des normes</b> (la pyramide) et la <b>validité normative</b> (une norme est valide parce qu'elle respecte la norme du dessus). Au sommet se trouve la <b>Grundnorm</b> (norme fondamentale supposée), qui fonde la validité de la Constitution.</p>
+<div class="fix"><b>Correction :</b> ta fiche écrit « Einsemann » et « Grundorm ». Les bonnes orthographes sont <b>Charles Eisenmann</b> (juriste français qui a diffusé Kelsen en France) et <b>Grundnorm</b>.</div>
+<div class="br"><b>Kelsen, c'est le boss final de la pyramide.</b> Chaque norme a de l'aura seulement parce qu'elle en reçoit de celle du dessus. Et la Grundnorm, c'est le cheat code caché tout en haut, que personne n'a jamais vu mais qui fait marcher tout le jeu.</div>
+<div class="enjeu">Le débat <b>droit naturel / positivisme</b> pose la question du droit injuste : <i>une loi injuste reste-t-elle du droit ?</i> C'est une accroche parfaite pour un sujet « droit et morale » ou « qu'est-ce que le droit ? ».</div>`,
+  qcm:[
+   {q:"Pour Kelsen, pourquoi une norme est-elle obligatoire ?",o:["Parce qu'elle est juste","Parce qu'elle respecte la norme supérieure dont elle tire sa validité","Parce qu'elle est appliquée depuis longtemps","Parce que le juge l'a validée"],a:1,x:"C'est la théorie de la validité normative : la validité descend de norme en norme jusqu'à la Grundnorm.",e:"C'est le fondement de la hiérarchie des normes. Tu le réutilises pour le contrôle de constitutionnalité, Nicolo, etc."},
+   {q:"Quel courant considère que le juge ne doit pas interpréter la loi, car elle est parfaite ?",o:["L'école historique","Le jusnaturalisme moderne","L'école de l'exégèse","Le réalisme américain"],a:2,x:"L'école de l'exégèse (XIXe) applique littéralement le Code civil.",e:"Elle sert de base à la partie « le juge bouche de la loi » d'un sujet sur la jurisprudence."},
+   {q:"Grotius et Pufendorf ont surtout…",o:["laïcisé le droit naturel, désormais fondé sur la raison humaine","inventé la hiérarchie des normes","défendu le droit coutumier","créé le Conseil d'État"],a:0,x:"Avec eux, le droit naturel ne vient plus de Dieu mais de la raison.",e:"C'est le lien entre droit naturel et DDHC de 1789 : les droits « naturels et imprescriptibles »."},
+   {q:"Pour Savigny, le droit est avant tout…",o:["l'œuvre du législateur rationnel","l'expression de la conscience historique d'un peuple","un ordre divin","un rapport de domination"],a:1,x:"C'est l'école historique : le droit est le reflet d'une nation.",e:"Utile pour nuancer le légicentrisme : le droit ne naît pas seulement de la loi (cf. la coutume)."}
+  ]},
+ {id:"histoire", titre:"Histoire et traits identitaires du droit français",
+  html:`
+<h4>Les grandes étapes</h4>
+<ul>
+<li><b>Code d'Hammurabi</b> (Mésopotamie, vers 1750 av. J.-C.) : 282 dispositions sur le vol, le crime, la famille, les esclaves… On y trouve la <b>loi du talion</b> (« œil pour œil »), qui est en fait une première idée de <b>proportionnalité</b> entre dommage et sanction.</li>
+<li><b>Loi des XII Tables</b> (Rome, vers 450 av. J.-C.) : règles sur la famille et les biens.</li>
+<li><b>Codification de Justinien</b> (VI<sup>e</sup> s.) : le <i>Code</i> (constitutions impériales), le <i>Digeste</i> (avis des juristes) et les <i>Institutes</i> (manuel d'enseignement).</li>
+<li><b>Ancien Régime</b> : coutumes non écrites, droit canonique de l'Église (décret de Gratien).</li>
+<li><b>Sécularisation</b> : passage de la suzeraineté (seigneurs) à la souveraineté (le roi incarne l'État). L'<b>ordonnance de Villers-Cotterêts</b> impose le français dans les actes officiels.</li>
+<li><b>Révolution (1789)</b> : on veut une constitution écrite, l'égalité, et encadrer l'État par le droit écrit. En <b>1792</b>, l'état civil (naissances, décès, divorce) passe de l'Église à l'État.</li>
+<li><b>Code civil de 1804</b> (Napoléon) : un compromis entre la Révolution et l'individualisme libéral. Art. 2 : <i>« la loi ne dispose que pour l'avenir ; elle n'a point d'effet rétroactif »</i>. Art. 6 : on ne peut pas déroger par contrat aux lois d'ordre public et aux bonnes mœurs.</li>
+</ul>
+<div class="fix"><b>Corrections :</b> l'ordonnance de Villers-Cotterêts date de <b>1539</b>, pas de 1839. Sur ta fiche, les articles 2 et 6 sont rangés sous « 1792 », mais ce sont des articles du <b>Code civil de 1804</b>. Et l'<i>Habeas Corpus Act</i> anglais date de <b>1679</b>, pas de 1879.</div>
+<p>Carbonnier : <i>« la véritable constitution de la France, c'est le Code civil »</i>. Il structure toujours le mariage, le divorce, le PACS, la propriété et les successions.</p>
+<h4>Traits identitaires : France contre common law</h4>
+<table class="cmp"><tr><th>France (droit romano-germanique)</th><th>Common law (Angleterre, États-Unis…)</th></tr>
+<tr><td>Logique <b>rationaliste</b> : on croit en la loi écrite qui prévoit tout</td><td>Droit <b>procédural et concret</b>, centré sur les cas</td></tr>
+<tr><td>Le juge est « la bouche de la loi » (Montesquieu)</td><td><b>Règle du précédent</b> : les juges sont liés par les décisions antérieures</td></tr>
+<tr><td>On sépare le politique et le juridique</td><td>Magna Carta, Habeas Corpus : protection contre l'arbitraire</td></tr></table>
+<div class="br"><b>Common law = un lore canon.</b> Chaque ancien épisode (précédent) fixe ce que les suivants ont le droit de faire. En France, c'est plutôt un <b>reboot</b> à chaque procès : le juge repart du texte de loi.</div>
+<div class="enjeu">L'opposition France / common law est l'argument clé pour tout sujet sur la <b>jurisprudence comme source du droit</b> : pourquoi la France n'a-t-elle pas de règle du précédent ?</div>`,
+  qcm:[
+   {q:"Que montre la loi du talion dans le Code d'Hammurabi ?",o:["Une vengeance illimitée","Une première idée de proportionnalité entre dommage et sanction","L'abolition des peines","La séparation des pouvoirs"],a:1,x:"« Œil pour œil » limite la sanction au dommage : c'est l'ancêtre de la proportionnalité.",e:"Tu peux faire le lien avec le principe moderne de proportionnalité des peines (partie juge pénal)."},
+   {q:"En quelle année l'ordonnance de Villers-Cotterêts a-t-elle été prise ?",o:["1439","1539","1789","1839"],a:1,x:"1539 sous François Ier. Ta fiche dit 1839 : c'est une erreur.",e:"Elle illustre l'unification de l'État par la langue et le droit écrit."},
+   {q:"Selon l'article 2 du Code civil, la loi…",o:["est rétroactive","ne dispose que pour l'avenir","s'applique seulement aux commerçants","peut être écartée par contrat"],a:1,x:"Principe de non-rétroactivité de la loi.",e:"C'est un pilier de la sécurité juridique, que tu peux opposer à la coutume (incertaine)."},
+   {q:"Quel trait caractérise la common law ?",o:["La règle du précédent","L'interdiction pour le juge d'interpréter","L'absence de juges","Un Code civil unique"],a:0,x:"Les juges sont liés par les interprétations antérieures.",e:"C'est le contre-modèle à opposer à l'article 5 du Code civil (interdiction des arrêts de règlement)."}
+  ]},
+ {id:"morale", titre:"Rapport droit / morale (et religion)",
+  html:`
+<p>Le droit et la morale établissent tous deux des <b>règles de conduite</b> qui permettent la <b>paix sociale</b>. Mais ils ne fonctionnent pas pareil :</p>
+<table class="cmp"><tr><th></th><th>Droit</th><th>Morale</th></tr>
+<tr><td>Sanction</td><td>Par une <b>autorité publique</b>, obligatoire</td><td>Intérieure (conscience) ou sociale</td></tr>
+<tr><td>But</td><td>Ordre social, justice</td><td>Réduire les vices, perfectionner l'individu</td></tr></table>
+<ul>
+<li>La <b>prescription</b> empêche d'agir en justice après un certain délai : le droit peut donc laisser une faute impunie, ce que la morale ne ferait pas.</li>
+<li>L'<b>imprescriptibilité</b> (crimes contre l'humanité) répond au contraire à une exigence de justice.</li>
+<li>Xavier Lagarde : le droit est une <b>morale officielle</b>, c'est-à-dire des préceptes moraux sélectionnés et rendus obligatoires par la puissance publique.</li>
+<li>L'<b>éthique</b> remplace la morale dans certains domaines, comme la « personne raisonnable » en droit des contrats.</li>
+<li>Des <b>commandements</b> d'origine religieuse sont devenus des obligations juridiques : le respect dû au corps humain après la mort (art. 16-1-1 C. civ.) ou le <b>lancer de nains</b> (CE, 1995, Commune de Morsang-sur-Orge : la dignité humaine fait partie de l'ordre public).</li>
+</ul>
+<h4>Droit et religion</h4>
+<ul>
+<li>En Occident, le spirituel est séparé du temporel grâce à la <b>sécularisation</b>. Marcel Gauchet parle de « sortie de la religion » du monde moderne.</li>
+<li>Toute religion est dogmatique et normative, et imite le modèle de l'État. Dominique Sourdel : les règles religieuses peuvent s'appliquer aussi à la vie sociale et politique (en droit musulman, la charia ; en Égypte, l'article 2 de la Constitution en fait la source principale de la législation).</li>
+<li>Pour dépasser ces conflits : l'<b>universalisation des droits de l'Homme</b> autour de la <b>dignité</b>. Kant : <i>« l'Homme est une fin et jamais un moyen »</i>.</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche :</b> Marcel Gauchet développe cette idée dans <i>Le Désenchantement du monde</i> (1985). Et le principe de sauvegarde de la dignité humaine a été consacré par le Conseil constitutionnel dans sa décision « Bioéthique » du 27 juillet 1994.</div>
+<div class="br"><b>Morale = ta conscience qui te juge. Droit = l'arbitre qui siffle.</b> Tu peux te sentir <i>cooked</i> moralement sans prendre de carton rouge, et à l'inverse la prescription, c'est l'arbitre qui ne revient pas sur une action trop ancienne, même si c'était faute.</div>
+<div class="enjeu">Sujet type : « Le droit doit-il être moral ? ». Ta partie I montre qu'ils sont proches (valeurs, dignité), ta partie II qu'ils sont distincts (sanction, positivisme, laïcité).</div>`,
+  qcm:[
+   {q:"Qu'est-ce qui distingue principalement le droit de la morale ?",o:["Le droit n'a pas de règles de conduite","La sanction du droit est prononcée par une autorité publique","La morale est écrite","La morale est imprescriptible"],a:1,x:"Le critère classique de distinction est la sanction étatique.",e:"C'est le critère qu'il faut définir dès l'intro d'un sujet droit/morale."},
+   {q:"L'arrêt Commune de Morsang-sur-Orge (CE, 1995) montre que…",o:["la dignité humaine fait partie de l'ordre public","le maire ne peut jamais interdire un spectacle","la morale n'a aucune place en droit","la coutume prime la loi"],a:0,x:"Le lancer de nains a été interdit au nom de la dignité, même avec le consentement de la personne.",e:"C'est l'exemple parfait d'une valeur morale devenue norme juridique (police administrative, ordre public immatériel)."},
+   {q:"Pour Xavier Lagarde, le droit est…",o:["une violence symbolique","une morale officielle","un tas de droit","la bouche de la loi"],a:1,x:"Ce sont des préceptes moraux sélectionnés puis rendus obligatoires par la puissance publique.",e:"La citation se place facilement en accroche ou en I.A d'un sujet droit/morale."},
+   {q:"La prescription illustre…",o:["la fusion du droit et de la morale","le fait que le droit peut renoncer à sanctionner une faute pour la sécurité juridique","l'imprescriptibilité des crimes","l'absence de juge"],a:1,x:"Après un délai, l'action en justice n'est plus possible.",e:"C'est un argument de la partie « droit et morale sont distincts »."}
+  ]},
+ {id:"finalites", titre:"À quoi sert le droit ? Finalités et régulation sociale",
+  html:`
+<h4>Des finalités politiques et sociales</h4>
+<ul>
+<li>Le droit encadre la vie sociale, <b>civilise</b> la société et contient la violence. Il doit être <b>neutre</b>, exprimer des valeurs et mettre en forme le politique.</li>
+<li>Fabre-Magnan : ériger quelque chose en norme, c'est lui donner une valeur.</li>
+<li>Pour être respecté, il doit être <b>légitime</b> et doublement reconnu : on reconnaît l'<b>autorité</b> qui le produit et la <b>règle</b> elle-même. La justice est rendue <i>au nom du peuple français</i>, qui est à la fois gouverné et gouvernant.</li>
+<li>Il doit préserver les droits naturels et imprescriptibles de l'Homme (DDHC 1789).</li>
+<li><b>Limites</b> : avec la mondialisation, l'État est marginalisé (désétatisation, déterritorialisation), et les réalités transnationales sont difficiles à réguler (bioéthique, fin de vie, tentation de laisser décider des experts, ou « épistocratie »).</li>
+<li>Le droit doit poser un cadre sans être trop interventionniste : c'est un <b>facilitateur</b>.</li>
+</ul>
+<h4>L'épanouissement des droits individuels</h4>
+<p>Trois générations de droits : les <b>droits-libertés</b> (l'État s'abstient), les <b>droits-créances</b> (l'État intervient : santé, éducation) et les <b>droits de solidarité</b> (environnement). Avec l'effervescence des droits subjectifs, chacun revendique ses particularismes. Carcassonne : <i>« l'État de droit est devenu un tas de droits »</i>.</p>
+<h4>Les critiques</h4>
+<ul>
+<li><b>Marx</b> : les droits de l'Homme sont bourgeois et renforcent la domination sur le prolétariat.</li>
+<li><b>Bourdieu</b> : la rationalité juridique conserve l'ordre social, c'est une <b>violence symbolique</b> ; « les juristes sont les gardiens de l'hypocrisie collective ».</li>
+<li><b>Carbonnier</b> : peut-on raisonnablement exiger du citoyen lambda qu'il maîtrise le flux du Journal officiel ? (C'est la limite de l'adage « nul n'est censé ignorer la loi ».)</li>
+</ul>
+<div class="fix"><b>Précision :</b> ta fiche parle de « Law in Contest ». Le courant américain auquel ton cours fait sûrement référence est le <b>réalisme juridique américain</b>, avec l'opposition de Roscoe Pound entre <i>law in books</i> (le droit des textes) et <i>law in action</i> (le droit réellement appliqué). Vérifie avec tes notes de CM.</div>
+<h4>Régulation sociale et encadrement du conflit</h4>
+<ul>
+<li>La <b>démocratie</b> est le lieu du <i>conflit civilisateur</i> : on règle les désaccords par le droit, pas par la force.</li>
+<li>Le droit et la justice sont <b>constitutifs du politique</b> : le juge est « le gardien des promesses ».</li>
+<li>Contre Bourdieu, <b>Liora Israël</b> : le droit est parfois un outil de domination, mais il peut aussi être protecteur, voire offensif (les militants s'en servent comme d'une arme).</li>
+<li>Le prétoire est le lieu de la <i>disputatio</i> : procès équitable, contradictoire. <b>Ricœur</b> : la justice, c'est le lieu où <i>la parole l'emporte sur la violence</i>.</li>
+</ul>
+<div class="fix"><b>Correction :</b> l'autrice s'appelle <b>Liora Israël</b>, pas « Liroa ».</div>
+<div class="br"><b>Ricœur, c'est le passage du combat de boxe au débat.</b> On remplace les poings par des arguments, et le juge est l'arbitre. Bourdieu, lui, dit que le débat est truqué : le juriste a du <i>rizz</i> grâce à son vocabulaire et il gagne toujours.</div>
+<div class="enjeu">Sujet type : « À quoi sert le droit ? » Plan possible : I. Un instrument de paix sociale et de protection des droits / II. Un instrument critiqué (domination, inflation, mondialisation) mais réappropriable (Liora Israël).</div>`,
+  qcm:[
+   {q:"Quelle est la thèse de Bourdieu sur le droit ?",o:["Le droit est un ciment social neutre","La rationalité juridique est une violence symbolique qui conserve l'ordre social","Le droit est la bouche de la loi","Le droit n'existe pas sans religion"],a:1,x:"Pour Bourdieu, le droit masque des rapports de domination.",e:"C'est la critique à présenter avant de la nuancer avec Liora Israël (le droit comme arme)."},
+   {q:"Les droits-créances sont des droits qui…",o:["exigent l'abstention de l'État","exigent une intervention de l'État (santé, éducation)","ne concernent que l'environnement","sont réservés aux entreprises"],a:1,x:"Libertés = l'État s'abstient ; créances = l'État agit ; solidarité = environnement, paix.",e:"C'est utile pour un sujet sur l'expansion des droits subjectifs et le « tas de droits » (Carcassonne)."},
+   {q:"Pour Ricœur, le procès est…",o:["un rituel inutile","le lieu de la société où la parole l'emporte sur la violence","un outil de domination","une source de coutume"],a:1,x:"La justice remplace la vengeance par la parole contradictoire.",e:"Elle fait une bonne accroche pour un sujet sur le juge ou la fonction du droit."},
+   {q:"Pourquoi la mondialisation fragilise-t-elle le droit étatique ?",o:["Elle supprime les juges","Elle crée des réalités transnationales difficiles à réguler par un seul État","Elle interdit les traités","Elle impose la coutume"],a:1,x:"On parle de désétatisation et de déterritorialisation.",e:"C'est le lien avec la partie sur les sources internationales et européennes."}
+  ]},
+ {id:"summa", titre:"La summa divisio : droit public / droit privé",
+  html:`
+<div class="duo"><div><h4>Droit privé</h4><p>Ensemble des règles qui régissent les rapports entre <b>personnes privées</b> (physiques et morales). Il cherche à rétablir l'<b>égalité</b> entre elles.</p><ul><li>Droit civil (personnes, famille, biens, obligations)</li><li>Droit pénal (crimes, délits)</li><li>Droit social (travail)</li></ul></div>
+<div><h4>Droit public</h4><p>Cornu : les règles relatives à l'<b>organisation et au fonctionnement de l'État</b> et des collectivités. Il poursuit l'<b>intérêt général</b>. Il a des racines historiques : l'État fort depuis la monarchie, qui détient le monopole de la contrainte.</p><ul><li>Droit constitutionnel</li><li>Droit administratif</li><li>Droit de la fonction publique, des marchés publics</li></ul></div></div>
+<p>Eisenmann : ce sont des branches <b>disciplinaires</b>, c'est-à-dire des façons de classer et d'enseigner plus qu'une frontière naturelle.</p>
+<p>Ce dualisme se retrouve dans les <b>juridictions</b> : l'ordre <b>judiciaire</b> (Cour de cassation) et l'ordre <b>administratif</b> (Conseil d'État). Pour savoir quel juge est compétent :</p>
+<ul>
+<li>la <b>compétence <i>ratione materiae</i></b> : selon la matière du litige ;</li>
+<li>la <b>compétence d'attribution</b> : un texte désigne le juge compétent ;</li>
+<li>la <b>question préjudicielle</b> : un juge sursoit à statuer et pose une question à l'autre ordre ;</li>
+<li>le <b>Tribunal des conflits</b> : en cas de <i>conflit positif</i>, les deux ordres se disent compétents ; en cas de <i>conflit négatif</i>, aucun ne l'est.</li>
+</ul>
+<div class="fix"><b>Corrections :</b> on écrit <i>ratione materiae</i> (et non « matériaux »). Et la question préjudicielle va <b>dans les deux sens</b> : le juge judiciaire peut aussi en poser une au juge administratif, par exemple sur la légalité d'un acte administratif.</div>
+<h4>Une distinction dépassée ?</h4>
+<ul>
+<li><b>Subjectivation du droit administratif</b> : l'administré devient un partenaire de l'administration, et les relations se rééquilibrent.</li>
+<li><b>Internationalisation</b> : droit international public (entre États) et privé (personnes privées dans une relation internationale).</li>
+<li><b>Constitutionnalisation</b> : toutes les branches sont soumises à la Constitution. Favoreu : <i>« le constitutionnel est en train de colorer l'ensemble des branches du droit »</i>.</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche :</b> le Tribunal des conflits a été créé par la loi du 24 mai 1872. Son arrêt le plus célèbre est <b>Blanco (8 février 1873)</b> : la responsabilité de l'État pour ses services publics relève du juge administratif et de règles spéciales, pas du Code civil. C'est un arrêt fondateur du droit administratif.</div>
+<div class="br"><b>La summa divisio, c'est la ligne de séparation dans la cour du lycée.</b> Au début, chacun reste de son côté. Mais la Constitution, c'est le surveillant qui passe partout (Favoreu), et l'UE, le prof qui fait un projet commun aux deux classes.</div>
+<div class="enjeu">Sujet très probable : <b>« La summa divisio droit public / droit privé est-elle dépassée ? »</b> Cette sous-partie donne toute ta partie II.</div>`,
+  qcm:[
+   {q:"Le droit public poursuit principalement…",o:["l'égalité entre particuliers","l'intérêt général","le profit","la coutume"],a:1,x:"C'est ce que dit la définition de Cornu, avec l'idée de prérogatives de puissance publique.",e:"C'est le critère de finalité à poser dans la définition de ton intro."},
+   {q:"Le Tribunal des conflits tranche…",o:["les QPC","les conflits de compétence entre l'ordre judiciaire et l'ordre administratif","les litiges commerciaux","les recours devant la CEDH"],a:1,x:"Conflit positif : les deux ordres se disent compétents. Conflit négatif : aucun ne l'est.",e:"C'est la preuve institutionnelle que la summa divisio structure encore le système."},
+   {q:"Selon Favoreu, quel phénomène relativise la summa divisio ?",o:["La décentralisation","La constitutionnalisation des branches du droit","La coutume","Le droit canonique"],a:1,x:"« Le constitutionnel colore l'ensemble des branches du droit. »",e:"C'est l'argument du II.B : un dépassement par le haut."},
+   {q:"Pour Eisenmann, droit public et droit privé sont…",o:["des ordres naturels et éternels","des branches disciplinaires","des juridictions","des sources du droit"],a:1,x:"C'est une classification utile pour enseigner, plus qu'une réalité absolue.",e:"Sa citation se place bien dans l'intro d'un sujet sur la summa divisio."}
+  ]}
+ ]},
+{
+ id:"sources", nom:"Partie 1 · Chapitre 1", titre:"Les sources de la règle de droit", couleur:"rouge",
+ accroche:"D'où viennent les règles ? Des textes écrits (nationaux, puis internationaux) et des sources non écrites (coutume, jurisprudence). Tout se range dans la pyramide de Kelsen.",
+ sections:[
+ {id:"constitution", titre:"La Constitution",
+  html:`
+<p>Une règle de droit a 4 caractères : elle est <b>générale et abstraite</b>, <b>permanente</b>, <b>obligatoire</b> (sanctionnée) et <b>normative</b>. Hauriou : <i>« ce sont les institutions qui font les règles et non l'inverse »</i>.</p>
+<h4>Constitution et constitutionnalisme</h4>
+<ul>
+<li><b>Cornu</b> : la Constitution est l'ensemble des règles suprêmes qui fondent l'autorité de l'État, organisent ses institutions, leur donnent des pouvoirs et leur imposent des limites.</li>
+<li>Olivier Beaud : elle devient une notion juridique parce qu'elle sépare le légal de l'illégal, le constitutionnel de l'inconstitutionnel.</li>
+<li>Le <b>constitutionnalisme</b> est une philosophie libérale : limiter le pouvoir pour garantir les libertés. Article 16 DDHC : <i>une société sans garantie des droits ni séparation des pouvoirs « n'a point de Constitution »</i>.</li>
+</ul>
+<div class="duo"><div><h4>Définition formelle</h4><p>Ce sont les normes qui ont une valeur supérieure aux autres. Elles sont écrites et <b>rigides</b> (difficiles à réviser).</p></div><div><h4>Définition matérielle</h4><p>C'est le <b>contenu</b> : toutes les règles qui portent sur l'organisation du pouvoir, qu'elles soient écrites ou non.</p></div></div>
+<h4>Ses fonctions</h4>
+<p>Une fonction <b>politique</b> : elle organise et légitime le pouvoir. Une fonction <b>sociale</b> : elle renvoie à la nation, aux droits de 1789 et au pacte social.</p>
+<h4>L'État de droit et la conquête du contrôle de constitutionnalité</h4>
+<ol class="steps">
+<li><b>L'État légal</b> (Carré de Malberg) : l'administration est soumise à la loi, mais la loi n'est soumise à rien. C'est le légicentrisme.</li>
+<li><b>CE, 1936, Arrighi</b> : le juge administratif refuse de contrôler une loi. C'est la théorie de la <b>loi-écran</b>.</li>
+<li><b>1958</b> : création du Conseil constitutionnel, d'abord pour contrôler la procédure. Debré : contrôler la loi n'est ni dans l'esprit du régime parlementaire ni dans la tradition française. Janot craint un « gouvernement des juges » si le Préambule a une valeur constitutionnelle.</li>
+<li><b>CC, 16 juillet 1971, Liberté d'association</b> : le CC se fonde sur le Préambule et contrôle la loi au regard des droits et libertés. C'est la naissance du <b>bloc de constitutionnalité</b> : Préambule de 1946, DDHC, principes fondamentaux reconnus par les lois de la République (PFRLR), puis Charte de l'environnement (2004).</li>
+<li>Interprétations créatrices du CC : en <b>2018</b>, il tire de la devise « fraternité » un principe qui protège l'aide humanitaire aux étrangers ; en <b>2019</b>, il dégage l'exigence de protection de l'intérêt supérieur de l'enfant des alinéas 10 et 11 du Préambule de 1946.</li>
+</ol>
+<div class="plus"><b>Pas dans la fiche :</b> la décision « fraternité » date du 6 juillet 2018 (affaire Cédric Herrou). Celle sur l'intérêt supérieur de l'enfant date du 21 mars 2019 (tests osseux).</div>
+<div class="br"><b>1971, c'est l'arc où le CC passe de NPC à main character.</b> Créé pour surveiller le Parlement, il s'auto-buff en lisant le Préambule et se met à protéger les libertés.</div>
+<div class="enjeu">Le passage de l'<b>État légal</b> à l'<b>État de droit</b> est LE fil rouge du cours. Il sert pour des sujets sur la loi, le CC, la hiérarchie des normes, le juge.</div>`,
+  qcm:[
+   {q:"Quelle décision du Conseil constitutionnel fonde le bloc de constitutionnalité ?",o:["6 novembre 1962","16 juillet 1971, Liberté d'association","15 janvier 1975, IVG","6 juillet 2018"],a:1,x:"En 1971, le CC intègre le Préambule et contrôle la loi au regard des libertés.",e:"C'est le tournant à citer dans tout sujet sur le CC ou l'État de droit."},
+   {q:"Selon l'arrêt Arrighi (CE, 1936)…",o:["le juge administratif contrôle la constitutionnalité des lois","le juge administratif refuse de contrôler la loi (théorie de la loi-écran)","les traités priment sur les lois","la coutume est abrogée"],a:1,x:"Le juge ne peut pas censurer une loi : elle fait écran entre l'acte et la Constitution.",e:"Il illustre le légicentrisme français avant 1958 et 1971."},
+   {q:"La définition formelle de la Constitution renvoie…",o:["au contenu des règles sur le pouvoir","à la place supérieure des normes et à leur procédure rigide de révision","aux seules règles non écrites","aux traités"],a:1,x:"Formelle = la forme et la place ; matérielle = le contenu.",e:"C'est une définition à poser dans l'intro de tout sujet constitutionnel."},
+   {q:"Selon l'article 16 de la DDHC, une société n'a pas de Constitution si…",o:["elle n'a pas de roi","la garantie des droits n'est pas assurée et la séparation des pouvoirs n'est pas déterminée","elle n'a pas de Code civil","elle est fédérale"],a:1,x:"C'est la définition libérale du constitutionnalisme.",e:"Cette accroche marche pour un sujet sur la Constitution ou l'État de droit."}
+  ]},
+ {id:"loi", titre:"La loi et les règlements",
+  html:`
+<h4>Définition de la loi</h4>
+<p>Article 6 DDHC : <i>« la loi est l'expression de la volonté générale »</i>. C'est un acte juridique et un instrument de gouvernement, et le Parlement incarne la représentation nationale. Ses caractères : <b>écrite, générale, permanente, impersonnelle</b>, <b>normative et impérative</b>. Elle reconnaît des droits et impose des obligations. Elle <b>unifie</b> et est <b>égalitaire</b>, parce qu'elle est nationale.</p>
+<h4>Les critères de la loi (article 34 de la Constitution)</h4>
+<ul>
+<li><b>Organique</b> : elle est votée par le Parlement. À nuancer : l'<b>article 11</b> permet le <b>référendum</b>, où le peuple adopte lui-même la loi. Le CC refuse de contrôler les lois référendaires (<b>6 novembre 1962</b>).</li>
+<li><b>Matériel</b> : l'article 34 fixe le <b>domaine</b> de la loi (des règles dans certaines matières, des principes fondamentaux dans d'autres).</li>
+</ul>
+<p>Le cycle de vie d'une loi : elle est <b>promulguée</b> par le Président (elle existe), <b>publiée</b> (elle entre en vigueur), éventuellement <b>contrôlée</b> par le CC (a priori ou par QPC), puis <b>abrogée</b>.</p>
+<h4>Une passion française en crise</h4>
+<ul>
+<li>La loi est sacrée parce qu'elle vient de la <b>souveraineté nationale</b> et du suffrage universel.</li>
+<li>En 1958, la loi se fait souvent hors du Parlement : la plupart sont des <b>projets</b> rédigés dans les cabinets ministériels.</li>
+<li>Carcassonne : légiférer est devenu un réflexe ; chaque fait divers au journal de 20 h donne une loi.</li>
+<li>Les lois sont trop longues et mal rédigées : ce sont des « <b>neutrons législatifs</b> », sans charge normative (loi de 2005 sur l'avenir de l'école).</li>
+<li>Remèdes : la <b>révision de 2008</b> oblige le gouvernement à réaliser des <b>études d'impact</b> ; le Parlement peut voter des <b>résolutions</b> (avis sur un sujet).</li>
+</ul>
+<div class="fix"><b>Correction :</b> les résolutions sont prévues par l'<b>article 34-1</b> de la Constitution, pas par l'article 24-1.</div>
+<div class="plus"><b>Pas dans la fiche :</b> dans sa décision du 21 avril 2005 (loi Fillon sur l'école), le CC a censuré des dispositions « manifestement dépourvues de toute portée normative ». Et dans sa décision du 23 août 1985, il formule : <i>la loi votée n'exprime la volonté générale que dans le respect de la Constitution</i>. C'est une super citation pour une dissert sur la loi.</div>
+<h4>Les règlements</h4>
+<ul>
+<li><b>Article 21</b> : le Premier ministre exerce le pouvoir réglementaire. Il est aussi reconnu aux ministres et aux autorités décentralisées (décrets, arrêtés).</li>
+<li><b>Règlement autonome</b> (<b>article 37</b>) : tout ce qui ne relève pas du domaine de la loi (art. 34) relève du règlement.</li>
+<li><b>Règlement d'application</b> : la loi pose des principes, le décret précise comment les appliquer. Il est indispensable pour que la loi s'applique concrètement.</li>
+</ul>
+<div class="br"><b>La loi en 2026, c'est la tendance TikTok du jour.</b> Un fait divers à 20 h, une loi à 21 h. Les neutrons législatifs, c'est du contenu sans substance : beaucoup de vues, zéro portée normative.</div>
+<div class="enjeu">Sujet hyper probable : <b>« La loi est-elle encore l'expression de la volonté générale ? »</b> I : la loi consacrée (art. 6 DDHC, souveraineté). II : la loi désacralisée (art. 34/37, CC, traités, inflation).</div>`,
+  qcm:[
+   {q:"Quel article de la Constitution définit le domaine de la loi ?",o:["Article 21","Article 34","Article 37","Article 55"],a:1,x:"L'article 34 fixe le domaine de la loi, l'article 37 donne tout le reste au règlement.",e:"Il prouve qu'en 1958 la loi n'est plus « souveraine » : son domaine est limité."},
+   {q:"Le règlement autonome est prévu par…",o:["l'article 37","l'article 11","l'article 53","l'article 61-1"],a:0,x:"Tout ce qui ne relève pas de l'article 34 relève du pouvoir réglementaire autonome.",e:"C'est la rationalisation du parlementarisme, un argument pour « la loi désacralisée »."},
+   {q:"Que décide le CC le 6 novembre 1962 ?",o:["Il contrôle les lois référendaires","Il refuse de contrôler les lois référendaires, expression directe de la souveraineté nationale","Il crée la QPC","Il contrôle les traités"],a:1,x:"Il ne contrôle pas ce que le peuple souverain adopte directement.",e:"Il montre la limite du contrôle de constitutionnalité, utile pour le sujet sur le CC."},
+   {q:"Les « neutrons législatifs » désignent…",o:["des lois sans portée normative","des lois référendaires","des règlements autonomes","des lois de finances"],a:0,x:"Ce sont des dispositions bavardes et déclaratives, sans charge normative.",e:"C'est l'illustration de la crise de la loi : inflation et mauvaise qualité (Carcassonne)."},
+   {q:"Quelle différence y a-t-il entre promulgation et publication ?",o:["Il n'y en a aucune","La promulgation atteste l'existence de la loi, la publication la rend opposable (entrée en vigueur)","La publication est faite par le Parlement","La promulgation est faite par le CC"],a:1,x:"Le Président promulgue, puis la loi est publiée au JO.",e:"C'est une précision technique qui montre au correcteur que tu maîtrises le vocabulaire."}
+  ]},
+ {id:"traites", titre:"Les traités internationaux",
+  html:`
+<p>Les sources de droit s'internationalisent : la <b>mondialisation</b> renforce les interdépendances entre États, et la construction européenne a un impact direct sur l'ordre juridique national.</p>
+<p>Un <b>traité</b> est un accord de volontés entre États (ou organisations internationales) qui les lie par des obligations : il produit des règles de droit.</p>
+<h4>Élaboration</h4>
+<ul>
+<li><b>Article 52</b> : le Président négocie et ratifie. <b>Article 53</b> : certains traités ne peuvent être ratifiés qu'en vertu d'une <b>loi</b>, donc après autorisation du Parlement.</li>
+<li><b>Article 54</b> : on peut saisir le CC ; si le traité contient une clause contraire à la Constitution, il faut <b>réviser la Constitution</b> avant de le ratifier. Cela montre la supériorité de la Constitution sur les traités en droit interne.</li>
+</ul>
+<div class="fix"><b>Précision :</b> ta fiche dit que le Président ratifie et que le Parlement « approuve ». Plus exactement, le Parlement <b>autorise</b> la ratification par une loi (art. 53), et cette loi intervient <i>avant</i> la ratification. L'article 52 n'est pas sur ta fiche mais il fonde le rôle du Président.</div>
+<h4>Application</h4>
+<ul>
+<li><b>Article 55</b> : les traités régulièrement ratifiés et publiés ont une <b>autorité supérieure à celle des lois</b>, <b>sous réserve de réciprocité</b> (l'autre État doit l'appliquer aussi). C'est l'<i>exception d'inexécution</i>, qui ne joue pas pour le droit de l'UE, les traités multilatéraux et les droits de l'Homme.</li>
+</ul>
+<h4>Qui contrôle qu'une loi respecte un traité ? (le contrôle de conventionnalité)</h4>
+<ol class="steps">
+<li><b>CC, 15 janvier 1975, IVG</b> : le CC se déclare <b>incompétent</b> pour contrôler la conformité d'une loi à un traité. Il ne contrôle que la constitutionnalité.</li>
+<li><b>Cass., ch. mixte, 24 mai 1975, Société des cafés Jacques Vabre</b> : le juge judiciaire accepte d'écarter une loi postérieure contraire à un traité.</li>
+<li><b>CE, Ass., 20 octobre 1989, Nicolo</b> : le Conseil d'État accepte à son tour de contrôler la compatibilité d'une loi, <b>même postérieure</b>, avec un traité.</li>
+</ol>
+<div class="fix"><b>Corrections :</b> l'arrêt de la Cour de cassation s'appelle <b>Jacques Vabre</b> (pas « Jacquemart »), et Nicolo date du 20 octobre <b>1989</b> (ta fiche dit « 19889 »).</div>
+<div class="plus"><b>Pas dans la fiche :</b> en droit interne, la Constitution reste au-dessus des traités. C'est ce qu'ont jugé le CE (<b>Sarran, 30 octobre 1998</b>) et la Cour de cassation (<b>Fraisse, 2 juin 2000</b>). C'est un excellent argument de nuance.</div>
+<div class="br"><b>Le CC en 1975 : « pas mon taf ».</b> Alors la Cour de cassation se <i>lock in</i> la même année (Jacques Vabre), et le CE met 14 ans à suivre (Nicolo 1989). Le CE, c'est le pote qui arrive en retard à la soirée mais qui finit par venir.</div>
+<div class="enjeu">La chronologie <b>IVG 1975 → Jacques Vabre 1975 → Nicolo 1989</b> est ton II.A parfait pour un sujet sur la place des traités, ou sur les juges et la loi.</div>`,
+  qcm:[
+   {q:"Selon l'article 55, les traités ont une autorité…",o:["inférieure à celle des lois","supérieure à celle des lois, sous réserve de réciprocité","supérieure à la Constitution","égale aux règlements"],a:1,x:"Ils sont supra-législatifs, sous réserve d'application par l'autre partie.",e:"C'est la base textuelle de toute dissert sur la hiérarchie des normes."},
+   {q:"Dans sa décision IVG du 15 janvier 1975, le CC…",o:["contrôle la loi au regard d'un traité","se déclare incompétent pour exercer le contrôle de conventionnalité","déclare l'IVG inconstitutionnelle","crée la QPC"],a:1,x:"Il ne contrôle que la constitutionnalité, et laisse le contrôle de conventionnalité aux juges ordinaires.",e:"C'est un argument pour dire que le CC n'est pas une cour suprême."},
+   {q:"Par quel arrêt le Conseil d'État accepte-t-il d'écarter une loi postérieure contraire à un traité ?",o:["Cadot, 1889","Arrighi, 1936","Nicolo, 1989","AC!, 2004"],a:2,x:"Nicolo, 20 octobre 1989 (Assemblée).",e:"C'est la fin de la loi-écran face aux traités : le juge administratif peut écarter une loi."},
+   {q:"Selon l'article 54, si un traité est contraire à la Constitution…",o:["il s'applique quand même","il faut réviser la Constitution avant de le ratifier","il est automatiquement abrogé","la loi tranche"],a:1,x:"Le CC peut être saisi, et une révision s'impose avant la ratification.",e:"C'est la preuve qu'en droit interne, la Constitution reste au sommet (avec Sarran en complément)."}
+  ]},
+ {id:"ue", titre:"Le droit de l'UE et la Convention européenne des droits de l'Homme",
+  html:`
+<h4>Le droit primaire de l'UE : les traités fondateurs</h4>
+<ul>
+<li>Ce sont les normes à la base de l'ordre juridique européen, de nature constitutionnelle et institutionnelle.</li>
+<li><b>Traité de Lisbonne</b> (2007, en vigueur en 2009), qui modifie Maastricht (1992). Il contient le <b>TUE</b> (traité sur l'Union européenne), le <b>TFUE</b> (traité sur le fonctionnement) et les actes d'adhésion.</li>
+<li><b>Acte du 20 septembre 1976</b> : il institue l'élection du <b>Parlement européen</b> au suffrage universel direct.</li>
+<li><b>Charte des droits fondamentaux</b> (2000) : 6 thèmes (dignité, libertés, égalité, solidarité, citoyenneté, justice). Selon l'art. 6§1 TUE, elle a la même valeur juridique que les traités. Elle ne s'impose aux États <b>que lorsqu'ils mettent en œuvre le droit de l'UE</b>.</li>
+</ul>
+<div class="fix"><b>Corrections :</b> l'acte de 1976 porte sur l'élection du <b>Parlement européen</b> (pas « des traités »). L'arrêt Stork de la CJCE date du <b>4 février 1959</b> (pas 1979) : la Cour y refuse de contrôler les actes communautaires au regard du droit constitutionnel allemand. L'article de la Charte qui limite son application aux États mettant en œuvre le droit de l'UE est l'<b>article 51</b>, pas le 61.</div>
+<h4>Le droit dérivé : les actes adoptés par les institutions</h4>
+<table class="cmp"><tr><th>Règlement</th><th>Directive</th></tr>
+<tr><td>Portée <b>générale</b>, obligatoire dans tous ses éléments</td><td>Elle fixe un <b>objectif à atteindre</b> et laisse aux États le choix des moyens</td></tr>
+<tr><td>Il s'applique <b>directement</b> dans tous les États, sans adaptation</td><td>Elle doit être <b>transposée</b> dans le droit national (dans un délai, souvent 2 ans)</td></tr>
+<tr><td>Effet direct <b>vertical</b> (contre l'État) et <b>horizontal</b> (entre particuliers)</td><td>Sinon, l'État est condamné par la CJUE (manquement)</td></tr></table>
+<p>Article 288 TFUE : <i>la directive lie les États quant au résultat, en leur laissant la compétence quant à la forme et aux moyens</i>.</p>
+<h4>La primauté du droit de l'UE : une jurisprudence intégrationniste</h4>
+<ul>
+<li><b>CJCE, 15 juillet 1964, Costa c/ ENEL</b> : principe de <b>primauté</b>. Le droit communautaire, issu d'une source autonome, ne peut pas se voir opposer un texte interne, sinon la Communauté s'effondre.</li>
+<li><b>CJCE, 9 mars 1978, Simmenthal</b> : le juge national doit laisser inappliquée toute norme interne contraire, <b>même postérieure</b>, sans attendre qu'elle soit abrogée.</li>
+<li>En France : l'<b>article 88-1</b> (révision de 1992) dit que la République participe à l'UE. Il fonde une <b>obligation constitutionnelle de transposer les directives</b>.</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche :</b> l'<b>effet direct</b> a été posé par l'arrêt <b>Van Gend en Loos (CJCE, 5 février 1963)</b>, un an avant Costa. Les deux arrêts forment le duo fondateur de l'ordre juridique européen.</div>
+<h4>La Convention européenne des droits de l'Homme (Conseil de l'Europe ≠ UE)</h4>
+<ul>
+<li>Le <b>Conseil de l'Europe</b> (46 États membres aujourd'hui) promeut les droits de l'Homme. Attention, il n'a rien à voir avec l'UE.</li>
+<li>La <b>Convention</b> est signée en 1950 et entre en vigueur en 1953. Elle protège la vie, la famille, la religion, l'expression, l'association…</li>
+<li>Le juge est la <b>Cour européenne des droits de l'Homme</b> (Strasbourg), avec 2 recours : <b>interétatique</b> et <b>individuel</b> (toute personne physique ou morale qui se dit victime).</li>
+<li>Conditions : avoir <b>épuisé les voies de recours internes</b> et agir dans un délai court après la décision interne définitive.</li>
+<li>Limites : la Cour ne peut ni casser une décision nationale ni contraindre l'État à exécuter son arrêt. L'État garde une <b>marge d'appréciation</b>.</li>
+<li>La jurisprudence renforce la Convention : <b>Airey c/ Irlande (1979)</b> exige des droits « concrets et effectifs », pas théoriques ou illusoires. L'<b>article 8</b> (vie privée et familiale) est interprété largement (identité, sexualité, corps).</li>
+</ul>
+<div class="fix"><b>Corrections :</b> la France n'a ratifié la Convention qu'en <b>1974</b> (pas 1973), et le droit de recours individuel n'a été accepté qu'en 1981. La Convention compte <b>59 articles</b>, pas 50. Le délai de saisine de la Cour est aujourd'hui de <b>4 mois</b> (6 mois avant 2022) après la décision interne définitive : ce n'est pas un minimum mais un maximum. « Le DE des DH » sur ta fiche désigne le droit européen des droits de l'Homme.</div>
+<div class="br"><b>Costa c/ ENEL = +1000 aura pour le droit de l'UE.</b> Peu importe la loi française, l'UE garde la priorité. Simmenthal, c'est le <i>speedrun</i> : le juge n'attend même pas que la loi soit abrogée, il l'écarte direct. Et la CEDH, c'est le prof qui met une mauvaise note mais qui ne peut pas t'obliger à refaire le devoir.</div>
+<div class="enjeu">À retenir : <b>UE (Luxembourg) ≠ CEDH (Strasbourg)</b>. Les confondre en dissert, c'est perdre 3 points immédiatement. Utilise la primauté (Costa, Simmenthal) dans un sujet sur la hiérarchie des normes, et l'effectivité des arrêts CEDH pour nuancer.</div>`,
+  qcm:[
+   {q:"Quelle est la différence majeure entre un règlement et une directive de l'UE ?",o:["Le règlement doit être transposé, pas la directive","Le règlement s'applique directement, la directive fixe un résultat à atteindre et doit être transposée","Ils sont identiques","La directive ne lie pas les États"],a:1,x:"Article 288 TFUE.",e:"C'est un classique de colle et de QCM. En dissert, il montre l'emprise du droit européen sur le législateur français."},
+   {q:"Quel arrêt pose le principe de primauté du droit communautaire ?",o:["Simmenthal, 1978","Costa c/ ENEL, 1964","Airey c/ Irlande, 1979","Nicolo, 1989"],a:1,x:"Costa c/ ENEL, 15 juillet 1964.",e:"C'est LA référence pour la supériorité du droit de l'UE sur la loi."},
+   {q:"La Cour européenne des droits de l'Homme dépend…",o:["de l'Union européenne","du Conseil de l'Europe","de l'ONU","du Conseil constitutionnel"],a:1,x:"La CEDH siège à Strasbourg (Conseil de l'Europe) ; la CJUE siège à Luxembourg (UE).",e:"Les confondre est une faute grave en dissert."},
+   {q:"Avant de saisir la Cour EDH, un requérant doit…",o:["saisir le Conseil constitutionnel","épuiser les voies de recours internes","obtenir l'accord de l'État","passer par la CJUE"],a:1,x:"C'est le principe de subsidiarité : les juges nationaux d'abord.",e:"C'est un argument sur l'effectivité limitée du contrôle européen."},
+   {q:"Quel article de la Constitution fonde l'obligation de transposer les directives ?",o:["Article 34","Article 55","Article 88-1","Article 89"],a:2,x:"L'article 88-1 (1992) sur la participation de la France à l'UE.",e:"C'est la constitutionnalisation de l'appartenance à l'UE : la Constitution elle-même s'ouvre au droit européen."}
+  ]},
+ {id:"nonecrites", titre:"Les sources non écrites : coutume, jurisprudence, doctrine, droit mou",
+  html:`
+<h4>La coutume</h4>
+<p>Historiquement, le droit s'est construit sur des normes non écrites. La Révolution dévalorise ce droit informel : ce qui est voulu par tous doit être écrit. La coutume est une règle <b>non écrite</b>, issue d'un usage répété et sanctionnable par un juge. Carbonnier : c'est du droit « constitué par habitude ».</p>
+<p><b>Ses deux éléments</b> :</p>
+<ul><li><b>matériel</b> : un comportement répété, ancien, constant, général et notoire ;</li>
+<li><b>psychologique</b> (<i>opinio juris</i>) : les gens le considèrent comme obligatoire.</li></ul>
+<p><b>Ses trois rapports à la loi</b> :</p>
+<ul><li><i>secundum legem</i> : c'est la loi qui renvoie à la coutume (art. 671 C. civ. sur les distances de plantation, art. 1120 sur le silence qui vaut acceptation selon les usages, art. 1188 sur l'interprétation par une personne raisonnable) ;</li>
+<li><i>praeter legem</i> : elle comble le silence de la loi ;</li>
+<li><i>contra legem</i> : elle va contre la loi. En principe, la loi l'emporte.</li></ul>
+<p><b>Avantages</b> : elle est adaptable, souple, évolutive ; le droit est produit par la société elle-même (Jestaz : c'est l'opposé de la législation technocratique). <b>Inconvénients</b> : elle est incertaine, peu accessible, sectorielle, et sa généralité est relative.</p>
+<p><b>Sa valeur aujourd'hui</b> : elle disparaît en <b>droit pénal</b> (pas de condamnation sans texte écrit), mais reste importante en droit des contrats, des biens et en <b>droit constitutionnel</b> : on parle de <b>pratique</b> des institutions. Exemples : de Gaulle « limoge » ses Premiers ministres alors que la Constitution ne le prévoit pas ; certains gouvernements ne demandent pas la confiance de l'AN à leur nomination.</p>
+<div class="br"><b>La coutume, c'est une tendance qui devient une règle.</b> Élément matériel : tout le monde le fait depuis longtemps. <i>Opinio juris</i> : tout le monde pense qu'il FAUT le faire. Un trend qui dure 2 semaines ne suffit pas.</div>
+<h4>La jurisprudence</h4>
+<p>C'est l'ensemble des <b>décisions concordantes</b> rendues par les juridictions sur une question de droit. Faire jurisprudence, c'est donner une interprétation qui sert de référence pour les litiges similaires.</p>
+<ul>
+<li>Les révolutionnaires veulent un juge « bouche de la loi » (Montesquieu) et interdisent les <b>arrêts de règlement</b> (des décisions générales des parlements d'Ancien Régime, qui s'imposaient comme des lois).</li>
+<li><b>Article 5 C. civ.</b> : il est défendu aux juges de prononcer par voie de dispositions générales et réglementaires. Il n'y a <b>pas de règle du précédent</b>.</li>
+<li><b>MAIS</b> la loi a des lacunes : le juge doit l'interpréter (il est <b>herméneutique</b>), donc il crée du droit.</li>
+<li>Valeur <b>infra-législative</b> : une loi peut briser une jurisprudence.</li>
+<li>Qui fait jurisprudence ? La <b>Cour de cassation</b> (ordre judiciaire), le <b>Conseil d'État</b> (ordre administratif) et le Conseil constitutionnel.</li>
+<li>Le droit administratif est largement <b>jurisprudentiel</b> : le CE (juridiction depuis 1872) a construit des règles « en dehors et au-delà des textes » (Delvolvé).</li>
+</ul>
+<p><b>Comment est rédigé un jugement à la française</b> : les <b>visas</b> (les textes appliqués), la <b>majeure</b> (la règle de droit), la <b>mineure</b> (les faits), puis la <b>conclusion</b>, le <b>dispositif</b> (la décision) et la <b>motivation</b>. La culture française produit des décisions courtes et autoritaires ; la common law, des motivations longues et convaincantes. Wanda Mastor : <i>« l'art de la motivation est la substance du droit »</i>.</p>
+<div class="fix"><b>Corrections :</b> le CE est reconnu comme une vraie juridiction par la loi du <b>24 mai 1872</b> (justice déléguée), pas en 1971. L'auteur s'appelle Pierre <b>Delvolvé</b>. Et ta fiche dit que la jurisprudence « fait partie du bloc de constitutionnalité » : c'est imprécis. La jurisprudence du CC <i>interprète</i> le bloc (en dégageant des principes), mais le bloc est composé de textes (Constitution, Préambule 1946, DDHC, Charte environnement) et de principes.</div>
+<div class="plus"><b>Pas dans la fiche :</b> l'<b>article 4 du Code civil</b> interdit au juge de refuser de juger « sous prétexte du silence, de l'obscurité ou de l'insuffisance de la loi » (sinon c'est un déni de justice). Il est le contrepoint parfait de l'article 5 : le juge est <i>obligé</i> de combler les lacunes, donc de créer du droit.</div>
+<h4>La doctrine</h4>
+<p>C'est l'ensemble des <b>travaux des juristes</b> qui analysent le droit positif. Elle ne produit <b>aucune norme</b> : elle porte un discours <b>sur</b> le droit. Elle classe les règles, n'est pas homogène (divisée par la summa divisio) et offre un espace de confrontation des idées, qui favorise la connaissance.</p>
+<div class="br"><b>La doctrine a énormément de rizz mais zéro pouvoir.</b> Elle peut convaincre le juge et le législateur, mais elle ne peut rien imposer.</div>
+<h4>Le droit mou (droit souple, <i>soft law</i>)</h4>
+<p>Ce sont des règles <b>moins contraignantes</b>, non obligatoires (recommandations, chartes, codes de bonne conduite). Leur portée normative est faible, mais elles peuvent avoir des effets. On cherche l'<b>adhésion</b> des destinataires plutôt que la contrainte : c'est une forme d'innovation. Elles restent toujours liées à une règle impérative.</p>
+<div class="plus"><b>Pas dans la fiche :</b> depuis <b>CE, Ass., 21 mars 2016, Fairvesta et Numericable</b>, le juge administratif accepte de contrôler certains actes de droit souple des autorités de régulation, quand ils produisent des effets notables. La frontière entre droit dur et droit souple devient floue.</div>
+<div class="enjeu">Sujet très probable : <b>« La jurisprudence est-elle une source du droit ? »</b> Article 5 contre article 4, Montesquieu contre Delvolvé. Tout est dans cette sous-partie.</div>`,
+  qcm:[
+   {q:"Quels sont les deux éléments constitutifs de la coutume ?",o:["Écrit et oral","Matériel (usage répété) et psychologique (opinio juris)","Organique et matériel","Légal et réglementaire"],a:1,x:"Sans opinio juris, c'est une simple habitude, pas une coutume.",e:"C'est une définition à donner dans tout sujet sur les sources non écrites."},
+   {q:"Que prohibe l'article 5 du Code civil ?",o:["Le déni de justice","Les arrêts de règlement (décisions générales des juges)","La coutume","La QPC"],a:1,x:"Le juge ne peut pas statuer par voie générale et réglementaire.",e:"C'est le texte qui fonde la thèse « la jurisprudence n'est pas une source »."},
+   {q:"La coutume contra legem…",o:["est imposée par la loi","comble un silence de la loi","va contre la loi ; en principe la loi l'emporte","est la seule admise en droit pénal"],a:2,x:"Secundum = selon la loi ; praeter = à côté de la loi ; contra = contre la loi.",e:"Elle montre la faiblesse de la coutume face à la loi écrite."},
+   {q:"La doctrine est-elle une source du droit ?",o:["Oui, elle crée des normes obligatoires","Non : elle n'a pas de valeur normative, elle porte un discours sur le droit","Oui, au même titre que la loi","Seulement en droit pénal"],a:1,x:"C'est une autorité, pas une source formelle.",e:"Elle sert à nuancer : une influence sans pouvoir normatif."},
+   {q:"Pourquoi la coutume disparaît-elle en droit pénal ?",o:["Parce que le principe de légalité des délits et des peines exige un texte écrit","Parce que les juges pénaux n'existent pas","Parce que la CEDH l'interdit","Parce que la coutume est trop récente"],a:0,x:"Nullum crimen, nulla poena sine lege (art. 111-3 C. pén.).",e:"C'est un lien entre sources et procédure pénale, apprécié dans une copie."}
+  ]}
+ ]},
+{
+ id:"categories", nom:"Partie 1 · Chapitre 2", titre:"Les catégorisations de la règle de droit", couleur:"violet",
+ accroche:"Le droit ne se contente pas d'exister : il se classe. Droit objectif ou droits subjectifs, personnes, responsabilité, puis le droit spécial de l'administration.",
+ sections:[
+ {id:"subjectifs", titre:"Droit objectif, droits subjectifs et personnalité juridique",
+  html:`
+<div class="duo"><div><h4>Le droit objectif</h4><p>L'ensemble des <b>règles obligatoires</b> en vigueur (le droit positif), sanctionnées par l'autorité publique. Il ordonne la vie en société, se pense dans le cadre de l'État-nation, et ses règles sont générales et impersonnelles. On dit <b>« le droit »</b>.</p></div>
+<div><h4>Les droits subjectifs</h4><p>Les <b>prérogatives</b> que le droit objectif reconnaît à un individu doté de la personnalité juridique : jouir d'une chose, exiger une prestation. On dit <b>« les droits »</b> (j'ai le droit de…).</p></div></div>
+<h4>Classification par objet</h4>
+<ul>
+<li><b>Droits patrimoniaux</b> : évaluables en argent (propriété, créance). <b>Droits extrapatrimoniaux</b> : pas évaluables en argent (droits de la personnalité, droits politiques).</li>
+<li><b>Droits réels</b> : un pouvoir direct sur une <b>chose</b>. Le principal est la <b>propriété</b>, qui réunit 3 attributs : l'<b>usus</b> (utiliser), le <b>fructus</b> (percevoir les fruits) et l'<b>abusus</b> (disposer : vendre, détruire). Art. 544 C. civ. : <i>« droit de jouir et de disposer des choses de la manière la plus absolue »</i>.</li>
+<li><b>Droits personnels</b> (de créance) : le droit d'exiger quelque chose d'une <b>personne</b> (le débiteur).</li>
+<li><b>Droits intellectuels et de la personnalité</b> : le nom, la vie privée, la propriété intellectuelle.</li>
+</ul>
+<div class="fix"><b>Correction importante :</b> sur ta fiche, usus, fructus et abusus sont rangés sous « droits personnels ». C'est faux : ce sont les <b>attributs du droit de propriété</b>, donc d'un <b>droit réel</b>. Un droit personnel, c'est une créance contre quelqu'un (par exemple, se faire rembourser un prêt).</div>
+<div class="br"><b>Usus / fructus / abusus, avec ta PS5 :</b> tu joues avec (usus), tu la loues à un pote pour 10 € (fructus), tu la revends sur Vinted (abusus). Si tu as les trois, tu es <b>propriétaire</b>, et c'est un droit <b>réel</b> parce qu'il porte sur la console, pas sur une personne.</div>
+<h4>Classification par source</h4>
+<ul>
+<li><b>Acte juridique</b> : une manifestation de volonté destinée à produire des effets de droit. L'exemple type est le <b>contrat</b>. Il peut être à titre gratuit (donation) ou onéreux. Il ne doit pas être affecté d'un <b>vice du consentement</b> (erreur, dol, violence). Ses auteurs doivent être capables. Sinon, il est <b>nul</b> : nullité <b>relative</b> (qui protège un intérêt privé, seule la personne protégée peut l'invoquer) ou nullité <b>absolue</b> (qui protège l'intérêt général).
+<br>Il y a des actes <i>collectifs</i> et des actes <i>unilatéraux</i> (une seule volonté : testament, démission, reconnaissance d'enfant).</li>
+<li><b>Fait juridique</b> : un événement dont les effets de droit <b>ne sont pas voulus</b>. Faits involontaires : naissance, décès, catastrophe, écoulement du temps (prescription). Faits volontaires mais conséquences non voulues : <b>délit</b> (faute intentionnelle) et <b>quasi-délit</b> (imprudence, négligence).</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche :</b> ta fiche donne le « permis de conduire » comme exemple d'acte unilatéral. Il est plus classique de citer le <b>testament</b> ou la <b>démission</b>, des actes de droit privé où une seule volonté produit des effets. Le permis de conduire est un acte <i>administratif</i> unilatéral, ce qui est vrai aussi, mais d'une autre catégorie.</div>
+<h4>La personnalité juridique : qui peut avoir des droits ?</h4>
+<ul>
+<li><b>Personnes physiques</b> : l'être humain né vivant et viable. On distingue :
+ <ul><li>la capacité de <b>jouissance</b> : l'aptitude à être <b>titulaire</b> de droits (tout le monde l'a) ;</li>
+ <li>la capacité d'<b>exercice</b> : l'aptitude à <b>exercer seul</b> ses droits (le mineur et le majeur protégé en sont privés ou limités).</li></ul>
+ La personnalité commence à la <b>naissance</b> et s'éteint au <b>décès</b>. MAIS selon l'art. 16-1-1 C. civ., le respect dû au corps humain ne cesse pas avec la mort (les restes et les cendres doivent être traités avec respect, dignité et décence).</li>
+<li><b>Personnes morales</b> : des fictions juridiques qui ont des droits et des obligations. Elles peuvent être <b>publiques</b> (État, collectivités, établissements publics) ou <b>privées</b> (associations, sociétés). Elles disparaissent quand elles perdent leur statut (dissolution).</li>
+</ul>
+<div class="fix"><b>Corrections :</b> ta fiche inverse un peu les définitions. La <b>jouissance</b>, c'est être titulaire du droit ; l'<b>exercice</b>, c'est pouvoir le mettre en œuvre soi-même. Les anciens articles cités ont été renumérotés : l'art. 488 (majorité) est devenu l'art. <b>414</b>. La phrase « je n'ai jamais déjeuné avec une personne morale » est en général attribuée à <b>Gaston Jèze</b> (et non à Ihering) : vérifie avec ton prof.</div>
+<div class="plus"><b>Pas dans la fiche :</b> l'arrêt qui applique l'art. 16-1-1 aux cadavres exposés est l'affaire <b>« Our Body »</b> (Cass. 1re civ., 16 septembre 2010) : l'exposition de cadavres à but commercial est contraire à la dignité.</div>
+<h4>La preuve et l'action en justice</h4>
+<ul>
+<li>Celui qui réclame doit <b>prouver</b> : le demandeur prouve l'obligation, le défendeur prouve qu'il en est libéré.</li>
+<li>Les preuves <b>écrites</b> : l'<b>acte authentique</b> (rédigé par un officier public comme un notaire ou un commissaire de justice) et l'<b>acte sous seing privé</b> (signé par les parties). Les preuves <b>orales</b> : le témoignage, l'aveu.</li>
+<li>Les <b>présomptions</b> dispensent de preuve : la présomption <b>simple</b> peut être renversée par une preuve contraire ; la présomption <b>irréfragable</b> ne peut pas l'être.</li>
+<li>Pour agir en justice, il faut la <b>capacité</b>, le pouvoir d'<b>ester en justice</b> et un <b>intérêt</b> (être légitime). Le mineur agit par son représentant légal.</li>
+</ul>
+<div class="fix"><b>Correction :</b> l'ancien art. 1315 C. civ. sur la charge de la preuve est devenu l'<b>art. 1353</b> depuis la réforme du droit des contrats de 2016. Cite les deux si ton prof utilise l'ancienne numérotation.</div>
+<div class="enjeu">Cette partie sert surtout aux <b>QCM et aux définitions</b>. En dissert, elle sert d'exemple pour l'« effervescence des droits subjectifs » (Carcassonne et le « tas de droits ») ou pour la summa divisio (droit civil).</div>`,
+  qcm:[
+   {q:"Usus, fructus et abusus sont les attributs…",o:["d'un droit personnel","du droit de propriété, droit réel","de la capacité d'exercice","de la nullité absolue"],a:1,x:"Ce sont les attributs de la propriété (art. 544). Ta fiche les range sous « droits personnels » : c'est une erreur.",e:"C'est un piège classique en QCM."},
+   {q:"La capacité de jouissance, c'est…",o:["l'aptitude à exercer seul ses droits","l'aptitude à être titulaire de droits","le droit de jouir d'une chose","le droit d'agir en justice"],a:1,x:"Jouissance = être titulaire ; exercice = exercer seul.",e:"Un mineur a la jouissance mais pas l'exercice."},
+   {q:"Un fait juridique se distingue d'un acte juridique parce que…",o:["ses effets de droit ne sont pas voulus","il est toujours écrit","il est forcément un contrat","il est toujours illégal"],a:0,x:"Acte = volonté de produire des effets ; fait = effets non recherchés.",e:"C'est la summa divisio des sources des droits subjectifs, et une définition très fréquente en QCM."},
+   {q:"Une présomption irréfragable…",o:["peut être renversée par une preuve contraire","ne peut pas être renversée","n'existe pas en droit français","est décidée par la doctrine"],a:1,x:"Présomption simple = elle tombe face à une preuve contraire ; irréfragable = elle ne tombe pas.",e:"C'est un vocabulaire technique qui montre ta maîtrise."}
+  ]},
+ {id:"responsabilite", titre:"La responsabilité : réparer et sanctionner",
+  html:`
+<p>Le droit à réparation naît lorsqu'un juge constate une atteinte aux droits d'autrui.</p>
+<h4>Les formes de responsabilité</h4>
+<ul>
+<li><b>Responsabilité civile délictuelle</b> : on répare le dommage causé par une <b>faute intentionnelle</b> (anc. art. 1382, aujourd'hui <b>art. 1240</b> C. civ.).</li>
+<li><b>Responsabilité civile quasi-délictuelle</b> : même chose pour une <b>faute non intentionnelle</b> (imprudence, négligence ; anc. 1383, aujourd'hui <b>art. 1241</b>).</li>
+<li><b>Responsabilité contractuelle</b> : on sanctionne l'<b>inexécution d'un contrat</b>.</li>
+<li><b>Responsabilité pénale</b> : on <b>punit</b> une infraction (contravention, délit, crime) devant une juridiction répressive, selon le Code pénal. Elle a aussi une fonction <b>préventive</b>.</li>
+</ul>
+<div class="br"><b>Civile = rembourser. Pénale = être puni.</b> Si tu casses le téléphone d'un pote par accident, c'est civil (quasi-délit) : tu paies l'écran. Si tu le voles, c'est pénal (délit) : tu es puni, et en plus tu le rembourses au civil. Double <b>L</b>.</div>
+<h4>Les 3 conditions de la responsabilité civile</h4>
+<ol class="steps">
+<li><b>Un fait générateur</b> :
+ <ul><li>le <b>fait personnel</b> : une faute (même une personne atteinte d'un trouble mental doit réparer, anc. art. 489-2, aujourd'hui <b>art. 414-3</b>) ;</li>
+ <li>le <b>fait des choses</b> qu'on a sous sa garde (anc. 1384 al. 1, aujourd'hui <b>art. 1242</b>), avec des régimes spéciaux : les <b>animaux</b> (art. 1243) et la <b>ruine d'un bâtiment</b> (art. 1244) ;</li>
+ <li>le <b>fait d'autrui</b> : les parents pour leurs enfants, les <b>commettants</b> pour leurs préposés (l'employeur pour son salarié, en raison du lien de subordination).</li></ul></li>
+<li><b>Un dommage (préjudice)</b> : matériel (le patrimoine), économique (une perte de gain), moral (une souffrance psychologique) ou par ricochet (les proches de la victime).</li>
+<li><b>Un lien de causalité</b> entre le fait générateur et le dommage.</li>
+</ol>
+<div class="fix"><b>Corrections :</b> depuis la réforme de 2016, tous ces articles ont été <b>renumérotés</b> : 1382 → 1240, 1383 → 1241, 1384 → 1242, 1385 → 1243, 1386 → 1244. Ta fiche cite l'art. « 1388 » pour la ruine des bâtiments : c'était l'ancien <b>1386</b> (aujourd'hui 1244). Elle range aussi le « lien de causalité » au-dessus du fait des choses et du fait d'autrui, qui sont en réalité des <i>faits générateurs</i>. Les 3 conditions sont bien séparées : fait générateur, dommage, lien de causalité.</div>
+<div class="enjeu">Peu probable en dissert d'institutions, mais c'est un bon exemple de la <b>fonction de pacification</b> du droit (réparer plutôt que se venger : Ricœur, la loi du talion).</div>`,
+  qcm:[
+   {q:"Quelles sont les 3 conditions de la responsabilité civile ?",o:["Faute, peine, prison","Fait générateur, dommage, lien de causalité","Acte, fait, contrat","Plainte, enquête, jugement"],a:1,x:"Il faut les trois cumulativement.",e:"C'est la structure de raisonnement de tout cas pratique de droit civil."},
+   {q:"La responsabilité quasi-délictuelle repose sur…",o:["une faute intentionnelle","une faute non intentionnelle (imprudence, négligence)","l'inexécution d'un contrat","une infraction pénale"],a:1,x:"Délit = intention ; quasi-délit = négligence.",e:"C'est une distinction classique en QCM."},
+   {q:"La responsabilité du commettant du fait de son préposé repose sur…",o:["un lien de parenté","un lien de subordination","un contrat de vente","la garde d'un animal"],a:1,x:"Par exemple l'employeur, qui répond des dommages causés par son salarié dans ses fonctions.",e:"C'est un exemple de responsabilité du fait d'autrui."},
+   {q:"Depuis 2016, l'ancien article 1382 du Code civil est devenu…",o:["l'article 1240","l'article 1353","l'article 544","l'article 16-1-1"],a:0,x:"La réforme des obligations a renuméroté les articles.",e:"Citer la bonne numérotation montre au correcteur que tu es à jour."}
+  ]},
+ {id:"puissance", titre:"La spécificité du droit de la puissance publique",
+  html:`
+<p>Le droit de la puissance publique est celui de l'<b>administration</b>. Elle est une entité supérieure aux individus, avec un pouvoir de <b>sujétion</b> (elle peut imposer). Le droit public déroge donc au droit privé. Le défi : trouver un <b>équilibre</b> entre l'intérêt général et les libertés individuelles. L'administration est soumise au droit et au contrôle du juge administratif.</p>
+<div class="fix"><b>Correction de vocabulaire :</b> on parle de pouvoir de <b>sujétion</b>, ou de prérogatives de puissance publique (ta fiche écrit « surjection »).</div>
+<h4>Les finalités de l'action administrative</h4>
+<div class="duo"><div><h4>Le service public : l'intérêt général</h4>
+<p>C'est une activité d'intérêt général : régalienne (police, justice, armée) ou au service de la population (alimentation, logement). Elle peut être exercée par :</p>
+<ul><li>une <b>personne publique</b> directement (État, collectivité, établissement public) ;</li>
+<li>une <b>personne privée</b> sous le contrôle d'une personne publique (une association, par exemple). Depuis <b>CE, 22 février 2007, APREI</b>, le juge regarde les conditions de création, d'organisation et de fonctionnement, et les contrôles exercés, pour savoir si cette personne privée exerce une mission de service public.</li></ul></div>
+<div><h4>La police administrative : l'ordre public</h4>
+<ul><li><b>Police administrative</b> : elle est <b>préventive</b>, elle empêche les troubles.
+<br>Elle protège l'ordre public <b>matériel</b> : <b>sécurité</b>, <b>salubrité</b>, <b>tranquillité</b> publiques ;
+<br>et l'ordre public <b>immatériel</b> : la <b>dignité humaine</b> (Morsang-sur-Orge, 1995).</li>
+<li><b>Police judiciaire</b> : elle est <b>répressive</b>, elle constate les infractions, rassemble les preuves et recherche les auteurs. Son juge est le juge judiciaire.</li></ul></div></div>
+<div class="fix"><b>Précision :</b> ta fiche associe police administrative = « municipale » et police judiciaire = « nationale ». Ce n'est pas le critère. Le maire, le préfet, le Premier ministre exercent tous la police administrative, et un même policier peut faire les deux. Le critère, c'est la <b>finalité</b> : prévenir (administrative) ou réprimer une infraction déterminée (judiciaire).</div>
+<div class="br"><b>Police administrative = le tutoriel qui t'empêche de mourir.</b> Police judiciaire = le <i>kill cam</i> qui montre qui t'a tué. Le même joueur peut faire les deux, ce qui compte c'est le <b>moment</b> : avant le crime ou après.</div>
+<h4>Les moyens juridiques de l'administration</h4>
+<div class="duo"><div><h4>L'acte administratif unilatéral</h4>
+<p>L'administration <b>impose sa volonté</b> sans le consentement des administrés. Il est :</p>
+<ul><li><b>exécutoire</b> immédiatement (décret, arrêté, permis de construire) ;</li>
+<li><b>décisoire</b> (il modifie l'ordonnancement juridique : une nomination) ou <b>non décisoire</b> (circulaires interprétatives, avis…).</li></ul></div>
+<div><h4>Le contrat administratif</h4>
+<p>Le contrat est d'habitude un outil de droit privé, mais avec l'interventionnisme économique, l'administration contracte aussi. Il est <b>déséquilibré en faveur de l'administration</b> (elle peut modifier ou résilier unilatéralement). Ses critères :</p>
+<ul><li><b>organique</b> : au moins une partie est une personne publique ;</li>
+<li><b>matériel</b> : soit une <b>clause exorbitante du droit commun</b>, soit un objet qui porte sur une mission de service public.</li></ul></div></div>
+<div class="fix"><b>Correction :</b> on parle de « clause <b>exorbitante</b> du droit commun » (ta fiche dit « close et de droit commun »). C'est une clause qu'on ne trouverait jamais dans un contrat entre particuliers, comme le pouvoir de résilier à tout moment pour motif d'intérêt général.</div>
+<div class="enjeu">C'est le fondement de la <b>summa divisio</b> : pourquoi un droit spécial pour l'administration ? Parce qu'elle poursuit l'intérêt général avec des prérogatives exorbitantes. Utile en I.A du sujet sur la summa divisio.</div>`,
+  qcm:[
+   {q:"Quelle est la différence entre police administrative et police judiciaire ?",o:["Municipale contre nationale","Préventive (éviter les troubles) contre répressive (constater une infraction)","Les deux sont répressives","Elles relèvent du même juge"],a:1,x:"Le critère est la finalité, pas l'autorité (ta fiche est imprécise sur ce point).",e:"C'est une question de partiel fréquente, et ça illustre le dualisme juridictionnel (juges différents)."},
+   {q:"Quelles sont les composantes de l'ordre public matériel ?",o:["Sécurité, salubrité, tranquillité","Dignité, moralité, liberté","Égalité, fraternité, liberté","Santé, éducation, logement"],a:0,x:"La dignité humaine relève de l'ordre public immatériel.",e:"C'est un incontournable du droit administratif."},
+   {q:"Quels sont les critères d'un contrat administratif ?",o:["Il est écrit et signé","Organique (une personne publique) et matériel (clause exorbitante ou objet de service public)","Il est conclu entre deux personnes privées","Il est validé par le CC"],a:1,x:"Les deux critères sont cumulatifs.",e:"C'est l'illustration de la dérogation du droit public au droit privé."},
+   {q:"L'arrêt APREI (CE, 2007) permet de…",o:["reconnaître qu'une personne privée exerce une mission de service public","interdire le lancer de nains","contrôler les traités","créer les CAA"],a:0,x:"Selon un faisceau d'indices : création, organisation, fonctionnement, contrôle.",e:"C'est un argument de porosité public/privé pour le II.A de la summa divisio."}
+  ]}
+ ]},
+{
+ id:"architecture", nom:"Partie 2", titre:"L'architecture institutionnelle", couleur:"vert",
+ accroche:"Qui juge, qui gouverne ? Deux ordres de juridictions, un Conseil constitutionnel à part, et des institutions politiques à classer.",
+ sections:[
+ {id:"judiciaire", titre:"Le dualisme juridictionnel et le juge judiciaire",
+  html:`
+<p>En France, il y a une <b>unité de la justice</b> (elle est rendue au nom du peuple français) mais un <b>dualisme juridictionnel</b> historique : deux ordres, chacun avec ses <b>degrés de juridiction</b>.</p>
+<p><b>Double degré de juridiction</b> : celui qui perd en 1re instance peut faire rejuger l'affaire par une juridiction supérieure, qui peut <b>réformer</b> la décision.</p>
+<h4>L'appel</h4>
+<p>Exemple en matière pénale : le prévenu ou le procureur de la République peut faire appel d'un jugement (contraventions, délits) dans un délai de 10 jours. L'appel est :</p>
+<ul><li><b>suspensif</b> : le jugement de 1re instance n'est pas exécuté pendant l'appel ;</li>
+<li><b>dévolutif</b> : la cour d'appel rejuge <b>entièrement</b> l'affaire, en fait et en droit.</li></ul>
+<div class="fix"><b>Précision :</b> ta fiche dit 1 mois. C'est le délai d'appel de droit commun en matière <b>civile</b>. En matière <b>pénale</b>, l'appel d'un jugement correctionnel ou de police se fait en principe dans les <b>10 jours</b> (art. 498 C. proc. pén.). Vérifie avec ton cours.</div>
+<h4>La Cour de cassation (et le Conseil d'État en cassation)</h4>
+<p>On forme un <b>pourvoi</b> en cassation. La Cour de cassation <b>ne juge pas les faits, seulement le droit</b> : elle vérifie que les juges du fond ont correctement appliqué la règle. Elle <b>unifie</b> l'interprétation du droit, et c'est pour ça qu'elle fait jurisprudence. Si elle casse, elle renvoie l'affaire devant une autre cour d'appel. Si celle-ci résiste, un second pourvoi est jugé en Assemblée plénière. Elle peut aussi <b>casser sans renvoi</b>.</p>
+<div class="fix"><b>Correction :</b> ta fiche écrit que la Cour de cassation « juge le fond ». C'est l'inverse : elle est juge du <b>droit</b>, pas des faits (ce n'est pas un 3e degré de juridiction). Composition : <b>6 chambres</b>, dont 3 civiles, 1 commerciale, 1 sociale et 1 criminelle.</div>
+<div class="br"><b>La Cour de cassation, c'est l'arbitre vidéo (VAR).</b> Elle ne rejoue pas le match (les faits), elle vérifie seulement que l'arbitre a bien appliqué les règles du jeu (le droit).</div>
+<h4>Les juridictions civiles</h4>
+<ul>
+<li><b>Tribunal judiciaire</b> : il naît de la fusion du tribunal d'instance et du tribunal de grande instance (réforme de 2019, en vigueur le 1er janvier 2020). Il y en a 164. Les anciens TI situés dans une autre commune deviennent des <b>tribunaux de proximité</b>. Compétence civile générale : état des personnes, biens, litiges…</li>
+<li><b>Conseil de prud'hommes</b> : il juge les litiges individuels du <b>droit du travail</b>. Ses juges sont non professionnels, avec autant de représentants des salariés que des employeurs, et un juge départiteur en cas d'égalité. Il a une <b>fonction de conciliation</b>.</li>
+<li><b>Tribunal de commerce</b> : des juges élus par les commerçants, pour les litiges entre commerçants.</li>
+</ul>
+<div class="fix"><b>Correction :</b> la loi s'appelle loi du 23 mars 2019 de programmation et de réforme pour la justice. La ministre était Nicole <b>Belloubet</b>.</div>
+<h4>Les juridictions pénales</h4>
+<p><b>Les principes</b> :</p>
+<ul>
+<li><b>Présomption d'innocence</b> (art. 9 DDHC, art. 9-1 C. civ.).</li>
+<li><b>Légalité des délits et des peines</b> (art. 8 DDHC, art. 111-2 et 111-3 C. pén.) : pas de condamnation sans texte, ce qui a une fonction préventive (les citoyens savent ce qui est interdit).</li>
+<li><b>Interprétation stricte</b> de la loi pénale.</li>
+<li><b>Proportionnalité et individualisation</b> de la peine.</li>
+</ul>
+<div class="fix"><b>Précision :</b> la formule « des termes suffisamment clairs et précis pour exclure l'arbitraire » ne figure pas dans l'article 8 de la DDHC. Elle vient de la jurisprudence du <b>Conseil constitutionnel</b> (décision « Sécurité et liberté », 19-20 janvier 1981), qui tire cette exigence de l'article 8.</div>
+<p><b>Les étapes</b> : la <b>garde à vue</b> (24 h, renouvelable, plus longue pour la criminalité organisée et le terrorisme), la <b>mise en examen</b> (en cas d'indices graves ou concordants), et éventuellement le contrôle judiciaire, l'assignation à résidence sous surveillance électronique ou la <b>détention provisoire</b>, qui doit rester exceptionnelle.</p>
+<table class="cmp"><tr><th>Juridiction</th><th>Ce qu'elle juge</th></tr>
+<tr><td>Tribunal de police</td><td>Les contraventions</td></tr>
+<tr><td>Tribunal correctionnel</td><td>Les <b>délits</b> (jusqu'à 10 ans d'emprisonnement), avec 3 juges ou un juge unique</td></tr>
+<tr><td>Cour criminelle départementale (généralisée en 2023)</td><td>Les crimes punis de 15 à 20 ans, avec 5 magistrats professionnels, sans jury</td></tr>
+<tr><td>Cour d'assises</td><td>Les autres crimes (plus de 20 ans, perpétuité), avec 3 magistrats et un <b>jury populaire</b> (6 jurés en 1re instance, 9 en appel). Il existe une cour d'assises des mineurs et une cour d'assises spéciale (terrorisme)</td></tr></table>
+<div class="fix"><b>Précision :</b> ta fiche indique « 10 à 20 ans » pour le tribunal correctionnel. Les délits sont punis d'<b>au plus 10 ans</b> d'emprisonnement (20 ans en cas de récidive) ; au-delà, c'est un crime.</div>
+<div class="plus"><b>Pas dans la fiche :</b> le tribunal de police (contraventions) complète la liste. Il est intégré au tribunal judiciaire.</div>
+<div class="enjeu">Sujet probable : <b>« Le dualisme juridictionnel est-il encore justifié ? »</b> Ici, retiens surtout la <b>Cour de cassation comme juge du droit</b> qui crée de la jurisprudence. Le détail des juridictions pénales sert aux QCM.</div>`,
+  qcm:[
+   {q:"La Cour de cassation juge…",o:["les faits et le droit","uniquement le droit (application correcte de la règle par les juges du fond)","uniquement les crimes","les conflits entre ordres"],a:1,x:"Elle n'est pas un 3e degré de juridiction. Ta fiche dit qu'elle « juge le fond » : c'est inexact.",e:"C'est ce qui fait d'elle une source de jurisprudence : elle unifie l'interprétation du droit."},
+   {q:"L'effet dévolutif de l'appel signifie que…",o:["le jugement est exécuté immédiatement","la cour d'appel rejuge entièrement l'affaire, en fait et en droit","l'affaire va au Conseil d'État","l'appel est impossible"],a:1,x:"Suspensif = on n'exécute pas ; dévolutif = on rejuge tout.",e:"Ça illustre le double degré de juridiction, une garantie de bonne justice."},
+   {q:"Quelle juridiction juge les crimes punis de 15 à 20 ans de réclusion, sans jury ?",o:["La cour d'assises","La cour criminelle départementale","Le tribunal correctionnel","Le tribunal de police"],a:1,x:"Elle est généralisée depuis le 1er janvier 2023, avec 5 magistrats professionnels.",e:"C'est un débat actuel : le recul du jury populaire et de la justice citoyenne."},
+   {q:"Le tribunal judiciaire résulte de la fusion…",o:["du TA et de la CAA","du tribunal d'instance et du tribunal de grande instance","des prud'hommes et du tribunal de commerce","de la Cour de cassation et du CE"],a:1,x:"Réforme de 2019, effective le 1er janvier 2020.",e:"C'est une question type QCM."}
+  ]},
+ {id:"administratif", titre:"Le juge administratif et le Conseil d'État",
+  html:`
+<p>À l'origine, les tribunaux judiciaires n'ont pas le droit de juger l'administration (lois des 16-24 août 1790). Le contrôle se fait donc en interne : <b>l'administration est juge et partie</b> (c'est l'administrateur-juge).</p>
+<ol class="steps">
+<li><b>1799</b> : le Conseil d'État est créé par la Constitution du 22 frimaire an VIII. Au début, il ne fait que <b>conseiller</b> : c'est la <b>justice retenue</b>, le chef de l'État décide.</li>
+<li><b>Loi du 24 mai 1872</b> : la <b>justice déléguée</b>. Le CE statue lui-même, au nom du peuple français : il devient une vraie juridiction.</li>
+<li><b>CE, 13 décembre 1889, Cadot</b> : le CE se proclame <b>juge administratif de droit commun</b>. On peut le saisir directement, sans passer d'abord par le ministre.</li>
+</ol>
+<div class="fix"><b>Correction :</b> c'est la Constitution du 22 <b>frimaire</b> an VIII (ta fiche dit « primaire an ! »).</div>
+<div class="plus"><b>Pas dans la fiche :</b> la séparation des autorités administratives et judiciaires vient de la <b>loi des 16-24 août 1790</b> et du <b>décret du 16 fructidor an III</b>. C'est l'origine de l'interdiction faite aux juges judiciaires de « troubler » l'administration.</div>
+<h4>Les recours contentieux</h4>
+<ul>
+<li><b>Recours pour excès de pouvoir (REP)</b> : on « fait un procès à un acte ». Le juge vérifie la <b>légalité</b> d'un acte administratif unilatéral et peut seulement l'<b>annuler</b>. On peut invoquer des :
+ <ul><li><b>illégalités externes</b> : incompétence, vice de forme, vice de procédure ;</li>
+ <li><b>illégalités internes</b> : violation de la loi, erreur de droit ou de fait, <b>détournement de pouvoir</b>.</li></ul></li>
+<li><b>Recours de plein contentieux</b> : le juge a des pouvoirs plus étendus. Il peut annuler, <b>réformer</b> et <b>condamner</b> à des dommages et intérêts (contrats, responsabilité, fiscalité).</li>
+<li>Caractéristiques de la procédure : elle est <b>écrite</b> (des mémoires), <b>inquisitoire</b> (le juge dirige l'instruction), <b>contradictoire</b>. Le <b>rapporteur public</b> propose une solution que le juge suit ou non.</li>
+<li>Pour agir : un <b>intérêt à agir</b> et un délai de <b>2 mois</b> à compter de la publication ou de la notification de l'acte.</li>
+<li>Le recours n'est <b>pas suspensif</b>. On peut donc demander en urgence la suspension de l'acte : c'est le <b>référé-suspension</b> (loi du 30 juin 2000).</li>
+<li><b>CE, Ass., 11 mai 2004, Association AC !</b> : le juge peut <b>moduler dans le temps</b> les effets d'une annulation (normalement rétroactive), au nom de la sécurité juridique.</li>
+</ul>
+<div class="fix"><b>Correction :</b> le magistrat qui propose une solution s'appelle le <b>rapporteur public</b> (anciennement commissaire du gouvernement). Attention à ne pas confondre le <b>vice de procédure</b> (illégalité externe : une étape obligatoire n'a pas été respectée) et le <b>détournement de procédure</b> (illégalité interne : on utilise une procédure pour un autre but que le sien).</div>
+<div class="br"><b>REP = faire un procès à un acte, pas à une personne.</b> Tu ne demandes pas d'argent, tu veux juste que l'acte soit <i>supprimé du serveur</i>. Le plein contentieux, c'est la version premium : annulation + réforme + dommages et intérêts.</div>
+<h4>L'organisation de la juridiction administrative</h4>
+<ul>
+<li><b>Tribunaux administratifs (TA)</b> : créés en 1953. Il y en a 42. Ce sont les juges de droit commun en 1re instance.</li>
+<li><b>Cours administratives d'appel (CAA)</b> : créées par la loi du 31 décembre 1987. Il y en a <b>9</b>.</li>
+<li><b>Conseil d'État</b> : présidé en théorie par le Premier ministre, mais en pratique par son <b>vice-président</b>. Il a deux fonctions :
+ <ul><li><b>contentieuse</b> : juge en premier et dernier ressort (décrets, actes des autorités nationales…), juge d'appel (élections municipales et départementales) et juge de <b>cassation</b> (des arrêts des CAA) ;</li>
+ <li><b>consultative</b> : il est obligatoirement saisi pour avis des <b>projets de loi</b> et des ordonnances (initiative du gouvernement). Depuis 2008 (<b>art. 39 al. 5</b>), le président d'une assemblée peut lui soumettre une <b>proposition de loi</b> (initiative parlementaire). Son avis est consultatif, mais s'il est obligatoire et qu'on ne le demande pas, l'acte est annulable pour vice de procédure. Il rédige aussi des rapports et des études.</li></ul></li>
+</ul>
+<div class="fix"><b>Corrections :</b> ta fiche se contredit : elle compte 9 cours administratives d'appel en haut, puis « 30 » plus bas. Le bon chiffre est <b>9</b>. Les TA ont été créés par le décret du 30 septembre <b>1953</b> (pas 2003). Le CE est présidé en pratique par son <b>vice-président</b> (pas par le Président de la République). Et les élections « cantonales » s'appellent « départementales » depuis 2015.</div>
+<div class="enjeu">Sujet probable : « Le dualisme juridictionnel est-il encore justifié ? » La spécificité du juge administratif (procédure inquisitoire, REP, connaissance de l'administration) justifie son existence. Le CE est à la fois <b>juge et conseiller</b> du gouvernement : c'est une critique classique (impartialité, CEDH).</div>`,
+  qcm:[
+   {q:"Quel arrêt fait du Conseil d'État le juge administratif de droit commun ?",o:["Blanco, 1873","Cadot, 1889","Nicolo, 1989","APREI, 2007"],a:1,x:"Cadot, 13 décembre 1889 : c'est la fin de la théorie du ministre-juge.",e:"C'est une étape clé de l'émancipation du juge administratif dans l'histoire du dualisme."},
+   {q:"Qu'est-ce que la justice déléguée (loi du 24 mai 1872) ?",o:["Le CE ne fait que proposer, le chef de l'État décide","Le CE statue lui-même au nom du peuple français","Le CE est supprimé","Le juge judiciaire juge l'administration"],a:1,x:"Avant 1872, c'était la justice retenue.",e:"C'est la naissance du CE comme vraie juridiction, et donc du droit administratif jurisprudentiel."},
+   {q:"Dans un recours pour excès de pouvoir, le juge peut…",o:["condamner à des dommages et intérêts","seulement annuler l'acte illégal","emprisonner le maire","réformer un contrat"],a:1,x:"Le REP est un procès fait à un acte. Le plein contentieux permet en plus de réformer et de condamner.",e:"C'est l'outil central de l'État de droit administratif."},
+   {q:"Combien y a-t-il de cours administratives d'appel ?",o:["9","30","36","42"],a:0,x:"9 CAA (42 TA, 36 cours d'appel judiciaires). Ta fiche indique « 30 » à un endroit : c'est une erreur.",e:"C'est un piège de chiffres classique en QCM."},
+   {q:"Que permet l'arrêt Association AC ! (CE, 2004) ?",o:["Moduler dans le temps les effets d'une annulation","Contrôler les lois","Créer le référé-suspension","Supprimer le rapporteur public"],a:0,x:"Il permet d'éviter les conséquences excessives de la rétroactivité d'une annulation.",e:"C'est l'exemple d'un juge qui assume son pouvoir normatif (sujet jurisprudence, II.B)."}
+  ]},
+ {id:"cc", titre:"En dehors du dualisme : le Conseil constitutionnel",
+  html:`
+<p>Le CC n'appartient <b>ni à l'ordre judiciaire, ni à l'ordre administratif</b>. Il juge la loi, qui touche autant le droit public que le privé : le contentieux constitutionnel <b>transcende la summa divisio</b> et constitutionnalise toutes les branches du droit.</p>
+<p>Pourquoi est-il né si tard (1958) ? À cause de la <b>culture légiste</b> française (primauté des assemblées) et de la difficulté à penser la Constitution comme une <b>norme</b> : on refusait l'idée de contester la loi. Le CC corrige ce déséquilibre. Le nom de « <b>conseil</b> » révèle une certaine pudeur : on n'ose pas assumer pleinement la rupture avec la culture républicaine.</p>
+<div class="duo"><div><h4>Organisation</h4>
+<ul><li><b>9 membres nommés</b> pour 9 ans non renouvelables : 3 par le Président de la République, 3 par le président du Sénat, 3 par le président de l'AN.</li>
+<li>Depuis 2008, une <b>procédure d'avis</b> (art. 13) : les commissions parlementaires peuvent bloquer une nomination si les votes négatifs atteignent <b>3/5</b>.</li>
+<li><b>Incompatibilités</b> : pas de mandat parlementaire ni de fonctions ministérielles…</li>
+<li><b>Membres de droit à vie</b> : les anciens Présidents de la République.</li></ul></div>
+<div><h4>Compétences</h4>
+<ul><li><b>Contrôle a priori</b> (avant promulgation, art. 61) : en 1958, seuls le PR, le PM, le président de l'AN et celui du Sénat peuvent saisir. Depuis <b>1974</b>, aussi <b>60 députés ou 60 sénateurs</b>, ce qui ouvre la saisine à l'opposition.</li>
+<li><b>Contrôle a posteriori</b> : la <b>QPC</b> (révision de <b>2008</b>, art. <b>61-1</b>, en vigueur en 2010). Un justiciable conteste, à l'occasion d'un procès, une disposition législative qui porte atteinte aux droits et libertés, quelle que soit sa date.</li></ul></div></div>
+<h4>Le filtre de la QPC</h4>
+<p>La question est posée devant un juge ordinaire, qui la transmet au <b>Conseil d'État</b> ou à la <b>Cour de cassation</b>. Ceux-ci décident de la renvoyer ou non au CC si :</p>
+<ul><li>la disposition est <b>applicable au litige</b> ;</li>
+<li>elle n'a <b>pas déjà été déclarée conforme</b> par le CC (sauf changement des circonstances) ;</li>
+<li>la question est <b>nouvelle</b> ou <b>sérieuse</b>.</li></ul>
+<div class="fix"><b>Précisions :</b> sur ta fiche, « la CC » désigne la <b>Cour de cassation</b> : attention à ne pas confondre avec le CC (Conseil constitutionnel) dans ta copie. Il manque aussi un critère : la disposition ne doit pas avoir déjà été déclarée conforme. Enfin, « nouveau » et « sérieux » sont <b>alternatifs</b> (l'un ou l'autre suffit).</div>
+<h4>Ce que le CC ne contrôle pas</h4>
+<ul><li>Les <b>lois référendaires</b>, expression directe du souverain (décision du 6 novembre 1962).</li>
+<li>Les <b>lois de révision constitutionnelle</b>. Art. 89 : <i>« la forme républicaine du Gouvernement ne peut faire l'objet d'une révision »</i>, mais le CC refuse de vérifier ce point.</li>
+<li>La conformité des lois aux <b>traités</b> (IVG, 1975).</li></ul>
+<div class="plus"><b>Pas dans la fiche :</b> le refus de contrôler les révisions constitutionnelles vient de la décision du CC du <b>26 mars 2003</b> (organisation décentralisée). On cite souvent la formule du doyen Vedel : le pouvoir constituant est souverain, il peut tout faire, y compris revenir sur une décision du CC (c'est la théorie du « lit de justice »). En 1958, on décrivait le CC comme un « <b>chien de garde</b> » de l'exécutif, chargé de protéger le domaine réglementaire (art. 37) contre les empiètements du Parlement.</div>
+<div class="br"><b>La QPC, c'est le Bombardiro Crocodilo du contentieux.</b> Même une loi de 1850 peut se faire bombarder si un justiciable la conteste pendant son procès. Mais le CE et la Cour de cassation sont les videurs : ils filtrent qui entre en boîte.</div>
+<div class="enjeu">Sujet très probable : <b>« Le Conseil constitutionnel est-il une cour suprême ? »</b> La fiche dit elle-même qu'il « ne se comporte pas comme une cour suprême ». À toi de montrer pourquoi (pas de litige, pas au sommet des deux ordres, refus du contrôle de conventionnalité) et en quoi il s'en rapproche (1971, 1974, QPC).</div>`,
+  qcm:[
+   {q:"Depuis 1974, qui peut saisir le Conseil constitutionnel a priori ?",o:["Tout citoyen","60 députés ou 60 sénateurs","Le Conseil d'État","Les maires"],a:1,x:"Cette révision ouvre la saisine à l'opposition parlementaire.",e:"C'est une étape de la montée en puissance du CC."},
+   {q:"La QPC permet…",o:["de contrôler une loi avant sa promulgation","à un justiciable de contester, au cours d'un procès, une loi déjà en vigueur qui porte atteinte aux droits et libertés","de contrôler un traité","de contester un décret"],a:1,x:"Révision de 2008, art. 61-1, en vigueur depuis le 1er mars 2010.",e:"C'est la démocratisation du contrôle de constitutionnalité : argument central du II.A sur le CC."},
+   {q:"Qui filtre les QPC avant le Conseil constitutionnel ?",o:["Le Président de la République","Le Conseil d'État et la Cour de cassation","Le Sénat","La CEDH"],a:1,x:"Ils vérifient que la disposition est applicable au litige, n'a pas déjà été jugée conforme, et que la question est nouvelle ou sérieuse.",e:"Le CC n'est pas au sommet des deux ordres : il dépend de leur filtre."},
+   {q:"Quelles lois échappent au contrôle du CC ?",o:["Les lois de finances","Les lois référendaires et les lois de révision constitutionnelle","Les lois organiques","Les lois votées la nuit"],a:1,x:"Décisions de 1962 (référendum) et de 2003 (révision).",e:"Ça montre les limites du CC face à la souveraineté du peuple et du pouvoir constituant."},
+   {q:"Pourquoi le CC est-il dit « en dehors du dualisme » ?",o:["Il est rattaché au CE","Il n'appartient ni à l'ordre judiciaire ni à l'ordre administratif","Il est une juridiction européenne","Il juge seulement le droit privé"],a:1,x:"Il juge la loi, qui concerne tout le droit.",e:"C'est un argument de transition entre les sujets « summa divisio » et « CC »."}
+  ]},
+ {id:"politiques", titre:"Les institutions politiques : formes d'État et régimes",
+  html:`
+<h4>L'État unitaire</h4>
+<ul>
+<li>Un État <b>centralisé</b> politiquement : un seul centre de décision, avec 1 appareil étatique, 1 constitution, 1 pouvoir législatif, 1 pouvoir judiciaire.</li>
+<li>En France, en <b>1792</b>, on proclame l'<b>unité et l'indivisibilité de la République</b> et on rejette le fédéralisme : la souveraineté de la nation implique une administration soumise aux représentants de la nation.</li>
+<li>Depuis la révision de <b>2003</b> (art. 1er), l'organisation de la République est <b>décentralisée</b> : des collectivités s'administrent librement, mais elles n'ont pas de pouvoir législatif.</li>
+<li><b>Article 34</b> : le monopole de la loi appartient au Parlement national.</li>
+<li><b>Unicité du droit</b> : le droit est le même sur tout le territoire (pas de souveraineté partagée). <b>Unicité du peuple</b> : la République ne reconnaît que des individus, pas des communautés.</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche :</b> l'unicité du peuple a été affirmée par le CC dans la décision « <b>Statut de la Corse</b> » (9 mai 1991), qui censure la notion de « peuple corse, composante du peuple français ».</div>
+<h4>L'État fédéral</h4>
+<ul>
+<li>Une <b>constitution fédérale</b> règle les rapports entre l'État fédéral et les États fédérés. Ceux-ci ont leur propre constitution et s'unissent pour former un <b>super-État</b>.</li>
+<li>Les <b>compétences</b> sont en partie transférées à l'État fédéral. C'est la Constitution qui les répartit.</li>
+<li>Il y a <b>superposition</b> des ordres juridiques, et non absorption.</li>
+</ul>
+<div class="fix"><b>Correction :</b> ta fiche dit qu'ils s'unissent pour former un « superstar » : c'est un <b>super-État</b>. (On comprend l'autocorrect.)</div>
+<p><b>Les 3 principes de Georges Scelle</b> :</p>
+<ol class="steps">
+<li><b>Superposition</b> : une souveraineté <b>duale</b>, l'ordre fédéral et les ordres fédérés coexistent.</li>
+<li><b>Autonomie</b> : chaque État fédéré adopte ses lois dans son domaine. Deux méthodes de répartition :
+ <ul><li><b>États-Unis</b> : la Constitution liste les compétences fédérales, et tout ce qui n'est pas listé relève des États fédérés ;</li>
+ <li><b>Allemagne</b> : des compétences exclusives pour le Bund, d'autres concurrentes avec les Länder.</li></ul></li>
+<li><b>Participation</b> : les États fédérés participent aux décisions fédérales grâce à une <b>seconde chambre</b> (le Sénat américain, 2 sénateurs par État), notamment pour réviser la Constitution. Une chambre représente le peuple, l'autre les États.</li>
+</ol>
+<div class="br"><b>État fédéral = un serveur Discord avec des sous-serveurs.</b> Chaque sous-serveur (État fédéré) a ses propres règles et ses modos, mais il y a des règles générales pour tout le serveur, et chaque sous-serveur a un représentant au conseil des admins (la seconde chambre). L'État unitaire, c'est un seul serveur avec un seul admin.</div>
+<h4>Les régimes politiques</h4>
+<p><b>Le régime parlementaire</b> : une <b>collaboration</b> des pouvoirs. Le pouvoir s'exerce par une action coordonnée entre une <b>assemblée</b> représentative (la légitimité démocratique) et un <b>gouvernement</b>.</p>
+<ul>
+<li>L'AN peut <b>contrôler et renverser</b> le gouvernement : la <b>question de confiance</b> (art. 49 al. 1 et 3) et la <b>motion de censure</b> (art. 49 al. 2).</li>
+<li>En contrepartie, l'exécutif peut <b>dissoudre</b> l'AN (art. 12).</li>
+<li>Le parlementarisme <b>moniste</b> : le gouvernement n'est responsable que devant le Parlement. Le parlementarisme <b>dualiste</b> : il est responsable devant le Parlement <i>et</i> devant le chef de l'État.</li>
+<li>Le <b>contreseing ministériel</b> : les actes du chef de l'État sont contresignés par le PM ou les ministres, qui en endossent la responsabilité politique.</li>
+</ul>
+<div class="plus"><b>Pas dans la fiche (ta fiche s'arrête au titre) — le régime présidentiel</b> : c'est une <b>séparation stricte</b> des pouvoirs, sur le modèle des <b>États-Unis</b>. Le Président est élu au suffrage universel (indirect aux États-Unis) et il est à la fois chef de l'État et du gouvernement. Il ne peut <b>pas dissoudre</b> le Congrès, et le Congrès ne peut <b>pas renverser</b> le Président politiquement (seulement l'<i>impeachment</i>, pour des fautes pénales graves). Des moyens d'action réciproques existent : le <b>veto</b> présidentiel, le vote du budget par le Congrès, l'accord du Sénat pour certaines nominations. La V<sup>e</sup> République est souvent qualifiée de régime <b>semi-présidentiel</b> (Duverger) : un Président élu au suffrage universel direct, avec un gouvernement responsable devant l'AN.</div>
+<div class="enjeu">Sujet possible : « État unitaire et État fédéral » ou « La France est-elle un État unitaire ? ». I. Unité (1792, art. 1er, art. 34, unicité du peuple) / II. Nuancée (décentralisation 2003, outre-mer, Nouvelle-Calédonie, construction européenne qui ressemble à une logique fédérale avec la primauté).</div>`,
+  qcm:[
+   {q:"Quels sont les 3 principes du fédéralisme selon Georges Scelle ?",o:["Unité, indivisibilité, laïcité","Superposition, autonomie, participation","Séparation, collaboration, dissolution","Primauté, effet direct, transposition"],a:1,x:"Superposition des ordres juridiques, autonomie des États fédérés, participation via une seconde chambre.",e:"C'est la grille d'analyse pour comparer France et État fédéral, et même l'UE."},
+   {q:"Depuis quelle révision l'organisation de la République est-elle décentralisée selon l'art. 1er ?",o:["1962","1974","2003","2008"],a:2,x:"Révision du 28 mars 2003.",e:"Ça nuance l'État unitaire, pour un sujet « la France est-elle un État unitaire ? »."},
+   {q:"Dans un régime parlementaire…",o:["le gouvernement est politiquement responsable devant le Parlement","il n'y a jamais de dissolution","le Président ne peut pas être élu","les pouvoirs sont strictement séparés"],a:0,x:"Responsabilité (motion de censure, question de confiance) en échange du droit de dissolution.",e:"C'est l'opposé du régime présidentiel (séparation stricte)."},
+   {q:"Le contreseing ministériel signifie que…",o:["le ministre endosse la responsabilité politique d'un acte du chef de l'État","le Parlement vote les décrets","le CC valide les lois","le Président signe seul"],a:0,x:"C'est le mécanisme du régime parlementaire : le chef de l'État est irresponsable, le ministre répond à sa place.",e:"C'est un indice technique du parlementarisme à citer en dissert."},
+   {q:"Le régime présidentiel (modèle américain) se caractérise par…",o:["la motion de censure","une séparation stricte : ni dissolution, ni responsabilité politique du Président","la collaboration des pouvoirs","un Premier ministre responsable"],a:1,x:"C'est l'idée des pouvoirs indépendants. Le régime présidentiel n'est pas développé sur ta fiche.",e:"Utile pour qualifier la Ve République (semi-présidentielle)."}
+  ]}
+ ]}
+];
+
+</script>
+<script>
+// Données des outils : pyramide, frise, citations, schéma, dissert, corrections
+window.PYRAMIDE = [
+ {n:"Bloc de constitutionnalité", c:"Constitution de 1958 · Préambule de 1946 · DDHC 1789 · Charte de l'environnement 2004 · PFRLR",
+  d:`<p>C'est le sommet de l'ordre juridique interne. Il existe comme bloc depuis <b>CC, 16 juillet 1971, Liberté d'association</b>.</p><ul><li>Le CC contrôle les lois a priori (art. 61) et a posteriori par QPC (art. 61-1).</li><li>Art. 54 : un traité contraire à la Constitution impose de réviser celle-ci.</li><li>💡 <i>Pas dans la fiche</i> : CE, 1998, <b>Sarran</b> et Cass., 2000, <b>Fraisse</b> : en droit interne, la Constitution prime sur les traités.</li></ul><p class="mini">🧠 Le boss final. Personne ne le contrôle… sauf le pouvoir constituant (révision, art. 89).</p>`},
+ {n:"Bloc de conventionnalité", c:"Traités (art. 55) · Droit de l'UE (primaire et dérivé) · Convention EDH",
+  d:`<p>Ces normes ont une autorité <b>supérieure aux lois</b> (art. 55), sous réserve de réciprocité.</p><ul><li>Contrôlé par les <b>juges ordinaires</b>, pas par le CC (IVG, 15 janvier 1975).</li><li>Juge judiciaire : <b>Jacques Vabre</b> (1975). Juge administratif : <b>Nicolo</b> (1989).</li><li>Primauté du droit de l'UE : <b>Costa c/ ENEL</b> (1964), <b>Simmenthal</b> (1978). Art. 88-1 : obligation de transposer les directives.</li></ul><p class="mini">⚠️ Pour la CJUE, le droit de l'UE prime même sur les constitutions nationales. Pour les juges français, non (Sarran). C'est une tension parfaite pour une dissert.</p>`},
+ {n:"La loi", c:"Lois organiques · Lois ordinaires · Lois référendaires · Ordonnances ratifiées",
+  d:`<p><b>Art. 34</b> : un domaine limité. Elle est votée par le Parlement (critère organique) ou adoptée par référendum (art. 11).</p><ul><li>Elle exprime la volonté générale (art. 6 DDHC)… <i>« que dans le respect de la Constitution »</i> (💡 CC, 23 août 1985).</li><li>Une loi peut briser une jurisprudence : la jurisprudence est infra-législative.</li><li>💡 <i>Pas dans la fiche</i> : les <b>lois organiques</b> sont au-dessus des lois ordinaires ; les <b>ordonnances</b> (art. 38) prennent valeur législative une fois ratifiées.</li></ul>`},
+ {n:"Les règlements", c:"Décrets · Arrêtés (ministériels, préfectoraux, municipaux)",
+  d:`<ul><li><b>Art. 21</b> : le pouvoir réglementaire appartient au Premier ministre.</li><li><b>Règlement autonome</b> (art. 37) : tout ce qui n'est pas dans l'art. 34.</li><li><b>Règlement d'application</b> : il précise comment appliquer une loi.</li><li>Ils sont contrôlés par le juge administratif (REP). Le CE peut les annuler.</li><li>💡 <i>Pas dans la fiche</i> : les <b>principes généraux du droit</b> (PGD) dégagés par le CE ont une valeur supérieure aux règlements et inférieure à la loi.</li></ul>`},
+ {n:"Actes individuels et contrats", c:"Permis de construire · Nomination · Contrats administratifs et privés",
+  d:`<ul><li>L'acte administratif unilatéral est <b>exécutoire</b> et décisoire.</li><li>Le contrat administratif repose sur des critères organique et matériel (clause exorbitante ou service public).</li><li>Tout en bas : ils doivent respecter tout ce qui est au-dessus. Un REP permet de les annuler.</li></ul><p class="mini">🧠 Le niveau 1 du jeu : il doit obéir à tous les boss du dessus.</p>`}
+];
+
+window.FRISE = [
+ {y:"v. 1750 av. J.-C.",t:"Code d'Hammurabi : 282 dispositions, loi du talion",p:"intro"},
+ {y:"v. 450 av. J.-C.",t:"Loi des XII Tables (Rome)",p:"intro"},
+ {y:"VIe s.",t:"Codification de Justinien : Code, Digeste, Institutes",p:"intro"},
+ {y:"1539",t:"Ordonnance de Villers-Cotterêts : le français dans les actes officiels",p:"intro"},
+ {y:"1679",t:"Habeas Corpus Act (Angleterre)",p:"intro"},
+ {y:"1748",t:"Montesquieu, De l'esprit des lois : le juge « bouche de la loi »",p:"intro"},
+ {y:"1789",t:"Déclaration des droits de l'homme et du citoyen (art. 6 : la loi expression de la volonté générale ; art. 16)",p:"sources"},
+ {y:"1790",t:"💡 Loi des 16-24 août : les juges judiciaires ne peuvent pas juger l'administration",p:"architecture"},
+ {y:"1792",t:"La République une et indivisible ; l'état civil passe à l'État",p:"architecture"},
+ {y:"1799",t:"Création du Conseil d'État (Constitution du 22 frimaire an VIII) : justice retenue",p:"architecture"},
+ {y:"1804",t:"Code civil (art. 2 non-rétroactivité, art. 4 déni de justice, art. 5 arrêts de règlement)",p:"intro"},
+ {y:"1872",t:"Loi du 24 mai : justice déléguée pour le CE et création du Tribunal des conflits",p:"architecture"},
+ {y:"1873",t:"💡 TC, Blanco : la responsabilité de l'État relève du juge administratif",p:"architecture"},
+ {y:"1889",t:"CE, Cadot : le CE devient juge administratif de droit commun",p:"architecture"},
+ {y:"1936",t:"CE, Arrighi : la loi-écran, le juge refuse de contrôler la loi",p:"sources"},
+ {y:"1946",t:"Préambule de la Constitution de 1946 (droits économiques et sociaux)",p:"sources"},
+ {y:"1950 / 1953",t:"Convention EDH signée, puis entrée en vigueur",p:"sources"},
+ {y:"1953",t:"Création des tribunaux administratifs",p:"architecture"},
+ {y:"1958",t:"Constitution de la Ve République et création du Conseil constitutionnel",p:"architecture"},
+ {y:"1959",t:"CJCE, Stork (ta fiche dit 1979)",p:"sources"},
+ {y:"1962",t:"CC, 6 novembre : pas de contrôle des lois référendaires",p:"sources"},
+ {y:"1963",t:"💡 CJCE, Van Gend en Loos : effet direct du droit communautaire",p:"sources"},
+ {y:"1964",t:"CJCE, Costa c/ ENEL : primauté du droit communautaire",p:"sources"},
+ {y:"1971",t:"CC, 16 juillet, Liberté d'association : naissance du bloc de constitutionnalité",p:"sources"},
+ {y:"1974",t:"Saisine du CC par 60 députés ou sénateurs ; la France ratifie la Convention EDH",p:"architecture"},
+ {y:"1975",t:"CC, 15 janvier, IVG (pas de contrôle de conventionnalité) puis Cass., 24 mai, Jacques Vabre",p:"sources"},
+ {y:"1976",t:"Acte du 20 septembre : élection du Parlement européen au suffrage universel direct",p:"sources"},
+ {y:"1978",t:"CJCE, Simmenthal : le juge écarte la loi contraire, même postérieure",p:"sources"},
+ {y:"1979",t:"CEDH, Airey c/ Irlande : des droits concrets et effectifs",p:"sources"},
+ {y:"1987",t:"Loi du 31 décembre : création des cours administratives d'appel",p:"architecture"},
+ {y:"1989",t:"CE, Ass., Nicolo : le CE contrôle la conventionnalité des lois postérieures",p:"sources"},
+ {y:"1992",t:"Traité de Maastricht ; art. 88-1 de la Constitution",p:"sources"},
+ {y:"1995",t:"CE, Commune de Morsang-sur-Orge : la dignité humaine dans l'ordre public",p:"categories"},
+ {y:"1998",t:"💡 CE, Sarran : la Constitution prime sur les traités en droit interne",p:"sources"},
+ {y:"2000",t:"Charte des droits fondamentaux de l'UE ; loi du 30 juin sur les référés",p:"sources"},
+ {y:"2003",t:"Révision : l'organisation de la République est décentralisée",p:"architecture"},
+ {y:"2004",t:"CE, Association AC ! : modulation dans le temps des annulations ; Charte de l'environnement",p:"architecture"},
+ {y:"2007",t:"Traité de Lisbonne ; CE, APREI (personne privée chargée d'un service public)",p:"categories"},
+ {y:"2008",t:"Révision : QPC (art. 61-1), études d'impact, art. 39 al. 5, procédure d'avis (art. 13)",p:"architecture"},
+ {y:"2009",t:"Entrée en vigueur de Lisbonne : la Charte devient contraignante",p:"sources"},
+ {y:"2010",t:"Entrée en vigueur de la QPC (1er mars)",p:"architecture"},
+ {y:"2016",t:"💡 Réforme du droit des contrats : 1382 devient 1240, 1315 devient 1353… ; CE, Fairvesta (droit souple)",p:"categories"},
+ {y:"2018",t:"CC, 6 juillet : principe de fraternité",p:"sources"},
+ {y:"2019",t:"Loi du 23 mars (tribunaux judiciaires au 1er janvier 2020) ; CC, 21 mars : intérêt supérieur de l'enfant",p:"architecture"},
+ {y:"2023",t:"Généralisation des cours criminelles départementales",p:"architecture"}
+];
+
+window.CITATIONS = [
+ {c:"Le droit est le reflet et le ciment des préoccupations et des aspirations des êtres humains, mais aussi de leurs failles.",a:"Muriel Fabre-Magnan",u:"Accroche : « Qu'est-ce que le droit ? », « À quoi sert le droit ? »"},
+ {c:"La véritable constitution de la France, c'est le Code civil.",a:"Jean Carbonnier",u:"Le Code civil, la loi, l'identité juridique française"},
+ {c:"Le Code civil est un élément clé de la conscience collective française.",a:"Pierre Mazeaud",u:"L'identité juridique française"},
+ {c:"Les juristes anglais ne croient pas au mythe d'un droit rationnel, complet et ordonné…",a:"Pascal Deumier",u:"France contre common law, jurisprudence"},
+ {c:"Le droit est une morale officielle.",a:"Xavier Lagarde",u:"Droit et morale"},
+ {c:"L'Homme est une fin et jamais un moyen.",a:"Emmanuel Kant",u:"Dignité, droit et morale"},
+ {c:"Les juristes sont les gardiens de l'hypocrisie collective.",a:"Pierre Bourdieu",u:"Critique du droit"},
+ {c:"L'État de droit est devenu un tas de droits.",a:"Guy Carcassonne",u:"Inflation des droits subjectifs"},
+ {c:"Légiférer est devenu un réflexe, souvent conditionné par la télévision.",a:"Guy Carcassonne",u:"La crise de la loi"},
+ {c:"Le lieu de la société où la parole l'emporte sur la violence.",a:"Paul Ricœur",u:"Fonction du juge, du procès"},
+ {c:"Parfois outil unilatéral de domination, le droit a aussi un rôle protecteur, voire offensif.",a:"Liora Israël",u:"Réponse à Bourdieu"},
+ {c:"Droit public et droit privé désignent des branches de droit disciplinaires.",a:"Charles Eisenmann",u:"Summa divisio"},
+ {c:"Le constitutionnel est en train de colorer l'ensemble des branches du droit.",a:"Louis Favoreu",u:"Summa divisio dépassée, CC"},
+ {c:"La Constitution devient une notion juridique car elle opère la discrimination entre le légal et l'illégal.",a:"Olivier Beaud",u:"La Constitution comme norme"},
+ {c:"Ce sont les institutions qui font les règles et non l'inverse.",a:"Maurice Hauriou",u:"Institutions, sources"},
+ {c:"Il n'est ni dans l'esprit du régime parlementaire, ni dans la tradition française, de donner à la justice le droit d'examiner la valeur de la loi.",a:"Michel Debré",u:"Le CC, culture légiste"},
+ {c:"On ne doit pas considérer le Préambule comme ayant valeur constitutionnelle, sous peine de s'engager dans le gouvernement des juges.",a:"Raymond Janot",u:"Le CC avant 1971"},
+ {c:"La coutume, c'est du droit constitué par habitude.",a:"Jean Carbonnier",u:"La coutume"},
+ {c:"La coutume est l'exact opposé de la législation technocratique imposée par les bureaux.",a:"Philippe Jestaz",u:"Coutume contre loi"},
+ {c:"Les juges de la nation ne sont que la bouche qui prononce les paroles de la loi.",a:"Montesquieu",u:"Jurisprudence, juge et loi"},
+ {c:"Le Conseil d'État a développé tout un corps de règles applicables à l'administration en dehors et au-delà des textes.",a:"Pierre Delvolvé",u:"Jurisprudence source du droit administratif"},
+ {c:"L'art de la motivation est la substance du droit.",a:"Wanda Mastor",u:"Le juge, la motivation"},
+ {c:"Est-il raisonnable d'attendre du citoyen lambda qu'il maîtrise au jour le jour le flux du Journal officiel ?",a:"Jean Carbonnier",u:"Inflation normative, « nul n'est censé ignorer la loi »"},
+ {c:"La culture juridique est un ensemble de conceptions, de représentations et de modes d'action des acteurs d'un système juridique…",a:"Carlos Miguel Herrera",u:"Culture juridique française"}
+];
+
+window.DISSERT = {
+ methode:`
+<div class="duo"><div>
+<h4>Le budget de tes 3 pages</h4>
+<table class="cmp"><tr><th>Bloc</th><th>Longueur</th></tr>
+<tr><td>Introduction</td><td>≈ ½ page (12-15 lignes)</td></tr>
+<tr><td>I (chapeau + A + B)</td><td>≈ 1 page</td></tr>
+<tr><td>Transition</td><td>2 lignes</td></tr>
+<tr><td>II (chapeau + A + B)</td><td>≈ 1 page</td></tr>
+<tr><td>Conclusion</td><td>≈ ¼ page, voire rien si ton prof l'accepte</td></tr></table>
+<p class="mini">Le format est « synthétique » : chaque sous-partie = <b>1 idée</b> + <b>2 à 3 preuves</b> (article, arrêt, auteur). Pas de récitation de cours.</p>
+</div><div>
+<h4>L'intro en 5 temps</h4>
+<ol class="steps">
+<li><b>Accroche</b> : une citation, un arrêt ou une actualité (1-2 lignes).</li>
+<li><b>Définitions</b> des termes du sujet (avec un auteur si possible : Cornu, Kelsen…).</li>
+<li><b>Contexte / intérêt</b> : pourquoi le sujet pose question aujourd'hui (1958, 1971, 2008, UE…).</li>
+<li><b>Problématique</b> : une vraie tension, sous forme de question.</li>
+<li><b>Annonce du plan</b> : « Si… (I), … (II). »</li>
+</ol></div></div>
+<h4>Les réflexes qui rapportent des points</h4>
+<ul>
+<li><b>Plan en 2 parties et 2 sous-parties</b>, avec des titres qui sont des <i>idées</i> (pas « I. La loi » mais « I. Une loi consacrée comme expression de la souveraineté »).</li>
+<li>Le schéma classique en droit : <b>I = principe / affirmation</b>, <b>II = limites / évolution / nuance</b>.</li>
+<li>Chaque argument est <b>prouvé</b> : « article 55 de la Constitution », « CE, Ass., 20 octobre 1989, Nicolo ». La date complète impressionne, l'année seule suffit si tu as un doute.</li>
+<li>Un <b>chapeau</b> de 2 lignes sous chaque grande partie pour annoncer A et B.</li>
+<li><b>Ne jamais</b> confondre CJUE (UE) et CEDH (Conseil de l'Europe), ou CC (Conseil constitutionnel) et « CC » (Cour de cassation) : écris les noms en toutes lettres.</li>
+</ul>
+<div class="br"><b>Ta dissert, c'est un TikTok de 3 minutes, pas un film de 3 heures.</b> Hook (accroche), contexte, twist (problématique), deux parties qui « payent », et on coupe. Chaque phrase doit gagner sa place.</div>`,
+ sujets:[
+  {t:"La jurisprudence est-elle une source du droit ?",acc:"« Les juges de la nation ne sont que la bouche qui prononce les paroles de la loi » (Montesquieu) face à « L'art de la motivation est la substance du droit » (Mastor).",
+   def:"Jurisprudence : l'ensemble des décisions concordantes des juridictions sur une question de droit. Source du droit : ce qui produit des règles générales et obligatoires.",
+   pb:"Alors que la tradition légicentriste française refuse au juge tout pouvoir normatif, la jurisprudence ne s'est-elle pas imposée comme une véritable source du droit ?",
+   plan:[["I. Une source officiellement niée par la tradition légicentriste",["A. Le juge « bouche de la loi » : Montesquieu, la méfiance révolutionnaire, l'interdiction des arrêts de règlement (art. 5 C. civ.), l'école de l'exégèse.","B. Une autorité juridique limitée : pas de règle du précédent (contrairement à la common law), valeur infra-législative (une loi peut briser une jurisprudence), autorité relative de la chose jugée."]],
+    ["II. Une source réelle, désormais assumée",["A. Un juge obligé de créer : 💡 art. 4 C. civ. (déni de justice), les lacunes de la loi, le juge herméneutique ; la Cour de cassation et le CE unifient l'interprétation.","B. Des pans entiers du droit d'origine jurisprudentielle : le droit administratif (Delvolvé, Cadot, Blanco), le CC qui dégage des principes (1971, fraternité 2018), la CJUE (Costa, Simmenthal), la CEDH (Airey), la modulation dans le temps (AC !, 2004)."]]]},
+  {t:"La loi est-elle encore l'expression de la volonté générale ?",acc:"Article 6 de la DDHC : « La loi est l'expression de la volonté générale ».",
+   def:"Loi : une règle écrite, générale et impersonnelle, votée par le Parlement (critère organique) dans le domaine de l'art. 34 (critère matériel). Volonté générale : l'expression de la souveraineté nationale (Rousseau, 1789).",
+   pb:"La loi, sacralisée depuis 1789, n'a-t-elle pas perdu sa souveraineté sous l'effet de son encadrement juridique et de sa dégradation politique ?",
+   plan:[["I. Une loi consacrée comme expression de la souveraineté",["A. Le fondement révolutionnaire : art. 6 DDHC, souveraineté nationale, légicentrisme (Carré de Malberg), loi-écran (Arrighi, 1936).","B. Des caractères qui en font la norme de référence : générale, impersonnelle, égalitaire ; le référendum (art. 11), expression directe et incontrôlée (CC, 1962)."]],
+    ["II. Une loi désacralisée",["A. Encadrée par le haut : domaine limité (art. 34/37), contrôle du CC (1971, 1974, QPC 2008), supériorité des traités (art. 55, Jacques Vabre, Nicolo, Costa). 💡 CC, 1985 : elle n'exprime la volonté générale « que dans le respect de la Constitution ».","B. Dégradée de l'intérieur : la loi faite par les cabinets ministériels, l'inflation et les neutrons législatifs (Carcassonne, loi de 2005), des remèdes partiels (études d'impact 2008, art. 34-1)."]]]},
+  {t:"La place des normes internationales et européennes dans l'ordre juridique français",acc:"CJCE, 15 juillet 1964, Costa c/ ENEL : le droit communautaire ne peut se voir opposer un texte interne.",
+   def:"Normes internationales : les traités (art. 53-55). Normes européennes : le droit de l'UE (primaire, dérivé) et la Convention EDH. Ordre juridique : un ensemble hiérarchisé de normes (Kelsen).",
+   pb:"Les normes internationales et européennes dominent-elles l'ordre juridique français, ou la Constitution en garde-t-elle la maîtrise ?",
+   plan:[["I. Une supériorité affirmée sur la loi",["A. Par les textes : art. 55 (autorité supérieure aux lois), art. 88-1 (participation à l'UE, obligation de transposer), le règlement et la directive (art. 288 TFUE).","B. Par les juges : le CC se défausse (IVG, 1975), puis Jacques Vabre (1975) et Nicolo (1989) ; la primauté et l'effet direct imposés par la CJCE (Costa, Simmenthal)."]],
+    ["II. Une supériorité limitée",["A. La Constitution reste au sommet en droit interne : art. 54 (révision préalable), 💡 Sarran (1998) et Fraisse (2000), la réserve de réciprocité.","B. Une effectivité européenne inégale : la CEDH ne peut ni casser ni contraindre, elle laisse une marge d'appréciation et exige l'épuisement des recours internes ; la Charte ne s'applique que lorsque le droit de l'UE est mis en œuvre (art. 51)."]]]},
+  {t:"La summa divisio droit public / droit privé est-elle dépassée ?",acc:"« Le constitutionnel est en train de colorer l'ensemble des branches du droit » (Favoreu).",
+   def:"Summa divisio : la grande division entre le droit privé (rapports entre personnes privées, égalité) et le droit public (organisation de l'État, intérêt général, Cornu).",
+   pb:"La distinction entre droit public et droit privé, au cœur de la tradition juridique française, structure-t-elle encore le droit ou n'est-elle plus qu'une commodité disciplinaire ?",
+   plan:[["I. Une distinction encore structurante",["A. Deux logiques différentes : l'intérêt général et les prérogatives de puissance publique (service public, police, acte unilatéral, contrat déséquilibré) contre l'égalité entre personnes privées.","B. Une distinction institutionnalisée : le dualisme juridictionnel (1790, 1872, Cadot), le Tribunal des conflits, les questions préjudicielles."]],
+    ["II. Une distinction brouillée et dépassée",["A. Une porosité croissante : des personnes privées chargées d'un service public (APREI, 2007), la subjectivation du droit administratif, des branches mixtes (droit pénal).","B. Un dépassement par le haut : la constitutionnalisation (Favoreu, le CC « en dehors du dualisme »), l'internationalisation et l'européanisation ; Eisenmann : une distinction seulement disciplinaire."]]]},
+  {t:"Le Conseil constitutionnel est-il une cour suprême ?",acc:"Michel Debré : contrôler la loi n'est « ni dans l'esprit du régime parlementaire, ni dans la tradition française ».",
+   def:"Conseil constitutionnel : l'organe créé en 1958 pour contrôler la conformité des lois à la Constitution. Cour suprême : une juridiction au sommet de l'ordre juridictionnel, qui unifie le droit et tranche en dernier ressort.",
+   pb:"Conçu comme un simple régulateur des pouvoirs publics, le Conseil constitutionnel est-il devenu le juge suprême de l'ordre juridique français ?",
+   plan:[["I. Un organe conçu comme modeste",["A. Une naissance sous le signe de la méfiance : la culture légiste, le refus du « gouvernement des juges » (Janot), le choix du nom de « conseil » ; 💡 un « chien de garde » de l'exécutif (art. 34/37).","B. Une composition et une saisine limitées : des nominations politiques, des membres de droit, une saisine réservée à 4 autorités en 1958, pas de contrôle des lois référendaires (1962)."]],
+    ["II. Un juge devenu central, sans être une cour suprême",["A. Une montée en puissance : 1971 (bloc de constitutionnalité), 1974 (60 parlementaires), 2008 (QPC), la constitutionnalisation des branches du droit, des principes nouveaux (fraternité, 2018).","B. Mais pas une cour suprême : il ne juge pas de litiges, il n'est pas au sommet des deux ordres (filtre du CE et de la Cour de cassation), il refuse le contrôle de conventionnalité (1975) et le contrôle des révisions (art. 89)."]]]},
+  {t:"Droit et morale",acc:"« Le droit est une morale officielle » (Xavier Lagarde).",
+   def:"Droit : un ensemble de règles obligatoires sanctionnées par l'autorité publique. Morale : des règles de conduite qui visent le bien, sanctionnées par la conscience ou le groupe.",
+   pb:"Le droit n'est-il que la traduction juridique de la morale, ou constitue-t-il un ordre normatif autonome ?",
+   plan:[["I. Deux ordres normatifs proches",["A. Une même fonction : établir des règles de conduite et la paix sociale ; le droit naturel (Aristote, Thomas d'Aquin, Grotius) et la DDHC.","B. Un droit qui reprend des valeurs morales : la dignité (Morsang-sur-Orge, 1995 ; art. 16-1-1 ; Kant), les bonnes mœurs (art. 6 C. civ.), l'éthique de la personne raisonnable."]],
+    ["II. Deux ordres distincts",["A. Des différences de nature : la sanction étatique, le positivisme (Kelsen : un droit valide même s'il est injuste), la prescription qui sacrifie la justice morale à la sécurité juridique.","B. Une autonomie protectrice : la sécularisation (Gauchet), la séparation du spirituel et du temporel face aux droits religieux (Sourdel), les droits de l'Homme comme morale minimale commune."]]]}
+ ],
+ entrainement:[
+  {t:"Le dualisme juridictionnel est-il encore justifié ?",h:"Pense à : la spécialisation du juge administratif (REP, procédure inquisitoire, Cadot), et contre : la complexité pour le justiciable (Tribunal des conflits), le CE juge et conseiller (impartialité), le CC qui transcende la summa divisio."},
+  {t:"Le droit souple est-il du droit ?",h:"Pense à : les 4 caractères de la règle de droit (obligatoire, sanctionnée), la coutume, la doctrine ; puis l'adhésion plutôt que la contrainte, 💡 Fairvesta (2016)."},
+  {t:"La coutume a-t-elle encore une place en droit français ?",h:"Déclin (Révolution, droit pénal, contra legem) contre persistance (secundum legem, droit constitutionnel coutumier : la pratique gaullienne)."},
+  {t:"La France est-elle un État unitaire ?",h:"1792, art. 1er, art. 34, unicité du peuple, contre décentralisation 2003, autonomie de certaines collectivités, intégration européenne (une logique quasi fédérale ?)."},
+  {t:"À quoi sert le droit ?",h:"Paix sociale, Ricœur, droits subjectifs, contre critiques de Marx et Bourdieu, puis Liora Israël (le droit comme arme)."},
+  {t:"Le juge administratif, juge de l'administration ?",h:"De l'administrateur-juge (1790-1872) à Cadot ; ses pouvoirs (REP, plein contentieux, référé, AC !) ; ses limites (CE conseiller du gouvernement)."}
+ ],
+ banque:[
+  {th:"Le juge crée-t-il du droit ?",pour:["Art. 4 C. civ. : obligation de juger malgré les lacunes 💡","Cour de cassation et CE unifient le droit","Droit administratif jurisprudentiel (Delvolvé, Cadot)","CC : principes dégagés (1971, 2018, 2019)","AC ! 2004 : modulation dans le temps","Mastor : l'art de la motivation"],contre:["Montesquieu : la bouche de la loi","Art. 5 C. civ. : interdiction des arrêts de règlement","Pas de règle du précédent","La loi peut briser une jurisprudence","Autorité relative de la chose jugée","École de l'exégèse"]},
+  {th:"La souveraineté de la loi",pour:["Art. 6 DDHC","Souveraineté nationale, suffrage universel","Légicentrisme (Carré de Malberg)","Arrighi 1936 : loi-écran","Référendum incontrôlé (CC 1962)"],contre:["Art. 34/37 : domaine limité","CC 1971, 1974, QPC 2008","Art. 55, Jacques Vabre, Nicolo, Costa","Neutrons législatifs, inflation (Carcassonne)","Lois faites dans les cabinets ministériels"]},
+  {th:"Supériorité du droit international et européen",pour:["Art. 55, 88-1","Costa 1964, Simmenthal 1978","Jacques Vabre 1975, Nicolo 1989","Effet direct du règlement","Airey : des droits concrets et effectifs"],contre:["Art. 54 : révision préalable","💡 Sarran 1998, Fraisse 2000","Réserve de réciprocité","La CEDH ne casse pas et ne contraint pas","Marge d'appréciation des États","Charte : application limitée (art. 51)"]},
+  {th:"Summa divisio",pour:["Cornu : intérêt général / rapports privés","Prérogatives de puissance publique, contrat déséquilibré","Dualisme juridictionnel, Tribunal des conflits","Police administrative / police judiciaire"],contre:["Favoreu : constitutionnalisation","Eisenmann : une distinction disciplinaire","APREI 2007 : des personnes privées gèrent un service public","Subjectivation du droit administratif","Internationalisation"]},
+  {th:"Le Conseil constitutionnel",pour:["Liberté d'association 1971","Saisine 1974","QPC 2008 : démocratisation","Il transcende la summa divisio","Fraternité 2018 : il crée des principes"],contre:["Debré, Janot : méfiance","« Conseil » : la pudeur","Nominations politiques, membres de droit","Pas de contrôle des lois référendaires (1962) ni des révisions","IVG 1975 : pas de contrôle de conventionnalité","Filtre du CE et de la Cour de cassation"]},
+  {th:"Droit et morale",pour:["Lagarde : morale officielle","Dignité : Morsang 1995, art. 16-1-1, Kant","Bonnes mœurs (art. 6 C. civ.)","Droit naturel, DDHC art. 1er"],contre:["Sanction étatique","Positivisme kelsénien","Prescription","Sécularisation (Gauchet)","Bourdieu : le droit masque la domination"]},
+  {th:"Coutume et droit souple",pour:["Adaptabilité, souplesse (Jestaz)","Secundum legem : art. 671, 1120, 1188","Pratique constitutionnelle (de Gaulle)","Droit souple : adhésion, innovation"],contre:["Révolution : tout doit être écrit","Disparaît en droit pénal (légalité)","Incertitude, faible accessibilité","Contra legem : la loi prime","Droit souple : pas obligatoire"]},
+  {th:"État unitaire",pour:["1792 : une et indivisible","Art. 34 : monopole législatif","Unicité du droit et du peuple (💡 Corse 1991)","1 constitution, 1 législateur"],contre:["Décentralisation 2003 (art. 1er)","Collectivités à statut particulier","UE : primauté, logique quasi fédérale","Principes de Scelle appliqués à l'UE ?"]}
+ ]
+};
+
+window.CORRECTIONS = [
+ ["Nicolo « 20 octobre 19889 »","CE, Ass., 20 octobre 1989, Nicolo"],
+ ["« Société des cafés Jacquemart »","Cass., ch. mixte, 24 mai 1975, Société des cafés Jacques Vabre"],
+ ["Villers-Cotterêts en 1839","1539"],
+ ["Habeas corpus en 1879","Habeas Corpus Act de 1679"],
+ ["Art. 2 et 6 C. civ. rangés sous « 1792 »","Ce sont des articles du Code civil de 1804"],
+ ["« Einsemann », « Grundorm »","Charles Eisenmann, Grundnorm"],
+ ["« Liroa Israël »","Liora Israël"],
+ ["« Delvove »","Pierre Delvolvé"],
+ ["CE juridiction « avec la loi de 1971 »","Loi du 24 mai 1872 (justice déléguée)"],
+ ["Usus, fructus, abusus = droits personnels","Ce sont les attributs du droit de propriété (droit réel)"],
+ ["Jouissance = « mettre en œuvre ses droits »","Jouissance = être titulaire ; exercice = exercer seul"],
+ ["Art. 1315, 1382, 1384, 1385, « 1388 », 488, 489-2 C. civ.","Depuis 2016 : 1353, 1240, 1242, 1243, 1244 (ex-1386) ; 414, 414-3"],
+ ["Stork CJCE « 4 février 1979 »","4 février 1959"],
+ ["Acte de 1976 « pour l'élection des traités »","Élection du Parlement européen au suffrage universel direct"],
+ ["Charte UE « article 61 »","Article 51"],
+ ["Convention EDH ratifiée en 1973, « 50 articles »","Ratifiée en 1974, 59 articles"],
+ ["CEDH : « +6 mois minimum »","Délai maximum de 4 mois (6 mois avant 2022) après la décision interne définitive"],
+ ["Résolutions : « article 24-1 »","Article 34-1"],
+ ["« superstar »","super-État"],
+ ["Cour de cassation « juge le fond »","Elle juge le droit, pas les faits"],
+ ["CAA : « 30 en France »","9 cours administratives d'appel"],
+ ["TA : « décret du 30 septembre 2003 »","Décret du 30 septembre 1953"],
+ ["CE « en réalité présidé par le président »","Par son vice-président"],
+ ["« 22 primaire an ! »","Constitution du 22 frimaire an VIII"],
+ ["« Loi Béloubé »","Loi du 23 mars 2019 (Nicole Belloubet)"],
+ ["Tribunal correctionnel « 10 à 20 ans »","Délits : jusqu'à 10 ans d'emprisonnement"],
+ ["Art. 8 DDHC « termes clairs et précis »","Formule du CC (1981), tirée de l'art. 8"],
+ ["« close et de droit commun »","Clause exorbitante du droit commun"],
+ ["« surjection »","Sujétion"],
+ ["« compétence ratione matériaux »","Ratione materiae"],
+ ["Police administrative = municipale / judiciaire = nationale","Le critère est la finalité : prévenir ou réprimer"],
+ ["QPC « transférée à la CC »","À la Cour de cassation (pas au Conseil constitutionnel) ; critère manquant : pas déjà déclarée conforme"],
+ ["« Law in Contest »","Sûrement le réalisme américain : law in books / law in action (à vérifier)"]
+];
+
+</script>
+<script>
+{
+const C=window.COURS,P=window.PYRAMIDE,F=window.FRISE,Q=window.CITATIONS,D=window.DISSERT,X=window.CORRECTIONS;
+const COL={bleu:"var(--bleu)",rouge:"var(--rouge)",violet:"var(--violet)",vert:"var(--vert)"};
+const PART={intro:"bleu",sources:"rouge",categories:"violet",architecture:"vert"};
+const store={get(k,d){try{const v=localStorage.getItem("droit:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("droit:"+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const scores=store.get("scores",{});
+const nbQ=p=>p.sections.reduce((n,s)=>n+s.qcm.length,0);
+const nbOk=p=>p.sections.reduce((n,s)=>n+Object.values(scores[s.id]||{}).filter(Boolean).length,0);
+const app=document.getElementById("app"),nav=document.getElementById("nav");
+const SHORT={intro:"Intro",sources:"Sources",categories:"Catégorisations",architecture:"Architecture"};
+const views=[["accueil","Accueil",null],...C.map(p=>[p.id,SHORT[p.id],COL[p.couleur]]),["outils","Outils",null],["dissert","Dissert",null],["corrections","Corrections",null]];
+nav.innerHTML='<a class="brand" href="#accueil">Droit · révisions</a>'+views.map(([id,l,c])=>`<a class="tab" href="#${id}" data-v="${id}" style="${c?"--d:"+c:""}">${c?'<span class="dot"></span>':""}${l}</a>`).join("");
+
+/* ---------- Accueil ---------- */
+const sAcc=document.createElement("div");sAcc.className="view";sAcc.id="v-accueil";
+function renderAccueil(){
+ sAcc.innerHTML=`<div class="wrap hero"><h1>Ton cours de droit, partie par partie</h1>
+<p>Chaque sous-partie se termine par un QCM qui te dit <b>pourquoi la notion compte en dissert</b>. Ensuite, direction les outils (pyramide, frise, schéma, citations), puis l'entraînement aux 2 dissertations.</p>
+<div class="spine">${C.map(p=>`<a href="#${p.id}" style="--c:${COL[p.couleur]}"><span class="k">${p.nom}</span><span><span class="t">${p.titre}</span><span class="s">${p.sections.length} sous-parties · ${nbQ(p)} questions</span></span><span class="p">${nbOk(p)}/${nbQ(p)} ✓</span></a>`).join("")}
+<a class="ghost" href="#outils"><span class="k">Outils</span><span><span class="t">Pyramide, frise, dualisme, « Qui a dit ça ? »</span><span class="s">Pour visualiser et mémoriser</span></span><span class="p">4</span></a>
+<a class="ghost" href="#dissert"><span class="k">Objectif</span><span><span class="t">Préparer les 2 dissertations</span><span class="s">Méthode, ${D.sujets.length} plans corrigés, banque d'arguments, sujets à faire seul</span></span><span class="p">3 p. max</span></a>
+<a class="ghost" href="#corrections"><span class="k">À vérifier</span><span><span class="t">Les erreurs de tes fiches</span><span class="s">Dates, noms d'arrêts, articles renumérotés</span></span><span class="p">${X.length}</span></a></div>
+<div class="legend"><span>💡 ajout hors fiche</span><span>⚠️ correction</span><span>🧠 version brainrot</span><span>🎯 enjeu dissert</span></div></div>`;
+}
+app.appendChild(sAcc);
+
+/* ---------- Parties ---------- */
+C.forEach(p=>{
+ const v=document.createElement("div");v.className="view";v.id="v-"+p.id;v.style.setProperty("--c",COL[p.couleur]);
+ v.innerHTML=`<header class="phead"><div class="wrap"><div class="k">${p.nom}</div><h1>${p.titre}</h1><p>${p.accroche}</p></div></header>
+<div class="sub"><div class="wrap">${p.sections.map((s,i)=>`<a class="chip" href="#${p.id}" data-go="${s.id}">${i+1}. ${s.titre.split(":")[0].split("(")[0].trim()} <span class="sc" data-sc="${s.id}"></span></a>`).join("")}</div></div>
+<div class="wrap">${p.sections.map((s,i)=>`<section class="sec" id="s-${s.id}"><h2><span class="n">${i+1}</span>${s.titre}</h2><div class="body">${s.html}</div>
+<div class="qcm" data-sec="${s.id}"><header><h3>QCM · ${s.titre.split(":")[0]}</h3><button type="button" data-reset="${s.id}">Recommencer</button></header>
+${s.qcm.map((q,j)=>`<div class="q" data-q="${j}"><p class="qq">${j+1}. ${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>`).join("")}
+<div class="row" style="margin:30px 0">${(()=>{const i=C.indexOf(p);const n=C[i+1];return n?`<a class="btn" href="#${n.id}" style="text-decoration:none">Partie suivante : ${n.titre} →</a>`:`<a class="btn" href="#outils" style="text-decoration:none">Passer aux outils →</a>`})()}</div></div>`;
+ app.appendChild(v);
+});
+function scoreLabel(id){const s=scores[id]||{};const n=Object.keys(s).length;if(!n)return"";return Object.values(s).filter(Boolean).length+"/"+n}
+function refreshScores(){document.querySelectorAll("[data-sc]").forEach(e=>e.textContent=scoreLabel(e.dataset.sc))}
+function findSec(id){for(const p of C)for(const s of p.sections)if(s.id===id)return s}
+function paintQ(qd,sec,j,k){
+ const q=sec.qcm[j];const btns=qd.querySelectorAll(".opt");
+ btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("good");else if(i===k)b.classList.add("bad")});
+ const fb=qd.querySelector(".fb");fb.classList.add("on");
+ fb.innerHTML=`<span class="v" style="color:${k===q.a?"var(--ok)":"var(--ko)"}">${k===q.a?"✓ Bien joué.":"✗ Pas tout à fait."}</span> ${q.x}<span class="ej">🎯 ${q.e}</span>`;
+}
+app.addEventListener("click",e=>{
+ const o=e.target.closest(".opt");
+ if(o&&!o.disabled){const qd=o.closest(".q"),box=o.closest(".qcm"),id=box.dataset.sec,sec=findSec(id),j=+qd.dataset.q,k=+o.dataset.k;
+  paintQ(qd,sec,j,k);scores[id]=scores[id]||{};scores[id][j]=k===sec.qcm[j].a;store.set("scores",scores);store.set("ans:"+id+":"+j,k);refreshScores();return}
+ const r=e.target.closest("[data-reset]");
+ if(r){const id=r.dataset.reset,box=r.closest(".qcm");delete scores[id];store.set("scores",scores);
+  box.querySelectorAll(".q").forEach(qd=>{store.set("ans:"+id+":"+qd.dataset.q,null);qd.querySelectorAll(".opt").forEach(b=>{b.disabled=false;b.classList.remove("good","bad")});const f=qd.querySelector(".fb");f.classList.remove("on");f.innerHTML=""});refreshScores();return}
+ const g=e.target.closest("[data-go]");
+ if(g){e.preventDefault();const t=document.getElementById("s-"+g.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"})}
+});
+// restaurer les réponses
+C.forEach(p=>p.sections.forEach(s=>s.qcm.forEach((q,j)=>{const k=store.get("ans:"+s.id+":"+j,null);if(k!==null){const qd=document.querySelector(`.qcm[data-sec="${s.id}"] .q[data-q="${j}"]`);if(qd)paintQ(qd,s,j,k)}})));
+refreshScores();
+
+/* ---------- Outils ---------- */
+const vo=document.createElement("div");vo.className="view";vo.id="v-outils";vo.style.setProperty("--c","var(--ink)");
+vo.innerHTML=`<header class="phead" style="--c:var(--ink)"><div class="wrap"><div class="k">💡 Outils bonus (pas dans les fiches)</div><h1>Voir le droit pour le retenir</h1><p>Quatre outils pour transformer le cours en schémas, comme tu aimes.</p></div></header>
+<div class="wrap"><div class="tools" role="group" aria-label="Choisir un outil">
+<button type="button" data-t="pyr" aria-pressed="true">Pyramide de Kelsen</button><button type="button" data-t="frise" aria-pressed="false">Frise des arrêts</button><button type="button" data-t="dual" aria-pressed="false">Schéma du dualisme</button><button type="button" data-t="qui" aria-pressed="false">Qui a dit ça ?</button></div>
+<div id="t-pyr" class="tpane"><p class="mini">Clique sur un étage pour voir ce qui le justifie (articles, arrêts).</p><div class="pyr"><div class="levels">${P.map((l,i)=>`<button type="button" class="lvl" data-l="${i}" aria-pressed="${i===0}">${l.n}<small>${l.c}</small></button>`).join("")}</div><div class="pdet" id="pdet"></div></div></div>
+<div id="t-frise" class="tpane" hidden><div class="filt">${[["tout","Tout","var(--ink)"],["intro","Intro","var(--bleu)"],["sources","Sources","var(--rouge)"],["categories","Catégorisations","var(--violet)"],["architecture","Architecture","var(--vert)"]].map(([k,l,c],i)=>`<button type="button" class="chip" data-f="${k}" style="--c:${c};${i===0?"border-color:"+c:""}">${l}</button>`).join("")}</div><ol class="tl" id="tl"></ol></div>
+<div id="t-dual" class="tpane" hidden>
+<div class="dual">
+<div class="tc"><b style="font-family:Archivo,sans-serif">Tribunal des conflits</b> (1872) · il tranche les conflits de compétence positifs et négatifs entre les deux ordres</div>
+<div class="col" style="--d:var(--rouge)"><h3>Ordre judiciaire</h3>
+<div class="box"><span class="lv">Cassation · juge du droit</span><b>Cour de cassation</b>6 chambres · elle casse, renvoie ou casse sans renvoi</div><div class="arrow">↑ pourvoi</div>
+<div class="box"><span class="lv">Appel · 2e degré</span><b>36 cours d'appel</b>effet suspensif et dévolutif</div><div class="arrow">↑ appel</div>
+<div class="box"><span class="lv">1re instance</span><b>Civil</b> tribunal judiciaire (164), prud'hommes (210), tribunal de commerce<br><b style="margin-top:6px">Pénal</b> tribunal de police, tribunal correctionnel, cour criminelle départementale, cour d'assises</div></div>
+<div class="col" style="--d:var(--vert)"><h3>Ordre administratif</h3>
+<div class="box"><span class="lv">Cassation (et parfois 1er et dernier ressort)</span><b>Conseil d'État</b>juge depuis 1872 (justice déléguée), droit commun depuis Cadot (1889), et aussi conseiller du gouvernement</div><div class="arrow">↑ pourvoi</div>
+<div class="box"><span class="lv">Appel</span><b>9 cours administratives d'appel</b>créées en 1987</div><div class="arrow">↑ appel</div>
+<div class="box"><span class="lv">1re instance</span><b>42 tribunaux administratifs</b>créés en 1953 · REP, plein contentieux, référés</div></div>
+<div class="ccbox"><b style="font-family:Archivo,sans-serif">En dehors du dualisme : le Conseil constitutionnel</b> · il juge la <i>loi</i>, pas des litiges. Les QPC lui arrivent <b>filtrées</b> par le Conseil d'État et la Cour de cassation. Plus au-dessus de tout ça, mais sans hiérarchie formelle : la CJUE (Luxembourg) et la CEDH (Strasbourg).</div></div>
+<div class="br" style="margin-top:20px"><b>Deux tours de jeu parallèles</b>, chacune avec 3 étages (1re instance, appel, cassation). Le Tribunal des conflits est la passerelle quand on ne sait pas dans quelle tour monter. Le CC n'est dans aucune tour : il contrôle les règles du jeu lui-même.</div></div>
+<div id="t-qui" class="tpane" hidden><p class="qscore" id="qsc"></p><p class="quote" id="qq"></p><div class="opts" id="qo" style="max-width:640px"></div><div class="fb" id="qf"></div><div class="row"><button type="button" class="btn" id="qn">Citation suivante →</button></div></div>
+</div>`;
+app.appendChild(vo);
+vo.querySelector(".tools").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;vo.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));vo.querySelectorAll(".tpane").forEach(p=>p.hidden=p.id!=="t-"+b.dataset.t)});
+const pdet=vo.querySelector("#pdet");
+function showLvl(i){pdet.innerHTML=`<h3>${P[i].n}</h3><p class="mini">${P[i].c}</p>${P[i].d}`;vo.querySelectorAll(".lvl").forEach((b,k)=>b.setAttribute("aria-pressed",k===i))}
+vo.querySelector(".levels").addEventListener("click",e=>{const b=e.target.closest(".lvl");if(b)showLvl(+b.dataset.l)});showLvl(0);
+function renderTl(f){vo.querySelector("#tl").innerHTML=F.filter(x=>f==="tout"||x.p===f).map(x=>`<li style="--d:${COL[PART[x.p]]}"><span class="y">${x.y}</span>${x.t}</li>`).join("")}
+vo.querySelector(".filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;vo.querySelectorAll("[data-f]").forEach(x=>x.style.borderColor=x===b?getComputedStyle(x).getPropertyValue("--c"):"");renderTl(b.dataset.f)});renderTl("tout");
+// Qui a dit ça
+const authors=[...new Set(Q.map(x=>x.a))];let qi=-1,qok=store.get("qui",{ok:0,n:0}),order=[];
+function nextQuote(){if(!order.length)order=Q.map((_,i)=>i).sort(()=>Math.random()-.5);qi=order.pop();const cur=Q[qi];
+ const opts=[cur.a,...authors.filter(a=>a!==cur.a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ vo.querySelector("#qq").textContent="« "+cur.c+" »";
+ vo.querySelector("#qo").innerHTML=opts.map(a=>`<button type="button" class="opt" data-a="${esc(a)}">${esc(a)}</button>`).join("");
+ const f=vo.querySelector("#qf");f.classList.remove("on");f.innerHTML="";vo.querySelector("#qsc").textContent=`Score : ${qok.ok}/${qok.n}`}
+vo.querySelector("#qo").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;const cur=Q[qi],good=b.dataset.a===cur.a;
+ vo.querySelectorAll("#qo .opt").forEach(x=>{x.disabled=true;if(x.dataset.a===cur.a)x.classList.add("good");else if(x===b)x.classList.add("bad")});
+ qok.n++;if(good)qok.ok++;store.set("qui",qok);vo.querySelector("#qsc").textContent=`Score : ${qok.ok}/${qok.n}`;
+ const f=vo.querySelector("#qf");f.classList.add("on");f.innerHTML=`<span class="v" style="color:${good?"var(--ok)":"var(--ko)"}">${good?"✓":"✗"} ${esc(cur.a)}</span><span class="ej">🎯 À placer dans : ${esc(cur.u)}</span>`});
+vo.querySelector("#qn").addEventListener("click",nextQuote);nextQuote();
+
+/* ---------- Dissert ---------- */
+const vd=document.createElement("div");vd.className="view";vd.id="v-dissert";vd.style.setProperty("--c","var(--ink)");
+const drafts=store.get("plans",{});
+vd.innerHTML=`<header class="phead" style="--c:var(--ink)"><div class="wrap"><div class="k">Objectif évaluation</div><h1>2 dissertations, 3 pages max chacune</h1><p>Des dissertations synthétiques : une idée par sous-partie, deux ou trois preuves tirées du cours, et rien de plus.</p></div></header>
+<div class="wrap">
+<section class="sec" style="--c:var(--ink)"><h2><span class="n">1</span>La méthode en format court</h2><div class="body">${D.methode}</div></section>
+<section class="sec" style="--c:var(--ink)"><h2><span class="n">2</span>Sujets probables et plans corrigés</h2><div class="body"><p class="mini">Essaie d'abord de trouver la problématique et le plan seul en 10 minutes, puis ouvre le corrigé.</p>
+${D.sujets.map(s=>`<details><summary>${s.t}</summary><div class="plan"><p><b>Accroche :</b> ${s.acc}</p><p><b>Définitions :</b> ${s.def}</p><p class="enjeu" style="margin:10px 0"><b>Problématique :</b> ${s.pb}</p>${s.plan.map(([t,ab])=>`<h5>${t}</h5><ul>${ab.map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div></details>`).join("")}</div></section>
+<section class="sec" style="--c:var(--ink)"><h2><span class="n">3</span>La banque d'arguments</h2><div class="body"><p class="mini">Pour chaque grand thème, les preuves à piocher selon le sens de ta partie.</p>
+${D.banque.map(b=>`<details><summary>${b.th}</summary><div class="pc"><div class="pr"><h5>↗ Pour affirmer / I</h5><ul>${b.pour.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="co"><h5>↘ Pour nuancer / II</h5><ul>${b.contre.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></details>`).join("")}</div></section>
+<section class="sec" style="--c:var(--ink)"><h2><span class="n">4</span>À toi de jouer : sujets sans corrigé</h2><div class="body"><p>Rédige ta problématique et ton plan. Ils restent enregistrés dans ce navigateur. Ensuite, clique sur <b>Copier mon plan</b> et colle-le-moi dans le chat : je te le corrige comme un vrai prof.</p>
+${D.entrainement.map((s,i)=>{const d=drafts[i]||{};return `<details><summary>${s.t}</summary><div><details style="border-style:dashed"><summary style="font-size:15px">Besoin d'un indice ?</summary><div><p>${s.h}</p></div></details>
+${[["pb","Problématique"],["I","I."],["IA","A."],["IB","B."],["II","II."],["IIA","A."],["IIB","B."]].map(([k,l])=>`<label class="l" for="d${i}${k}">${l}</label><textarea id="d${i}${k}" data-d="${i}" data-k="${k}" rows="${k==="pb"?2:2}">${esc(d[k]||"")}</textarea>`).join("")}
+<div class="row"><button type="button" class="btn" data-copy="${i}">Copier mon plan</button><span class="mini" data-cmsg="${i}"></span></div></div></details>`}).join("")}</div></section></div>`;
+app.appendChild(vd);
+vd.addEventListener("input",e=>{const t=e.target.closest("textarea[data-d]");if(!t)return;drafts[t.dataset.d]=drafts[t.dataset.d]||{};drafts[t.dataset.d][t.dataset.k]=t.value;store.set("plans",drafts)});
+vd.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const i=b.dataset.copy,d=drafts[i]||{};
+ const txt=`Sujet : ${D.entrainement[i].t}\nProblématique : ${d.pb||""}\nI. ${d.I||""}\n  A. ${d.IA||""}\n  B. ${d.IB||""}\nII. ${d.II||""}\n  A. ${d.IIA||""}\n  B. ${d.IIB||""}`;
+ const m=vd.querySelector(`[data-cmsg="${i}"]`);try{await navigator.clipboard.writeText(txt);m.textContent="Copié. Colle-le dans le chat."}catch(err){m.textContent="Copie bloquée : sélectionne le texte à la main."}});
+
+/* ---------- Corrections ---------- */
+const vc=document.createElement("div");vc.className="view";vc.id="v-corrections";vc.style.setProperty("--c","var(--rouge)");
+vc.innerHTML=`<header class="phead" style="--c:var(--rouge)"><div class="wrap"><div class="k">⚠️ À corriger sur tes fiches</div><h1>${X.length} erreurs ou imprécisions repérées</h1><p>Les plus dangereuses en copie : les dates d'arrêts, Jacques Vabre, usus/fructus/abusus et le nombre de CAA. Si ton prof a donné une autre version en CM, c'est la sienne qui compte.</p></div></header>
+<div class="wrap" style="padding-block:30px"><table class="corr stack"><thead><tr><th>Sur ta fiche</th><th>La bonne version</th></tr></thead><tbody>${X.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")}</tbody></table></div>`;
+app.appendChild(vc);
+document.querySelectorAll(".stack td").forEach(c=>{const i=c.cellIndex;c.dataset.l=c.closest("table").rows[0].cells[i].textContent});
+
+/* ---------- Routage ---------- */
+function route(){const id=(location.hash||"#accueil").slice(1);const ok=views.some(v=>v[0]===id)?id:"accueil";
+ if(ok==="accueil")renderAccueil();
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+ok));
+ nav.querySelectorAll(".tab").forEach(t=>{if(t.dataset.v===ok)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current")});
+ const cur=nav.querySelector(`[data-v="${ok}"]`);if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+ window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
