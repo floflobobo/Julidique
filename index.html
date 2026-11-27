@@ -988,15 +988,275 @@ window.CORRECTIONS = [
 
 </script>
 <script>
+// Banque de questions supplémentaires. Convention : la bonne réponse est TOUJOURS la première (o[0]) ; l'ordre est mélangé à l'affichage.
+window.QPLUS = {
+ecoles:[
+ {q:"Quel auteur oppose une « loi éternelle » d'origine divine aux lois naturelles ?",o:["Saint Thomas d'Aquin","Hobbes","Kelsen","Savigny"],x:"Thomas d'Aquin inscrit le droit dans un ordre divin hiérarchisé.",e:"Le droit naturel classique sert d'accroche historique pour un sujet droit et morale."},
+ {q:"Pour Hobbes, l'état de nature est…",o:["la guerre de chacun contre chacun","un paradis originel","un ordre divin","une société de marché"],x:"D'où la nécessité d'un contrat social et d'un pouvoir fort.",e:"Il fonde l'idée que le droit sert à contenir la violence (à relier à Ricœur)."},
+ {q:"Selon le positivisme juridique, existe-t-il un droit supérieur à l'État ?",o:["Non : seul existe le droit posé par l'État","Oui : le droit naturel","Oui : le droit canonique","Oui : la coutume"],x:"Le positivisme rejette le droit naturel.",e:"C'est l'opposition centrale jusnaturalisme / positivisme."},
+ {q:"Quelle est la « Grundnorm » chez Kelsen ?",o:["La norme fondamentale supposée qui fonde la validité de la Constitution","La Constitution écrite","La DDHC","Le Code civil"],x:"C'est une hypothèse logique, pas un texte.",e:"Elle répond à la question : pourquoi la Constitution est-elle valide ?"},
+ {q:"Quel article de la DDHC illustre l'héritage du droit naturel moderne ?",o:["L'article 1er (les hommes naissent libres et égaux en droits)","L'article 34","L'article 55","L'article 89"],x:"Les droits « naturels » préexistent à l'État.",e:"Il montre le lien entre philosophie et droit positif français."},
+ {q:"Quelle critique adresse-t-on à l'école historique ?",o:["Le conservatisme et le rejet des influences étrangères","L'excès de rationalisme","La soumission à Dieu","Le culte de la loi écrite"],x:"Si le droit vient du passé de la nation, il change difficilement.",e:"C'est un argument de nuance sur le droit comme reflet d'une identité."},
+ {q:"L'école de l'exégèse est historiquement liée…",o:["au Code civil de 1804","à la Révolution de 1848","à la Constitution de 1958","au traité de Lisbonne"],x:"On commente le Code article par article.",e:"C'est le sommet du légicentrisme du XIXe siècle."},
+ {q:"Dans quelles perspectives le cours propose-t-il d'étudier le droit ?",o:["Philosophique, historique et sociologique","Économique, physique et biologique","Uniquement technique","Uniquement religieuse"],x:"C'est l'annonce du cours, dans la partie « Comment penser le droit ? ».",e:"Ces trois angles font de bons axes d'accroche."},
+ {q:"Pour Platon, la justice…",o:["est morale et antérieure au droit","est la loi votée","n'existe pas","dépend du juge"],x:"Le juste précède les règles.",e:"C'est le premier jalon du droit naturel classique."},
+ {q:"Aristote considère que le droit doit…",o:["être juste pour organiser les relations entre individus","être rédigé par l'Église","être imposé par la force seule","ignorer la morale"],x:"Le droit est un instrument de justice dans la cité.",e:"C'est une référence classique pour un sujet droit et justice."},
+ {q:"Quels sont les 2 piliers de la théorie normative de Kelsen et Eisenmann ?",o:["Hiérarchie des normes et validité normative","Coutume et jurisprudence","Morale et religion","Loi et règlement"],x:"La pyramide, plus l'idée qu'une norme tient sa validité de la norme supérieure.",e:"C'est le socle de toute la Partie 1."}
+],
+histoire:[
+ {q:"Combien de dispositions compte le Code d'Hammurabi ?",o:["282","59","1804","12"],x:"Mésopotamie, vers 1750 av. J.-C.",e:"C'est une accroche historique sur l'ancienneté du droit écrit."},
+ {q:"Le Digeste de Justinien rassemble…",o:["les consultations et avis des juristes","les constitutions impériales","un manuel pour étudiants","les décrets du pape"],x:"Le Code = constitutions impériales ; les Institutes = le manuel.",e:"C'est l'héritage romain du droit écrit français."},
+ {q:"Le décret de Gratien relève…",o:["du droit canonique","du droit romain","du Code civil","du droit de l'UE"],x:"C'est une compilation du droit de l'Église.",e:"Il illustre le poids du religieux avant la sécularisation."},
+ {q:"La sécularisation de l'État marque le passage…",o:["de la suzeraineté à la souveraineté","de la monarchie à la République","du droit écrit à la coutume","de la loi au règlement"],x:"Le roi incarne l'État au-dessus des seigneurs.",e:"C'est la naissance de l'État moderne qui produit le droit."},
+ {q:"Que se passe-t-il en 1792 pour l'état civil ?",o:["Il est retiré à l'Église et confié à l'État","Il est supprimé","Il est confié aux notaires","Il devient coutumier"],x:"Naissances, décès et divorce relèvent désormais de l'état civil laïc.",e:"C'est un exemple concret de sécularisation."},
+ {q:"Le Code civil de 1804 est présenté comme…",o:["un compromis entre la Révolution et l'individualisme libéral","un retour à l'Ancien Régime","un texte religieux","un traité international"],x:"Il conserve les acquis révolutionnaires dans un cadre stable.",e:"C'est l'un des piliers de l'identité juridique française."},
+ {q:"Selon l'article 6 du Code civil, on ne peut pas déroger par convention…",o:["aux lois d'ordre public et aux bonnes mœurs","à toutes les lois","aux règlements seulement","à la coutume"],x:"La liberté contractuelle a des limites.",e:"C'est un pont avec le rapport droit/morale (bonnes mœurs)."},
+ {q:"Quelle phrase de Carbonnier valorise le Code civil ?",o:["« La véritable constitution de la France, c'est le Code civil »","« L'État de droit est un tas de droits »","« Le juge est la bouche de la loi »","« La loi est l'expression de la volonté générale »"],x:"Il structure la vie civile (famille, propriété, contrats).",e:"C'est une accroche idéale pour un sujet sur la loi ou la codification."},
+ {q:"Dans la culture juridique française, on tend à…",o:["séparer le politique et le juridique","fusionner le juge et le législateur","suivre la règle du précédent","rejeter le droit écrit"],x:"C'est une logique rationaliste.",e:"Elle explique la méfiance envers le juge (et envers le CC)."},
+ {q:"La Magna Carta est associée…",o:["à la common law anglaise et à l'interdiction de l'arbitraire","au droit canonique","au Code civil","au droit de l'UE"],x:"Elle date de 1215.",e:"Elle illustre la tradition anglaise de protection contre le pouvoir."},
+ {q:"Pour Pascal Deumier, les juristes anglais…",o:["ne croient pas au mythe d'un droit rationnel et complet","sacralisent la loi écrite","refusent le précédent","ignorent le juge"],x:"Le législateur ne peut pas tout prévoir.",e:"C'est la citation de contraste France / common law."},
+ {q:"Qu'apporte la loi du talion par rapport à la vengeance libre ?",o:["Une limite : la sanction est proportionnée au dommage","Une vengeance plus forte","L'abolition des peines","Le jury populaire"],x:"« Œil pour œil », pas plus.",e:"C'est l'origine lointaine du principe de proportionnalité."}
+],
+morale:[
+ {q:"L'imprescriptibilité vise à…",o:["adopter une finalité de justice en permettant de poursuivre sans limite de temps","protéger le coupable","supprimer les procès","favoriser la coutume"],x:"Exemple : les crimes contre l'humanité.",e:"C'est le contrepoint de la prescription : là, le droit rejoint la morale."},
+ {q:"Le droit et la morale ont en commun…",o:["d'établir des règles de conduite qui permettent la paix sociale","une sanction étatique","une source religieuse","un juge"],x:"Ce sont deux ordres normatifs.",e:"C'est le I.A de la dissert droit/morale."},
+ {q:"L'article 16-1-1 du Code civil prévoit que…",o:["le respect dû au corps humain ne cesse pas avec la mort","le cadavre est une chose sans protection","le corps peut être vendu","seule la religion protège le défunt"],x:"Les restes et les cendres doivent être traités avec respect, dignité et décence.",e:"C'est une valeur morale ou religieuse devenue obligation juridique."},
+ {q:"Selon le cours, en droit des contrats, l'éthique remplace la morale à travers…",o:["la notion de personne raisonnable","le jury populaire","la coutume contra legem","l'arrêt Nicolo"],x:"On conditionne les usages par une norme morale sociale.",e:"Ça montre une moralisation discrète du droit privé."},
+ {q:"Pour Marcel Gauchet, le monde moderne…",o:["opère une sortie de la religion","renforce la théocratie","ignore le politique","rejette le droit écrit"],x:"La religion ne structure plus la vie politique et juridique.",e:"C'est un argument de distinction entre droit et religion."},
+ {q:"Dans la Constitution égyptienne (art. 2), la charia est…",o:["posée comme source principale de la législation","interdite","une simple coutume","une norme européenne"],x:"C'est l'exemple de Sourdel sur l'influence religieuse.",e:"Contre-exemple utile face à la laïcité française."},
+ {q:"Quel principe permet d'universaliser les droits au-delà des religions ?",o:["La dignité humaine","La prescription","La réciprocité","La coutume"],x:"Kant : l'Homme est une fin, jamais un moyen.",e:"C'est l'issue du conflit droit/religion dans une dissert."},
+ {q:"Dans le lancer de nains, le consentement du nain…",o:["n'empêche pas l'interdiction au nom de la dignité","rend le spectacle obligatoirement légal","annule l'arrêté","relève du juge pénal"],x:"La dignité est indisponible, même pour la personne concernée.",e:"C'est un débat classique : libre disposition de soi contre ordre public."},
+ {q:"Selon Lagarde, ce qui transforme un précepte moral en droit, c'est…",o:["la sélection et la consécration par la puissance publique","le vote des fidèles","la doctrine","la coutume"],x:"Le droit est la morale « officialisée ».",e:"C'est le mécanisme de passage morale → droit."},
+ {q:"Selon le cours, toute religion…",o:["est dogmatique et normative, et imite le modèle étatique","est dépourvue de règles","relève du droit administratif","est interdite en France"],x:"Elle soumet l'individu à des règles.",e:"Ça explique pourquoi la sécularisation est un enjeu juridique."},
+ {q:"La séparation du spirituel et du temporel caractérise…",o:["l'Occident sécularisé","les théocraties","le droit canonique médiéval","la common law"],x:"Le politique est autonome du religieux.",e:"C'est un argument du II de la dissert droit/morale."}
+],
+finalites:[
+ {q:"Pour être respecté, le droit doit être « doublement reconnu ». C'est-à-dire ?",o:["On reconnaît l'autorité qui le produit et la règle elle-même","Il est voté deux fois","Il est validé par deux juges","Il est écrit en deux langues"],x:"La légitimité vient de l'auteur et du contenu.",e:"C'est le lien avec la légitimité démocratique (justice rendue au nom du peuple)."},
+ {q:"Les droits-libertés exigent de l'État…",o:["qu'il s'abstienne","qu'il fournisse une prestation","qu'il protège l'environnement","qu'il rende la justice"],x:"Par exemple la liberté d'expression.",e:"Ce sont les droits de 1789."},
+ {q:"Les droits de solidarité visent notamment…",o:["l'environnement","la propriété","le vote","la liberté religieuse"],x:"Ce sont les droits de 3e génération.",e:"Exemple : la Charte de l'environnement de 2004."},
+ {q:"Pour Marx, les droits de l'Homme…",o:["sont bourgeois et renforcent la domination sur le prolétariat","sont universels et neutres","sont d'origine divine","sont coutumiers"],x:"C'est la critique socialiste.",e:"C'est un argument de critique du droit en dissert."},
+ {q:"Quelle limite de l'adage « nul n'est censé ignorer la loi » souligne Carbonnier ?",o:["L'inflation du Journal officiel rend la connaissance du droit irréaliste","La loi est secrète","Les juges ignorent la loi","La loi n'est pas publiée"],x:"Le citoyen lambda ne peut pas suivre le flux des textes.",e:"Il rejoint la crise de la loi (neutrons, inflation)."},
+ {q:"L'« épistocratie » désigne…",o:["l'idée d'un droit produit par des experts","le gouvernement des juges","la démocratie directe","le droit canonique"],x:"C'est une tentation face à des sujets complexes comme la bioéthique.",e:"Elle pose la question de la légitimité démocratique du droit."},
+ {q:"Pour le cours, le droit doit être un…",o:["facilitateur qui pose un cadre sans être trop interventionniste","instrument de contrôle total","outil exclusivement religieux","simple usage"],x:"Le marché reste libre.",e:"C'est une vision libérale du rôle du droit."},
+ {q:"Selon le cours, la démocratie est le lieu…",o:["du conflit civilisateur","de l'absence de conflit","du gouvernement des juges","de la coutume"],x:"On règle les désaccords par le droit.",e:"C'est la fonction pacificatrice du droit."},
+ {q:"Selon le cours, le juge est le…",o:["gardien des promesses","législateur suprême","serviteur de l'exécutif","seul auteur du droit"],x:"Le droit et la justice sont constitutifs du politique.",e:"C'est une formule à placer dans un sujet sur le juge."},
+ {q:"Liora Israël répond à Bourdieu que le droit…",o:["peut aussi être protecteur, voire offensif","n'est que domination","est inutile","est purement moral"],x:"Les usages politiques du droit sont des sources de potentialités.",e:"Elle sert à nuancer la critique en II.B."},
+ {q:"Le « paradoxe » des droits subjectifs évoqué dans le cours renvoie à…",o:["des revendications contradictoires (ex. langue française art. 2 / langues régionales art. 75-1)","l'absence de droits","la fin du Code civil","la suppression du juge"],x:"L'expansion des droits crée des tensions.",e:"Il illustre le « tas de droits » de Carcassonne."},
+ {q:"Le prétoire est le lieu de la disputatio, c'est-à-dire…",o:["du débat contradictoire et du procès équitable","de la vengeance","du vote","de la prière"],x:"Les parties argumentent devant un juge.",e:"C'est la fonction du procès selon Ricœur."}
+],
+summa:[
+ {q:"Le droit pénal est classé, dans ta fiche, dans…",o:["le droit privé","le droit public","le droit international","le droit administratif"],x:"Classement traditionnel, discuté car l'État y est partie poursuivante.",e:"C'est un exemple de branche mixte qui brouille la summa divisio."},
+ {q:"Le droit privé cherche principalement à…",o:["rétablir une égalité entre personnes privées","poursuivre l'intérêt général","organiser l'État","contrôler la loi"],x:"C'est la logique horizontale.",e:"C'est le critère de finalité à opposer au droit public."},
+ {q:"La compétence d'attribution signifie que…",o:["un texte désigne le juge compétent","le juge choisit librement","les parties choisissent le juge","le CC désigne le juge"],x:"Elle s'oppose à la compétence ratione materiae.",e:"C'est un outil technique du dualisme juridictionnel."},
+ {q:"Un conflit négatif devant le Tribunal des conflits, c'est quand…",o:["les deux ordres se déclarent incompétents","les deux ordres se déclarent compétents","le CC refuse de statuer","la CEDH intervient"],x:"Le justiciable risque un déni de justice.",e:"C'est un argument sur la complexité du dualisme."},
+ {q:"La « subjectivation » du droit administratif signifie que…",o:["l'administré devient un partenaire, avec plus de droits face à l'administration","l'administration devient privée","le juge administratif disparaît","les droits subjectifs sont supprimés"],x:"On rééquilibre la relation.",e:"Elle montre que le droit public se rapproche du privé (II.A)."},
+ {q:"Le droit international privé concerne…",o:["des personnes privées dans une relation internationale","les relations entre États","les traités de l'UE","la CEDH uniquement"],x:"Par exemple un mariage entre personnes de nationalités différentes.",e:"C'est l'internationalisation qui traverse la summa divisio."},
+ {q:"Qui définit le droit public comme l'ensemble des règles concernant le fonctionnement et les relations de l'État ?",o:["Gérard Cornu","Hans Kelsen","Montesquieu","Jean Carbonnier"],x:"C'est la définition du Vocabulaire juridique.",e:"Une définition d'auteur valorise l'intro."},
+ {q:"Pourquoi le droit public a-t-il des racines historiques fortes en France ?",o:["Il découle de l'institutionnalisation d'un État fort depuis la monarchie","Il vient de la common law","Il vient du droit canonique uniquement","Il a été importé de l'UE"],x:"L'État a le monopole de la contrainte.",e:"Ça explique la spécificité française du droit administratif."},
+ {q:"Le droit de la fonction publique relève…",o:["du droit public","du droit privé","du droit pénal","du droit international"],x:"Il concerne les agents de l'administration.",e:"C'est un exemple de branche publique."},
+ {q:"Le droit social (droit du travail) relève dans ta fiche…",o:["du droit privé","du droit public","du droit constitutionnel","du droit de l'UE"],x:"Il régit les rapports salarié/employeur, deux personnes privées.",e:"Son juge naturel est le conseil de prud'hommes (ordre judiciaire)."},
+ {q:"Pour faire de la summa divisio un sujet de dissert, la tension principale est…",o:["distinction encore structurante contre distinction brouillée ou dépassée","loi contre règlement","juge contre doctrine","coutume contre traité"],x:"Le plan classique est : I. structurante / II. dépassée.",e:"Sujet très probable."}
+],
+constitution:[
+ {q:"Qui définit la Constitution comme l'ensemble des règles suprêmes fondant l'autorité étatique ?",o:["Cornu","Hauriou","Debré","Janot"],x:"Cette définition est aussi sur ta fiche.",e:"Elle te donne une définition d'intro."},
+ {q:"Le constitutionnalisme est…",o:["une philosophie libérale de limitation du pouvoir pour garantir les libertés","un régime autoritaire","une école de l'exégèse","une coutume"],x:"Voir l'article 16 de la DDHC.",e:"Il fonde l'État de droit."},
+ {q:"Pour Carré de Malberg, l'État légal est un État où…",o:["l'administration est soumise à la loi, mais la loi n'est soumise à rien","la loi est soumise au juge","la Constitution est coutumière","le juge fait la loi"],x:"C'est le légicentrisme.",e:"Point de départ de l'évolution vers l'État de droit."},
+ {q:"Quel auteur craignait un « gouvernement des juges » si le Préambule avait valeur constitutionnelle ?",o:["Raymond Janot","Louis Favoreu","Hans Kelsen","Wanda Mastor"],x:"C'est l'un des rédacteurs de 1958.",e:"Ça montre la méfiance originelle envers le CC."},
+ {q:"Le Préambule de 1946 a notamment apporté…",o:["des principes politiques, économiques et sociaux","l'élection du Président au suffrage universel","la QPC","la décentralisation"],x:"Droit de grève, santé, éducation…",e:"C'est une composante du bloc de constitutionnalité depuis 1971."},
+ {q:"La Charte de l'environnement date de…",o:["2004","1946","1971","2008"],x:"Elle a été intégrée à la Constitution en 2005.",e:"Elle fait partie du bloc de constitutionnalité."},
+ {q:"La fonction « sociale » de la Constitution renvoie…",o:["à la nation, aux droits de 1789, au pacte social","à l'organisation des pouvoirs uniquement","aux traités","au Code civil"],x:"La fonction politique, elle, organise et légitime le pouvoir.",e:"Les deux fonctions de la Constitution sont de bons axes de plan."},
+ {q:"La définition matérielle de la Constitution peut inclure…",o:["des règles non écrites relatives au pouvoir","seulement le texte de 1958","seulement les traités","seulement le Code civil"],x:"C'est le contenu qui compte, pas la forme.",e:"Lien avec la coutume constitutionnelle (pratique gaullienne)."},
+ {q:"De quoi le CC tire-t-il le principe de fraternité en 2018 ?",o:["De la devise de la République","Du Code civil","D'un traité","De la coutume"],x:"Liberté de porter assistance à autrui dans un but humanitaire.",e:"Le CC crée du droit par interprétation : argument « jurisprudence source »."},
+ {q:"En 2019, le CC reconnaît l'exigence de protection de l'intérêt supérieur de l'enfant à partir…",o:["des alinéas 10 et 11 du Préambule de 1946","de l'article 34","de la CEDH","du Code pénal"],x:"Décision sur les tests osseux.",e:"Encore un exemple d'interprétation créatrice."},
+ {q:"Pourquoi dit-on qu'une Constitution formelle est « rigide » ?",o:["Elle se révise selon une procédure plus difficile que la loi","Elle ne peut jamais être modifiée","Elle est coutumière","Elle est écrite à la main"],x:"Art. 89 : procédure spéciale.",e:"C'est ce qui fonde sa supériorité dans la pyramide."},
+ {q:"Selon le cours, 1958 et 1971 marquent…",o:["la reconnaissance de la valeur normative de la Constitution","la fin de la Constitution","la création du Code civil","l'adhésion à l'UE"],x:"On soumet la loi à la légalité constitutionnelle.",e:"C'est le passage de l'État légal à l'État de droit."}
+],
+loi:[
+ {q:"Selon l'article 6 de la DDHC, la loi est…",o:["l'expression de la volonté générale","l'œuvre du juge","un acte du Président","une coutume écrite"],x:"C'est la conception révolutionnaire.",e:"L'accroche n°1 du sujet sur la loi."},
+ {q:"Le critère organique de la loi, c'est…",o:["son adoption par le Parlement","son contenu","sa publication","sa durée"],x:"Le critère matériel est son domaine (art. 34).",e:"Le référendum le nuance (art. 11)."},
+ {q:"L'article 11 de la Constitution permet…",o:["l'adoption d'une loi par référendum","la QPC","la dissolution","la révision constitutionnelle"],x:"Sur l'organisation des pouvoirs publics, les réformes économiques, sociales et environnementales.",e:"Il nuance le critère organique."},
+ {q:"Quel article confie au Premier ministre le pouvoir réglementaire ?",o:["Article 21","Article 34","Article 11","Article 61"],x:"Sous réserve de l'art. 13 (décrets délibérés en Conseil des ministres, signés par le PR).",e:"Il montre la montée de l'exécutif normatif en 1958."},
+ {q:"Un règlement d'application sert à…",o:["préciser les modalités d'application d'une loi","remplacer la Constitution","créer une coutume","juger un litige"],x:"Il est indispensable pour que certaines lois s'appliquent.",e:"Il montre la dépendance de la loi envers l'exécutif."},
+ {q:"Qu'a imposé la révision de 2008 au gouvernement pour les projets de loi ?",o:["Des études d'impact","Un référendum","Un avis de la CEDH","Un vote du CC"],x:"Pour améliorer la qualité de la loi.",e:"C'est un remède à la crise de la loi (II.B)."},
+ {q:"Selon Carcassonne, chaque sujet du journal de 20 h…",o:["devient une loi","devient une coutume","devient un traité","est jugé par le CC"],x:"C'est la critique de l'inflation législative.",e:"Citation pour la crise de la loi."},
+ {q:"Pourquoi la loi est-elle dite « égalitaire » ?",o:["Elle est la même pour tous sur tout le territoire","Elle est votée à égalité de voix","Elle ne concerne que les citoyens égaux","Elle est rédigée par des juges"],x:"Générale et impersonnelle.",e:"C'est un caractère qui fonde sa légitimité."},
+ {q:"La loi de 2005 « Avenir de l'école » est citée comme exemple…",o:["de loi bavarde (neutrons législatifs)","de loi référendaire","de traité","de coutume"],x:"Des dispositions sans portée normative.",e:"C'est l'illustration concrète de la crise de la loi."},
+ {q:"Pourquoi dit-on qu'en 1958 la loi se fait « en dehors du Parlement » ?",o:["Les textes sont surtout des projets rédigés par les cabinets ministériels","Le Parlement est supprimé","Le peuple vote toutes les lois","Les juges écrivent les lois"],x:"L'exécutif a l'initiative dominante.",e:"Argument du II : la volonté générale captée par l'exécutif."},
+ {q:"Qui contrôle la constitutionnalité d'une loi ?",o:["Le Conseil constitutionnel","Le Conseil d'État","La Cour de cassation","Le Sénat"],x:"Le CE et la Cour de cassation ne font que filtrer les QPC.",e:"Ne confonds pas contrôle de constitutionnalité et contrôle de conventionnalité."},
+ {q:"Une loi peut-elle être abrogée ?",o:["Oui, par une loi postérieure","Non, jamais","Seulement par le juge","Seulement par référendum"],x:"La loi est permanente mais pas éternelle.",e:"Elle peut aussi être « abrogée » par le CC après une QPC."}
+],
+traites:[
+ {q:"Qu'est-ce qu'un traité ?",o:["Un accord de volontés entre États qui les lie par des obligations","Une loi nationale","Un décret","Un arrêt de la CEDH"],x:"Il produit des règles de droit entre les parties.",e:"Définition d'intro pour le sujet sur les normes internationales."},
+ {q:"La réserve de réciprocité permet à un État…",o:["de se libérer de ses engagements si l'autre État ne les respecte pas","de ne jamais appliquer un traité","de réviser la Constitution","de saisir le CC"],x:"C'est l'exception d'inexécution.",e:"Une limite à la supériorité des traités."},
+ {q:"La réserve de réciprocité ne joue pas pour…",o:["les traités de l'UE, les traités multilatéraux et les droits de l'Homme","les traités bilatéraux","les traités commerciaux","aucun traité"],x:"Ces engagements sont objectifs.",e:"C'est une précision qui fait la différence en QCM."},
+ {q:"Dans l'arrêt Jacques Vabre (1975), quel juge écarte une loi contraire à un traité ?",o:["Le juge judiciaire (Cour de cassation)","Le Conseil d'État","Le CC","La CEDH"],x:"Chambre mixte, 24 mai 1975.",e:"C'est le juge judiciaire qui ouvre la voie."},
+ {q:"Combien d'années séparent Jacques Vabre et Nicolo ?",o:["14 ans","2 ans","30 ans","Aucune"],x:"1975 → 1989.",e:"Ça montre la résistance du CE (la loi-écran)."},
+ {q:"Le contrôle de conventionnalité consiste à vérifier…",o:["la compatibilité d'une loi avec un traité","la conformité d'une loi à la Constitution","la légalité d'un décret","la validité d'un contrat"],x:"Il est exercé par les juges ordinaires.",e:"Distinction clé à maîtriser."},
+ {q:"Pourquoi le CC refuse-t-il le contrôle de conventionnalité en 1975 ?",o:["La Constitution ne lui confie que le contrôle de constitutionnalité","Il le juge inutile","Les traités sont inférieurs aux lois","Il manquait de membres"],x:"De plus, la supériorité des traités est relative (réciprocité) et contingente.",e:"Il ne se comporte pas en cour suprême."},
+ {q:"Quel est l'apport de Nicolo par rapport aux arrêts antérieurs du CE ?",o:["Il accepte de contrôler une loi postérieure au traité","Il contrôle la Constitution","Il crée la QPC","Il supprime la loi-écran pour les décrets"],x:"Avant, le CE faisait primer la loi postérieure.",e:"C'est la fin de la loi-écran face aux traités."},
+ {q:"Selon ta fiche, que veut montrer la procédure de l'article 54 ?",o:["La concordance et la supériorité de la Constitution","L'infériorité de la Constitution","La primauté de la coutume","Le rôle du juge judiciaire"],x:"Car il n'est écrit nulle part que la Constitution est supérieure.",e:"Argument du II.A sur la place des traités."},
+ {q:"Le contexte de mondialisation entraîne selon le cours…",o:["des interdépendances et des effets juridiques sur les sources","la disparition des États","la fin des traités","le retour à la coutume"],x:"Dépendance des biens et des ressources.",e:"Bon contexte d'intro."},
+ {q:"Qui ratifie les traités en France ?",o:["Le Président de la République","Le Premier ministre","Le Conseil constitutionnel","Le Conseil d'État"],x:"Après autorisation législative pour certains traités (art. 53).",e:"C'est une question de procédure classique."}
+],
+ue:[
+ {q:"Le traité de Lisbonne comprend…",o:["le TUE et le TFUE","la CEDH","la DDHC","le Code civil"],x:"Plus les actes d'adhésion.",e:"C'est la base du droit primaire."},
+ {q:"Que dit l'arrêt Simmenthal (1978) ?",o:["Le juge national doit laisser inappliquée toute loi contraire au droit communautaire, même postérieure","Le droit national prime","Le CC contrôle le droit de l'UE","Les directives sont facultatives"],x:"Sans attendre l'abrogation de la loi.",e:"Le complément opérationnel de Costa."},
+ {q:"Dans Costa c/ ENEL, pourquoi le droit communautaire prime-t-il ?",o:["En raison de sa nature spécifique : sinon la Communauté serait remise en cause","Parce que la France l'a voté","Parce que la CEDH l'impose","Parce que c'est une coutume"],x:"C'est un ordre juridique propre.",e:"C'est l'argument de la jurisprudence intégrationniste."},
+ {q:"L'effet direct horizontal permet d'invoquer un règlement…",o:["dans un litige entre deux personnes privées","seulement contre l'État","seulement devant la CEDH","seulement devant le CC"],x:"L'effet vertical vise un litige contre l'État.",e:"C'est l'emprise du droit de l'UE sur les relations privées."},
+ {q:"Si un État ne transpose pas une directive dans le délai…",o:["il peut être condamné par la Cour de justice","rien ne se passe","la directive devient un règlement","le CC annule la directive"],x:"C'est un recours en manquement.",e:"Lien avec l'obligation constitutionnelle de l'art. 88-1."},
+ {q:"La Charte des droits fondamentaux de l'UE date de…",o:["2000","1950","1789","2009"],x:"Elle a valeur contraignante depuis 2009 (Lisbonne).",e:"Ne la confonds pas avec la Convention EDH (1950)."},
+ {q:"Combien de grands thèmes compte la Charte des droits fondamentaux ?",o:["6","2","59","12"],x:"Dignité, libertés, égalité, solidarité, citoyenneté, justice.",e:"Question type QCM."},
+ {q:"Où siège la Cour européenne des droits de l'Homme ?",o:["Strasbourg","Luxembourg","Bruxelles","La Haye"],x:"La CJUE siège à Luxembourg.",e:"Erreur fatale en copie si tu les confonds."},
+ {q:"Quels sont les 2 recours devant la CEDH ?",o:["Interétatique et individuel","A priori et a posteriori","REP et plein contentieux","Civil et pénal"],x:"Le recours individuel est ouvert aux personnes physiques et morales.",e:"Ça montre l'ouverture du contrôle aux individus."},
+ {q:"L'arrêt Airey c/ Irlande (1979) exige que les droits protégés soient…",o:["concrets et effectifs","théoriques et illusoires","coutumiers","réservés aux États"],x:"La Cour s'intéresse à l'individu, pas seulement à l'intérêt général.",e:"C'est une jurisprudence dynamique de la CEDH."},
+ {q:"La « marge d'appréciation » signifie que…",o:["l'État garde une latitude pour appliquer la Convention selon son contexte","la Cour impose tout","le juge national est supprimé","la Convention est facultative"],x:"La Cour peut se restreindre.",e:"Argument de limite du contrôle européen."},
+ {q:"L'autorité de la chose jugée signifie que…",o:["une affaire tranchée définitivement ne peut pas être rejugée","tout jugement est provisoire","le juge peut changer d'avis à tout moment","la CEDH peut casser les arrêts nationaux"],x:"Ça garantit la sécurité juridique.",e:"Notion transversale très utile."},
+ {q:"L'article 8 de la Convention EDH protège…",o:["la vie privée et familiale","la propriété","le droit de vote","la liberté d'entreprendre"],x:"Il est interprété largement (identité, sexualité, corps).",e:"C'est l'exemple de création de droits par le juge européen."},
+ {q:"Le Conseil de l'Europe est-il une institution de l'UE ?",o:["Non, c'est une organisation distincte","Oui, c'est son Parlement","Oui, c'est sa Cour","Oui, c'est le Conseil européen"],x:"Il ne faut pas le confondre avec le Conseil européen ou le Conseil de l'UE.",e:"C'est un piège classique."}
+],
+nonecrites:[
+ {q:"L'élément matériel de la coutume exige un usage…",o:["répété, ancien, constant, général et notoire","récent et secret","écrit et signé","voté par le Parlement"],x:"Plus l'opinio juris (élément psychologique).",e:"Définition à connaître par cœur."},
+ {q:"La coutume praeter legem…",o:["comble le silence de la loi","est imposée par la loi","va contre la loi","est interdite"],x:"Elle assure la sécurité juridique là où la loi se tait.",e:"C'est l'une des trois relations coutume/loi."},
+ {q:"L'article 671 du Code civil (distances de plantation) illustre…",o:["la coutume secundum legem","la coutume contra legem","la jurisprudence","le droit souple"],x:"La loi renvoie aux usages locaux.",e:"Exemple concret à citer."},
+ {q:"Quel est un avantage de la coutume selon le cours ?",o:["Son adaptabilité et sa souplesse","Sa précision absolue","Sa grande accessibilité","Son caractère écrit"],x:"Elle comble les défauts du droit écrit.",e:"Argument du I pour défendre la coutume."},
+ {q:"Quel est un inconvénient de la coutume ?",o:["L'incertitude","Sa rigidité","Son caractère trop écrit","Son origine législative"],x:"Plus : accessibilité, sectorialité, généralité relative.",e:"Argument du II pour relativiser la coutume."},
+ {q:"Quel exemple de coutume constitutionnelle cite le cours ?",o:["De Gaulle qui « limoge » ses Premiers ministres sans base textuelle","Le vote des lois de finances","La QPC","L'article 55"],x:"La pratique des organes de l'État.",e:"Elle montre l'écart entre l'écrit et la pratique."},
+ {q:"Que sont les « arrêts de règlement » ?",o:["Des décisions générales des parlements d'Ancien Régime qui s'imposaient comme des lois","Des décisions du CE","Des règlements européens","Des décrets"],x:"Ils sont interdits par l'art. 5 C. civ.",e:"C'est l'origine de la méfiance envers le juge."},
+ {q:"Le juge « herméneutique » est un juge qui…",o:["interprète la loi et, ce faisant, crée du droit","refuse de juger","applique la coutume","rédige les lois"],x:"Il comble les vides législatifs lors d'un litige.",e:"Argument du II pour « la jurisprudence est une source »."},
+ {q:"Dans le syllogisme judiciaire, la « mineure » est…",o:["le fait qui s'applique au litige","la règle de droit","le dispositif","le visa"],x:"Majeure = règle ; mineure = faits ; conclusion.",e:"Ça sert aussi pour les cas pratiques."},
+ {q:"Le « dispositif » d'un jugement, c'est…",o:["la décision finale","l'exposé des faits","la liste des textes","la doctrine citée"],x:"La motivation justifie l'interprétation.",e:"Vocabulaire technique."},
+ {q:"Comparées à la common law, les décisions françaises sont…",o:["courtes et autoritaires","longues et argumentées","orales","anonymes et secrètes"],x:"La common law motive de façon dense et convaincante.",e:"Lien avec Wanda Mastor."},
+ {q:"La doctrine produit-elle des actes à valeur normative ?",o:["Non","Oui, toujours","Oui, en droit pénal","Oui, via le CC"],x:"Elle porte un discours sur le droit.",e:"Une autorité intellectuelle, pas une source formelle."},
+ {q:"Le droit mou cherche avant tout…",o:["l'adhésion des destinataires","la sanction pénale","l'abrogation de la loi","la création de juridictions"],x:"Il oriente les comportements.",e:"Sujet possible : « le droit souple est-il du droit ? »"},
+ {q:"Selon ta fiche, le droit mou est…",o:["toujours associé à une règle impérative","totalement autonome","supérieur à la loi","une coutume"],x:"Il agit à côté du droit dur.",e:"Nuance pour la dissert sur le droit souple."},
+ {q:"Pourquoi la coutume a-t-elle perdu de son importance ?",o:["Les règles coutumières ont été écrites pour la sécurité juridique","Elle a été interdite par la CEDH","Les juges la refusent toujours","Elle n'a jamais existé en France"],x:"La codification a absorbé les coutumes.",e:"C'est le fil historique de la Révolution au Code civil."}
+],
+subjectifs:[
+ {q:"Le droit objectif désigne…",o:["l'ensemble des règles obligatoires en vigueur","une prérogative individuelle","un contrat","une coutume"],x:"On dit « le droit » ; les droits subjectifs sont « les droits ».",e:"Distinction de base."},
+ {q:"Un droit patrimonial est…",o:["évaluable en argent","attaché à la personne et non cessible","politique","toujours moral"],x:"Par exemple la propriété ou une créance.",e:"Classification par objet."},
+ {q:"Le droit de vote est un droit…",o:["extrapatrimonial (politique)","patrimonial","réel","de créance"],x:"Il n'a pas de valeur pécuniaire.",e:"Piège classique de QCM."},
+ {q:"Un droit personnel (de créance) permet…",o:["d'exiger une prestation d'une personne déterminée (le débiteur)","d'user d'une chose","de vendre une chose","d'agir contre tous"],x:"Le droit réel porte sur une chose.",e:"Ta fiche mélange les deux : attention."},
+ {q:"L'abusus correspond au droit…",o:["de disposer de la chose (vendre, donner, détruire)","d'utiliser la chose","de percevoir les fruits","d'agir en justice"],x:"Usus = user ; fructus = fruits.",e:"Les attributs de la propriété (art. 544)."},
+ {q:"Louer son appartement et percevoir des loyers relève…",o:["du fructus","de l'usus","de l'abusus","d'un droit extrapatrimonial"],x:"Les loyers sont des fruits civils.",e:"Application concrète."},
+ {q:"Un acte juridique est…",o:["une manifestation de volonté destinée à produire des effets de droit","un événement involontaire","une décision du CC","une coutume"],x:"Exemple : le contrat.",e:"Distinction acte/fait."},
+ {q:"Une naissance est…",o:["un fait juridique involontaire","un acte juridique","un contrat","un délit"],x:"Ses effets de droit ne sont pas voulus en tant que tels.",e:"Exemple de fait juridique."},
+ {q:"La nullité relative protège…",o:["un intérêt particulier : seule la personne protégée peut l'invoquer","l'intérêt général : tout intéressé peut l'invoquer","l'État uniquement","la coutume"],x:"La nullité absolue protège l'intérêt général.",e:"Sanction des conditions de validité du contrat."},
+ {q:"Le dol est…",o:["un vice du consentement (une tromperie)","un type de contrat","une juridiction","une présomption"],x:"Avec l'erreur et la violence.",e:"Condition de validité de l'acte juridique."},
+ {q:"Une personne morale est…",o:["une fiction juridique dotée de la personnalité juridique","un être humain majeur","un animal","une coutume"],x:"Par exemple : l'État, une association, une société.",e:"Elle montre que le droit crée ses propres sujets."},
+ {q:"Un acte authentique est rédigé par…",o:["un officier public (notaire, commissaire de justice)","les parties seules","le juge","le maire seulement"],x:"L'acte sous seing privé est signé par les parties.",e:"Mode de preuve écrite."},
+ {q:"Qui supporte la charge de la preuve ?",o:["Celui qui réclame l'exécution d'une obligation doit la prouver","Toujours le défendeur","Toujours le juge","Personne"],x:"Art. 1353 C. civ. (ancien 1315).",e:"Principe processuel de base."},
+ {q:"Pour agir en justice, il faut notamment…",o:["un intérêt et la capacité d'ester en justice","être majeur et propriétaire","être fonctionnaire","l'accord de l'adversaire"],x:"Le mineur agit par son représentant légal.",e:"C'est l'accès au juge, une condition de l'effectivité des droits."},
+ {q:"Où commence et où finit la personnalité juridique d'une personne physique ?",o:["À la naissance (vivant et viable) et au décès","À la majorité et à la retraite","À la conception et à 18 ans","Au mariage et au divorce"],x:"Avec des protections au-delà du décès (art. 16-1-1).",e:"Question de base."}
+],
+responsabilite:[
+ {q:"La responsabilité contractuelle sanctionne…",o:["l'inexécution d'un contrat","une faute pénale","un fait des choses","un dommage par ricochet"],x:"Elle suppose un contrat entre les parties.",e:"Distinction délictuelle/contractuelle."},
+ {q:"La responsabilité pénale a une fonction…",o:["punitive et préventive","seulement réparatrice","seulement contractuelle","consultative"],x:"Elle punit l'auteur d'une infraction.",e:"À opposer à la responsabilité civile (réparer)."},
+ {q:"Le préjudice moral correspond…",o:["aux atteintes affectives ou psychologiques","à une perte d'argent","à la destruction d'un bien","à la perte d'un contrat"],x:"Il est réparable en droit français.",e:"Typologie des préjudices."},
+ {q:"Le dommage par ricochet est subi par…",o:["les proches de la victime directe","l'auteur du dommage","l'État","l'assureur"],x:"Préjudice matériel ou moral des proches.",e:"Typologie des préjudices."},
+ {q:"La responsabilité du fait des choses vise…",o:["le gardien de la chose qui cause un dommage","le propriétaire d'un contrat","le juge","le législateur"],x:"Art. 1242 al. 1 (ancien 1384).",e:"Responsabilité sans faute prouvée."},
+ {q:"Qui répond du dommage causé par un animal ?",o:["Son propriétaire ou celui qui s'en sert","L'État","Personne","Le vétérinaire"],x:"Art. 1243 (ancien 1385).",e:"Régime spécial."},
+ {q:"La ruine d'un bâtiment engage la responsabilité…",o:["du propriétaire","de l'architecte uniquement","du maire","du locataire uniquement"],x:"Art. 1244 (ancien 1386, pas 1388).",e:"Régime spécial, et correction de ta fiche."},
+ {q:"Une personne atteinte d'un trouble mental qui cause un dommage…",o:["est quand même obligée de le réparer","n'est jamais responsable","est responsable pénalement seulement","engage la responsabilité de l'État"],x:"Art. 414-3 (ancien 489-2).",e:"La responsabilité civile est objectivée."},
+ {q:"Le lien de causalité relie…",o:["le fait générateur au dommage","le juge à la loi","le contrat à la coutume","deux juridictions"],x:"Sans lui, pas de responsabilité.",e:"Troisième condition."},
+ {q:"La responsabilité des parents du fait de leurs enfants est une responsabilité…",o:["du fait d'autrui","du fait des choses","contractuelle","pénale"],x:"Art. 1242 al. 4.",e:"Exemple de responsabilité du fait d'autrui."},
+ {q:"Selon la fiche, quand le droit à réparation est-il engagé ?",o:["Lorsqu'un juge reconnaît une faute (une atteinte)","Automatiquement, sans juge","Seulement par la coutume","Seulement par le Parlement"],x:"La réparation passe par le juge.",e:"Le juge est le pivot de l'effectivité des droits."}
+],
+puissance:[
+ {q:"Le pouvoir de sujétion de l'administration lui permet…",o:["d'imposer des obligations aux administrés","de signer des contrats à égalité","d'échapper à tout juge","de voter les lois"],x:"Ce sont les prérogatives de puissance publique.",e:"Il fonde la dérogation du droit public au droit privé."},
+ {q:"Le droit administratif se fonde, selon le cours, sur…",o:["le service public","la coutume","le droit canonique","la common law"],x:"Il cherche l'équilibre entre intérêt général et libertés.",e:"Formule d'intro."},
+ {q:"Une activité régalienne, c'est par exemple…",o:["la police, la justice, l'armée","la boulangerie","un club de foot privé","un commerce"],x:"Ce sont les fonctions souveraines de l'État.",e:"Exemple de service public."},
+ {q:"La salubrité publique relève…",o:["de l'ordre public matériel","de l'ordre public immatériel","de la police judiciaire","du droit pénal uniquement"],x:"Avec la sécurité et la tranquillité.",e:"Composantes de l'ordre public."},
+ {q:"La tranquillité publique vise à prévenir…",o:["les troubles bruyants ou malodorants","les crimes déjà commis","les fraudes fiscales","les contrats déséquilibrés"],x:"C'est l'ordre public matériel.",e:"Exemple concret de police administrative."},
+ {q:"La police judiciaire cherche à…",o:["constater les infractions, rassembler les preuves et rechercher les auteurs","prévenir les troubles","organiser le service public","rédiger les lois"],x:"Elle est répressive.",e:"Elle relève du juge judiciaire."},
+ {q:"Un acte administratif unilatéral s'impose…",o:["sans le consentement des administrés","seulement après leur accord","seulement aux fonctionnaires","seulement après le jugement"],x:"L'administration impose sa volonté.",e:"Manifestation de la puissance publique."},
+ {q:"Un acte administratif « décisoire »…",o:["modifie l'ordonnancement juridique (ex. une nomination)","n'a aucun effet","est un contrat","est un avis"],x:"Les actes non décisoires (avis, circulaires interprétatives) ne le modifient pas.",e:"Seuls les actes décisoires sont attaquables par REP, en principe."},
+ {q:"Le contrat administratif est déséquilibré en faveur de…",o:["l'administration","le cocontractant privé","le juge","le Parlement"],x:"Elle peut modifier ou résilier unilatéralement.",e:"C'est la dérogation au droit commun des contrats."},
+ {q:"Le critère organique du contrat administratif exige…",o:["qu'au moins une partie soit une personne publique","que le contrat soit écrit","que le juge l'approuve","qu'il soit signé par le Président"],x:"Plus un critère matériel.",e:"Grille de qualification."},
+ {q:"Une association peut-elle gérer un service public ?",o:["Oui, sous le contrôle d'une personne publique","Non, jamais","Seulement en droit pénal","Seulement avec l'accord de la CEDH"],x:"Voir l'arrêt APREI (2007).",e:"La porosité public/privé."},
+ {q:"L'ordre public immatériel protège…",o:["la dignité humaine","la circulation","la santé publique","le bruit"],x:"Exemple : Morsang-sur-Orge (1995).",e:"Lien droit/morale."}
+],
+judiciaire:[
+ {q:"Le double degré de juridiction permet…",o:["de faire rejuger son affaire par une juridiction supérieure","de saisir deux juges en même temps","de choisir son juge","d'éviter tout procès"],x:"L'appel peut réformer la décision de 1re instance.",e:"C'est une garantie de bonne justice."},
+ {q:"Combien de cours d'appel compte l'ordre judiciaire ?",o:["36","9","42","164"],x:"9 = CAA ; 42 = TA ; 164 = tribunaux judiciaires.",e:"Piège de chiffres."},
+ {q:"Combien y a-t-il de tribunaux judiciaires ?",o:["164","36","210","42"],x:"210 = conseils de prud'hommes.",e:"Piège de chiffres."},
+ {q:"L'appel est suspensif : qu'est-ce que ça veut dire ?",o:["Le jugement de 1re instance n'est pas exécuté pendant l'appel","L'affaire est rejugée entièrement","Le juge est suspendu","Le procès est annulé"],x:"Dévolutif = on rejuge tout.",e:"Ne confonds pas les deux effets."},
+ {q:"Que se passe-t-il si une cour d'appel de renvoi résiste à la Cour de cassation ?",o:["Un second pourvoi est examiné (en Assemblée plénière)","L'affaire est abandonnée","Le CC tranche","La CEDH tranche"],x:"La solution s'impose alors à la juridiction de renvoi.",e:"C'est le mécanisme d'unification du droit."},
+ {q:"La cassation sans renvoi signifie que…",o:["la Cour de cassation met fin au litige sans renvoyer à une autre juridiction","l'affaire est renvoyée au CE","le jugement est confirmé","le procès recommence à zéro"],x:"Quand il n'y a plus rien à juger au fond.",e:"Précision procédurale."},
+ {q:"Le conseil de prud'hommes juge…",o:["les litiges individuels du travail","les crimes","les litiges commerciaux","les recours contre l'administration"],x:"Avec des juges salariés et employeurs.",e:"Juridiction d'exception de l'ordre judiciaire."},
+ {q:"En cas de partage des voix aux prud'hommes, qui intervient ?",o:["Un juge départiteur (magistrat professionnel)","Le maire","Le CC","Un jury populaire"],x:"Composition paritaire 2/2.",e:"Détail QCM."},
+ {q:"Qui juge au tribunal de commerce ?",o:["Des juges élus par les commerçants","Des magistrats professionnels uniquement","Un jury populaire","Des conseillers d'État"],x:"Pour les litiges entre commerçants.",e:"Juridiction d'exception."},
+ {q:"La présomption d'innocence est garantie par…",o:["l'art. 9 DDHC et l'art. 9-1 C. civ.","l'art. 34 de la Constitution","l'art. 55","l'art. 89"],x:"Elle s'applique dès l'enquête et la garde à vue.",e:"Principe fondamental de la procédure pénale."},
+ {q:"Le principe de légalité des délits et des peines a aussi une fonction…",o:["préventive : les citoyens connaissent les comportements interdits","religieuse","économique","fédérale"],x:"Art. 111-2 et 111-3 C. pén.",e:"Il explique l'exclusion de la coutume en droit pénal."},
+ {q:"Qui compose le jury de la cour d'assises en 1re instance ?",o:["6 citoyens tirés au sort (avec 3 magistrats)","12 magistrats","9 députés","Aucun citoyen"],x:"9 jurés en appel.",e:"Justice citoyenne."},
+ {q:"La détention provisoire doit être…",o:["exceptionnelle et d'une durée raisonnable","systématique","décidée par la police seule","illimitée"],x:"La personne n'a pas encore été déclarée coupable.",e:"Tension liberté / sécurité."},
+ {q:"La mise en examen suppose…",o:["des indices graves ou concordants","une condamnation","un aveu","une décision du CC"],x:"Elle peut s'accompagner d'un contrôle judiciaire.",e:"Étapes de la procédure pénale."},
+ {q:"Quel principe impose au juge pénal d'interpréter strictement la loi ?",o:["Le principe d'interprétation stricte de la loi pénale","Le principe de précaution","La réserve de réciprocité","La primauté du droit de l'UE"],x:"Pas d'extension par analogie au détriment du prévenu.",e:"Ça limite le pouvoir créateur du juge pénal."}
+],
+administratif:[
+ {q:"Que signifie « l'administration est juge et partie » ?",o:["À l'origine, l'administration se jugeait elle-même","Elle choisit ses juges","Elle est jugée par le Parlement","Elle ne peut jamais être jugée"],x:"C'est l'administrateur-juge, avant 1872 et Cadot.",e:"Le point de départ historique du dualisme."},
+ {q:"La justice « retenue » signifie que…",o:["le CE propose, mais le chef de l'État décide","le CE décide seul","le juge judiciaire décide","le peuple décide"],x:"Jusqu'en 1872.",e:"Étape historique."},
+ {q:"Les illégalités externes regroupent…",o:["l'incompétence, le vice de forme et le vice de procédure","le détournement de pouvoir","l'erreur de droit","la violation de la loi"],x:"Les illégalités internes portent sur le fond de l'acte.",e:"Classification classique du REP."},
+ {q:"Le détournement de pouvoir, c'est…",o:["utiliser un pouvoir dans un but autre que celui pour lequel il a été conféré","signer un acte sans compétence","oublier une consultation","publier en retard"],x:"C'est une illégalité interne.",e:"Exemple type de partiel."},
+ {q:"Quel est le délai de recours contentieux de droit commun ?",o:["2 mois","1 mois","6 mois","1 an"],x:"À compter de la publication ou de la notification.",e:"À connaître par cœur."},
+ {q:"La procédure administrative contentieuse est principalement…",o:["écrite et inquisitoire","orale et accusatoire","secrète","coutumière"],x:"Le juge dirige l'instruction.",e:"Spécificité qui justifie un juge spécialisé."},
+ {q:"Le référé-suspension a été créé par…",o:["la loi du 30 juin 2000","la loi de 1872","la loi de 1987","la révision de 2008"],x:"Parce que le recours n'est pas suspensif.",e:"Il renforce l'effectivité du contrôle."},
+ {q:"Pour obtenir un référé-suspension, il faut notamment…",o:["l'urgence et un doute sérieux sur la légalité","une condamnation pénale","l'accord de l'administration","une QPC"],x:"En plus du recours au fond.",e:"Précision procédurale (hors fiche mais classique)."},
+ {q:"Qui juge en premier et dernier ressort les recours contre les décrets ?",o:["Le Conseil d'État","Le tribunal administratif","La CAA","La Cour de cassation"],x:"Ainsi que les actes des autorités nationales.",e:"Compétence spécifique du CE."},
+ {q:"Pour quels contentieux le CE est-il juge d'appel ?",o:["Les élections municipales et départementales","Tous les litiges","Les litiges commerciaux","Les crimes"],x:"C'est l'exception où le CE juge en appel.",e:"Détail QCM."},
+ {q:"Le CE doit obligatoirement être consulté sur…",o:["les projets de loi et d'ordonnance","toutes les propositions de loi","les arrêts de la Cour de cassation","les traités de l'UE"],x:"Les propositions de loi ne lui sont soumises que facultativement (art. 39 al. 5).",e:"Double casquette juge/conseiller."},
+ {q:"Si un avis obligatoire du CE n'est pas demandé, l'acte…",o:["peut être annulé pour vice de procédure","est automatiquement valable","devient une loi","est soumis au CC"],x:"Même si l'avis n'est que consultatif.",e:"Lien avec les illégalités externes."},
+ {q:"Les tribunaux administratifs sont compétents notamment pour…",o:["la légalité des arrêtés municipaux et préfectoraux","les crimes","les divorces","les conflits du travail privés"],x:"Ce sont les juges de droit commun du contentieux administratif.",e:"Organisation de l'ordre administratif."},
+ {q:"Qui juge en cassation les arrêts des cours administratives d'appel ?",o:["Le Conseil d'État","La Cour de cassation","Le Tribunal des conflits","Le CC"],x:"Il vérifie l'application du droit.",e:"Le sommet de l'ordre administratif."},
+ {q:"Le recours de plein contentieux permet au juge de…",o:["annuler, réformer et condamner à des dommages et intérêts","seulement annuler","seulement donner un avis","seulement transmettre une QPC"],x:"C'est un recours de pleine juridiction.",e:"À opposer au REP."}
+],
+cc:[
+ {q:"Combien de membres nommés compte le Conseil constitutionnel ?",o:["9","12","6","15"],x:"3 par le PR, 3 par le président du Sénat, 3 par le président de l'AN.",e:"Question de base."},
+ {q:"Pour quelle durée sont nommés les membres du CC ?",o:["9 ans non renouvelables","5 ans renouvelables","À vie","6 ans"],x:"Renouvellement par tiers tous les 3 ans.",e:"C'est une garantie d'indépendance."},
+ {q:"Qui sont les membres de droit du CC ?",o:["Les anciens Présidents de la République","Les anciens Premiers ministres","Les présidents des cours suprêmes","Les anciens juges de la CEDH"],x:"Ils siègent à vie.",e:"Une critique : le caractère politique du CC."},
+ {q:"La procédure d'avis (art. 13) permet de bloquer une nomination si…",o:["les votes négatifs atteignent 3/5 des suffrages en commission","une majorité simple vote contre","le CE s'y oppose","la CEDH s'y oppose"],x:"Depuis 2008.",e:"Un contrôle parlementaire limité."},
+ {q:"En 1958, qui pouvait saisir le CC a priori ?",o:["Le PR, le PM, le président de l'AN et le président du Sénat","Tout citoyen","60 députés","Le CE"],x:"La saisine est élargie en 1974.",e:"Une saisine fermée = un CC modeste."},
+ {q:"La QPC peut porter sur une loi…",o:["quelle que soit sa date d'adoption","seulement postérieure à 2008","seulement avant sa promulgation","seulement référendaire"],x:"Sauf si elle a déjà été déclarée conforme (sauf changement de circonstances).",e:"Contrôle a posteriori."},
+ {q:"La QPC est un recours « incident », c'est-à-dire…",o:["posé à l'occasion d'un litige en cours","directement devant le CC sans procès","seulement par les parlementaires","contre un traité"],x:"Le requérant doit être partie à un procès.",e:"Ce n'est pas une action populaire."},
+ {q:"Une QPC n'est pas transmise au CC si la disposition…",o:["a déjà été déclarée conforme (sans changement de circonstances)","est applicable au litige","est sérieuse","est nouvelle"],x:"Critère absent de ta fiche.",e:"Précision technique."},
+ {q:"Pourquoi le CC est-il appelé « conseil » et non « cour » ?",o:["Par pudeur face à la rupture avec la culture républicaine légicentriste","Parce qu'il ne rend que des avis","Parce qu'il conseille le Président","Par hasard"],x:"C'est ce que dit ta fiche.",e:"C'est une très bonne accroche pour le sujet CC."},
+ {q:"Que prévoit l'art. 89 al. 5 de la Constitution ?",o:["La forme républicaine du Gouvernement ne peut faire l'objet d'une révision","Le CC contrôle les révisions","Le référendum est obligatoire","La QPC"],x:"Mais le CC refuse de contrôler les révisions (2003).",e:"Une limite théorique au pouvoir constituant."},
+ {q:"Pourquoi le CC ne contrôle-t-il pas les lois référendaires ?",o:["Ce sont l'expression directe de la souveraineté nationale","Elles sont inférieures aux décrets","Elles sont contrôlées par le CE","Elles n'existent pas"],x:"Décision du 6 novembre 1962.",e:"Les limites du CC face au souverain."},
+ {q:"Pourquoi dit-on que le contentieux constitutionnel transcende la summa divisio ?",o:["Le CC juge la loi, qui concerne autant le droit public que le droit privé","Il juge seulement le droit public","Il fusionne les deux ordres","Il remplace la Cour de cassation"],x:"C'est la constitutionnalisation des branches.",e:"Pont entre deux sujets de dissert."},
+ {q:"Selon ta fiche, qu'est-ce qui a conduit à l'émergence du CC ?",o:["La culture légiste et le refus de penser la contestation de la loi, qui créaient un déséquilibre","Une demande de l'UE","La CEDH","La coutume"],x:"Le CC rééquilibre le système.",e:"Contexte historique d'intro."}
+],
+politiques:[
+ {q:"Quel est le principe de l'État unitaire ?",o:["Un seul centre de décision politique","Plusieurs constitutions","Deux chambres représentant des États","Une souveraineté partagée"],x:"1 appareil, 1 constitution, 1 législateur.",e:"Définition d'intro."},
+ {q:"Selon le cours, la République française ne reconnaît…",o:["que des individus, pas des communautés","que des communautés","que des régions","que des États fédérés"],x:"C'est l'unicité du peuple.",e:"Argument du I pour l'État unitaire."},
+ {q:"La décentralisation donne aux collectivités…",o:["une libre administration, sans pouvoir législatif","un pouvoir législatif propre","une constitution propre","une souveraineté"],x:"Une différence essentielle avec l'État fédéral.",e:"La France reste unitaire."},
+ {q:"Dans un État fédéral, les compétences sont réparties par…",o:["la Constitution fédérale","le juge","la coutume","les traités"],x:"Le principe d'autonomie.",e:"Différence avec la décentralisation (prévue par la loi)."},
+ {q:"Le principe de superposition signifie que…",o:["l'ordre fédéral et les ordres fédérés coexistent (souveraineté duale)","l'État fédéral absorbe les États","les États fédérés sont supprimés","il n'y a qu'une loi"],x:"Superposition, pas absorption.",e:"Premier principe de Scelle."},
+ {q:"Aux États-Unis, ce qui n'est pas listé par la Constitution comme compétence fédérale relève…",o:["des États fédérés","de l'État fédéral","de la Cour suprême","de l'ONU"],x:"C'est la méthode d'attribution.",e:"À comparer avec la méthode allemande."},
+ {q:"En Allemagne, on distingue des compétences…",o:["exclusives du Bund et concurrentes avec les Länder","uniquement fédérales","uniquement régionales","coutumières"],x:"Souvent : compétence interne pour le fédéral et externe pour le fédéré, selon ta fiche.",e:"Méthode de compétence générale."},
+ {q:"Le principe de participation s'exprime par…",o:["une seconde chambre représentant les États fédérés","un référendum annuel","la QPC","le contreseing"],x:"Exemple : le Sénat américain.",e:"Troisième principe de Scelle."},
+ {q:"La motion de censure est prévue par…",o:["l'art. 49 al. 2","l'art. 34","l'art. 55","l'art. 61-1"],x:"Elle est déposée par les députés pour renverser le gouvernement.",e:"Un mécanisme du régime parlementaire."},
+ {q:"Dans le parlementarisme moniste, le gouvernement est responsable…",o:["seulement devant le Parlement","devant le chef de l'État et le Parlement","devant le juge","devant personne"],x:"Dans le parlementarisme dualiste, il est aussi responsable devant le chef de l'État.",e:"Distinction de vocabulaire."},
+ {q:"Le régime parlementaire repose sur…",o:["une collaboration des pouvoirs avec des moyens d'action réciproques","une séparation stricte","la seule autorité du Président","l'absence de gouvernement"],x:"Responsabilité du gouvernement contre dissolution.",e:"À opposer au régime présidentiel."},
+ {q:"Dans le régime présidentiel américain, le Président peut-il dissoudre le Congrès ?",o:["Non","Oui, à tout moment","Oui, une fois par an","Seulement avec la Cour suprême"],x:"Et le Congrès ne peut pas le renverser politiquement.",e:"Séparation stricte (hors fiche)."},
+ {q:"Pourquoi la France a-t-elle délégitimé le fédéralisme en 1792 ?",o:["Au nom de l'unité et de l'indivisibilité de la République","Pour imiter les États-Unis","Sous pression de l'Église","Pour rejoindre l'UE"],x:"La souveraineté nationale est indivisible.",e:"Accroche historique du sujet État unitaire."}
+]
+};
+
+</script>
+<script>
 {
 const C=window.COURS,P=window.PYRAMIDE,F=window.FRISE,Q=window.CITATIONS,D=window.DISSERT,X=window.CORRECTIONS;
 const COL={bleu:"var(--bleu)",rouge:"var(--rouge)",violet:"var(--violet)",vert:"var(--vert)"};
 const PART={intro:"bleu",sources:"rouge",categories:"violet",architecture:"vert"};
 const store={get(k,d){try{const v=localStorage.getItem("droit:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("droit:"+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const scores=store.get("scores",{});
-const nbQ=p=>p.sections.reduce((n,s)=>n+s.qcm.length,0);
-const nbOk=p=>p.sections.reduce((n,s)=>n+Object.values(scores[s.id]||{}).filter(Boolean).length,0);
+const QP=window.QPLUS||{};
+const BANK={};
+C.forEach(p=>p.sections.forEach(s=>{BANK[s.id]=[...s.qcm.map((q,i)=>({...q,id:s.id+"#o"+i})),...(QP[s.id]||[]).map((q,i)=>({...q,a:0,id:s.id+"#p"+i}))]}));
+const stats=store.get("stats",{});
+const poolOf=key=>{const [t,id]=key.split(":");if(t==="sec")return BANK[id];const p=C.find(x=>x.id===id);return p.sections.flatMap(s=>BANK[s.id])};
+const mastered=list=>list.filter(q=>stats[q.id]&&stats[q.id].last).length;
+const nbQ=p=>poolOf("part:"+p.id).length;
+const nbOk=p=>mastered(poolOf("part:"+p.id));
 const app=document.getElementById("app"),nav=document.getElementById("nav");
 const SHORT={intro:"Intro",sources:"Sources",categories:"Catégorisations",architecture:"Architecture"};
 const views=[["accueil","Accueil",null],...C.map(p=>[p.id,SHORT[p.id],COL[p.couleur]]),["outils","Outils",null],["dissert","Dissert",null],["corrections","Corrections",null]];
@@ -1006,7 +1266,7 @@ nav.innerHTML='<a class="brand" href="#accueil">Droit · révisions</a>'+views.m
 const sAcc=document.createElement("div");sAcc.className="view";sAcc.id="v-accueil";
 function renderAccueil(){
  sAcc.innerHTML=`<div class="wrap hero"><h1>Ton cours de droit, partie par partie</h1>
-<p>Chaque sous-partie se termine par un QCM qui te dit <b>pourquoi la notion compte en dissert</b>. Ensuite, direction les outils (pyramide, frise, schéma, citations), puis l'entraînement aux 2 dissertations.</p>
+<p>Chaque sous-partie a sa banque de QCM qui tourne : 5 questions tirées au hasard, celles que tu rates reviennent plus souvent, et chaque réponse te dit <b>pourquoi la notion compte en dissert</b>. Ensuite, direction les outils (pyramide, frise, schéma, citations), puis l'entraînement aux 2 dissertations.</p>
 <div class="spine">${C.map(p=>`<a href="#${p.id}" style="--c:${COL[p.couleur]}"><span class="k">${p.nom}</span><span><span class="t">${p.titre}</span><span class="s">${p.sections.length} sous-parties · ${nbQ(p)} questions</span></span><span class="p">${nbOk(p)}/${nbQ(p)} ✓</span></a>`).join("")}
 <a class="ghost" href="#outils"><span class="k">Outils</span><span><span class="t">Pyramide, frise, dualisme, « Qui a dit ça ? »</span><span class="s">Pour visualiser et mémoriser</span></span><span class="p">4</span></a>
 <a class="ghost" href="#dissert"><span class="k">Objectif</span><span><span class="t">Préparer les 2 dissertations</span><span class="s">Méthode, ${D.sujets.length} plans corrigés, banque d'arguments, sujets à faire seul</span></span><span class="p">3 p. max</span></a>
@@ -1021,33 +1281,41 @@ C.forEach(p=>{
  v.innerHTML=`<header class="phead"><div class="wrap"><div class="k">${p.nom}</div><h1>${p.titre}</h1><p>${p.accroche}</p></div></header>
 <div class="sub"><div class="wrap">${p.sections.map((s,i)=>`<a class="chip" href="#${p.id}" data-go="${s.id}">${i+1}. ${s.titre.split(":")[0].split("(")[0].trim()} <span class="sc" data-sc="${s.id}"></span></a>`).join("")}</div></div>
 <div class="wrap">${p.sections.map((s,i)=>`<section class="sec" id="s-${s.id}"><h2><span class="n">${i+1}</span>${s.titre}</h2><div class="body">${s.html}</div>
-<div class="qcm" data-sec="${s.id}"><header><h3>QCM · ${s.titre.split(":")[0]}</h3><button type="button" data-reset="${s.id}">Recommencer</button></header>
-${s.qcm.map((q,j)=>`<div class="q" data-q="${j}"><p class="qq">${j+1}. ${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}</div></section>`).join("")}
+<div class="qcm" data-pool="sec:${s.id}" data-n="5" data-title="QCM · ${esc(s.titre.split(":")[0])}"></div></section>`).join("")}
+<section class="sec" style="border:0"><h2><span class="n">★</span>Tirage mélangé de toute la partie</h2><div class="qcm" data-pool="part:${p.id}" data-n="10" data-title="Mix · ${esc(p.titre)}"></div></section>
 <div class="row" style="margin:30px 0">${(()=>{const i=C.indexOf(p);const n=C[i+1];return n?`<a class="btn" href="#${n.id}" style="text-decoration:none">Partie suivante : ${n.titre} →</a>`:`<a class="btn" href="#outils" style="text-decoration:none">Passer aux outils →</a>`})()}</div></div>`;
  app.appendChild(v);
 });
-function scoreLabel(id){const s=scores[id]||{};const n=Object.keys(s).length;if(!n)return"";return Object.values(s).filter(Boolean).length+"/"+n}
-function refreshScores(){document.querySelectorAll("[data-sc]").forEach(e=>e.textContent=scoreLabel(e.dataset.sc))}
-function findSec(id){for(const p of C)for(const s of p.sections)if(s.id===id)return s}
-function paintQ(qd,sec,j,k){
- const q=sec.qcm[j];const btns=qd.querySelectorAll(".opt");
- btns.forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("good");else if(i===k)b.classList.add("bad")});
+function scoreLabel(id){const b=BANK[id];return mastered(b)+"/"+b.length}
+function refreshScores(){document.querySelectorAll("[data-sc]").forEach(e=>e.textContent=scoreLabel(e.dataset.sc));document.querySelectorAll(".qcm[data-pool]").forEach(b=>{const m=b.querySelector(".mast");if(m){const pool=poolOf(b.dataset.pool);m.textContent=`Banque : ${pool.length} questions · maîtrisées : ${mastered(pool)}`}})}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(pool,n){const w=q=>{const s=stats[q.id];if(!s)return 3;if(!s.last)return 5;return 1/(1+s.ok)};let rest=pool.slice(),out=[];
+ while(out.length<n&&rest.length){const tot=rest.reduce((t,q)=>t+w(q),0);let r=Math.random()*tot,i=0;for(;i<rest.length;i++){r-=w(rest[i]);if(r<=0)break}i=Math.min(i,rest.length-1);out.push(rest.splice(i,1)[0])}return out}
+const STATE=new WeakMap();
+function renderQcm(box,all){const pool=poolOf(box.dataset.pool);const n=all?pool.length:+box.dataset.n;const qs=all?shuffle(pool):pick(pool,n);
+ STATE.set(box,{qs,done:0,good:0});
+ box.innerHTML=`<header><div><h3>${box.dataset.title}</h3><div class="mast" style="font-size:13px;opacity:.85"></div></div><div class="row" style="margin:0;gap:6px"><button type="button" data-new>🔄 Nouveau tirage</button><button type="button" data-all>Tout le paquet (${pool.length})</button></div></header>
+${qs.map((q,j)=>`<div class="q" data-q="${j}"><p class="qq">${j+1}. ${q.q}</p><div class="opts">${shuffle(q.o.map((o,k)=>[o,k])).map(([o,k])=>`<button type="button" class="opt" data-k="${k}">${o}</button>`).join("")}</div><div class="fb"></div></div>`).join("")}
+<div class="q end" hidden></div>`;refreshScores()}
+function answer(box,qd,k){const st=STATE.get(box),q=st.qs[+qd.dataset.q],good=k===q.a;
+ qd.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const bk=+b.dataset.k;if(bk===q.a)b.classList.add("good");else if(bk===k)b.classList.add("bad")});
  const fb=qd.querySelector(".fb");fb.classList.add("on");
- fb.innerHTML=`<span class="v" style="color:${k===q.a?"var(--ok)":"var(--ko)"}">${k===q.a?"✓ Bien joué.":"✗ Pas tout à fait."}</span> ${q.x}<span class="ej">🎯 ${q.e}</span>`;
-}
+ fb.innerHTML=`<span class="v" style="color:${good?"var(--ok)":"var(--ko)"}">${good?"✓ Bien joué.":"✗ Pas tout à fait."}</span> ${q.x}<span class="ej">🎯 ${q.e}</span>`;
+ const s=stats[q.id]||{n:0,ok:0,last:false};s.n++;if(good)s.ok++;s.last=good;stats[q.id]=s;store.set("stats",stats);
+ st.done++;if(good)st.good++;
+ if(st.done===st.qs.length){const end=box.querySelector(".end");end.hidden=false;const pct=Math.round(100*st.good/st.qs.length);
+  end.innerHTML=`<p class="qq" style="margin:0 0 10px">Tirage terminé : ${st.good}/${st.qs.length} ${pct===100?"· +1000 aura 🔥":pct>=60?"· solide, encore un tirage ?":"· les questions ratées reviendront plus souvent"}</p><button type="button" class="btn" data-new>🔄 Nouveau tirage</button>`}
+ refreshScores()}
 app.addEventListener("click",e=>{
+ const box=e.target.closest(".qcm[data-pool]");
  const o=e.target.closest(".opt");
- if(o&&!o.disabled){const qd=o.closest(".q"),box=o.closest(".qcm"),id=box.dataset.sec,sec=findSec(id),j=+qd.dataset.q,k=+o.dataset.k;
-  paintQ(qd,sec,j,k);scores[id]=scores[id]||{};scores[id][j]=k===sec.qcm[j].a;store.set("scores",scores);store.set("ans:"+id+":"+j,k);refreshScores();return}
- const r=e.target.closest("[data-reset]");
- if(r){const id=r.dataset.reset,box=r.closest(".qcm");delete scores[id];store.set("scores",scores);
-  box.querySelectorAll(".q").forEach(qd=>{store.set("ans:"+id+":"+qd.dataset.q,null);qd.querySelectorAll(".opt").forEach(b=>{b.disabled=false;b.classList.remove("good","bad")});const f=qd.querySelector(".fb");f.classList.remove("on");f.innerHTML=""});refreshScores();return}
+ if(o&&box&&!o.disabled){answer(box,o.closest(".q"),+o.dataset.k);return}
+ if(box&&e.target.closest("[data-new]")){renderQcm(box,false);box.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(box&&e.target.closest("[data-all]")){renderQcm(box,true);return}
  const g=e.target.closest("[data-go]");
  if(g){e.preventDefault();const t=document.getElementById("s-"+g.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"})}
 });
-// restaurer les réponses
-C.forEach(p=>p.sections.forEach(s=>s.qcm.forEach((q,j)=>{const k=store.get("ans:"+s.id+":"+j,null);if(k!==null){const qd=document.querySelector(`.qcm[data-sec="${s.id}"] .q[data-q="${j}"]`);if(qd)paintQ(qd,s,j,k)}})));
-refreshScores();
+document.querySelectorAll(".qcm[data-pool]").forEach(b=>renderQcm(b,false));
 
 /* ---------- Outils ---------- */
 const vo=document.createElement("div");vo.className="view";vo.id="v-outils";vo.style.setProperty("--c","var(--ink)");
